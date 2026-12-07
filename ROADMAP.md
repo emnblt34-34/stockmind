@@ -6,7 +6,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 
 | Aşama | İş | Faz sayımındaki yeri | Teknik durum |
 |---|---|---|---|
-| A | [Proje dosyası, künye ve GitHub](asamalar/A.md) | Hazırlık; faz değil | DEVAM_EDIYOR |
+| A | [Proje dosyası, künye ve GitHub](asamalar/A.md) | Hazırlık; faz değil | TAMAMLANDI |
 | B | [Proje makalesi ve kapsam](asamalar/B.md) | Hazırlık; faz değil | PLANLANDI |
 | C | [Yol haritası, sürümler ve AI kuralları](asamalar/C.md) | Hazırlık; faz değil | PLANLANDI |
 | D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | PLANLANDI |

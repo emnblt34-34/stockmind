@@ -6,13 +6,13 @@ Kaynak: [Final_Proje_Dosyasi_Sablonu.pdf](teslim/Final_Proje_Dosyasi_Sablonu.pdf
 
 | Kod | Şablondaki beklenti | Karşılığı / kanıt | Şu an |
 |---|---|---|---|
-| A | Kapak, klasör hiyerarşisi, GitHub, dokümantasyon | asamalar/A.md; README ve gerçek depo | Taslak; gerçek depo ve künye bilgileri bekliyor |
+| A | Kapak, klasör hiyerarşisi, GitHub, dokümantasyon | asamalar/A.md; README ve gerçek depo | Teknik hazırlık tamamlandı; künye alanları kullanıcıya, depo erişimi ve değerlendirme öğretmene bağlı |
 | B | Makalede problem, mimari, hedef kitle, kazanımlar | asamalar/B.md; PROJE_MAKALESI.md | Taslak; öğrenci/danışman incelemesi bekliyor |
 | C-a | Faz faz TODO biçiminde .md yol haritası | ROADMAP.md; roadmap/faz-1.md ... faz-15.md | D'ye ait 15 plan dosyası hazır |
 | C-b | Teknoloji ve sürümler net | C; docs/TEKNOLOJILER.md | Aday aileler var; kesin sürümler doğrulanmadı |
 | C-c | Her faz ayrı ve token dostu dosya | D için 15 ayrı faz dosyası; seçici bağlam | Kuralları yazılı |
 | C-d | Güvenlik, performans/hız, UX ve ön yüz kalitesi | ROADMAP.md, AGENTS.md, kalite ilkeleri | Uygulama kanıtı henüz yok |
-| C-e | GitHub yüklemesi ve düzenli geliştirme | A/C hazırlığı, D boyunca gerçek commit/push | Gerçek depo/commit henüz yok |
+| C-e | GitHub yüklemesi ve düzenli geliştirme | A/C hazırlığı, D boyunca gerçek commit/push | A'nın gerçek deposu ve ilk push doğrulandı; C ve D çalışmaları henüz başlamadı |
 | D-a | Her faz ayrı AI sohbetinde | D Faz 1-15; docs/devir/faz-N.md | Geliştirme başlamadı |
 | D-b | Sıralı fazlar ve yerelde hatasız sistem | D Faz 2-15; DURUM ve çalışma kayıtları | Bekliyor |
 | D-c | Fonksiyonel ve uç durum kontrolü | İlgili D fazlarında test; D Faz 15 bütünleşik kontrol | Test planı var; test çalıştırılmadı |

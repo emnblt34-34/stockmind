@@ -23,7 +23,7 @@ Kişisel ve ders künye alanlarını kullanıcı kendisi dolduracaktır. Eksik a
 
 ## Şu anki durum
 
-Bu depo paketi bir **hazırlık taslağıdır**. Uygulama kodu, kurulum, test, canlı yayın veya öğretmen onayı tamamlanmış değildir. Paket oluşturulması D altındaki 15 fazın derste çalıştırıldığı anlamına gelmez. Güncel gerçek durum: [DURUM.md](DURUM.md).
+A aşamasının teknik hazırlığı tamamlandı: başlangıç belgeleri özel GitHub deposuna gönderildi ve doğrulandı. Kişisel künye alanlarını kullanıcı dolduracak; öğretmenin depo erişimi ayrıca düzenlenecek. B/C hazırlıkları ve D geliştirmesi başlamadı. Uygulama kodu, kurulum, test, canlı yayın veya öğretmen onayı tamamlanmış değildir. Güncel gerçek durum: [DURUM.md](DURUM.md).
 
 ## Ürün kapsamı
 
