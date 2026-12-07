@@ -1,0 +1,11 @@
+StockMind projesinde yalnız F aşaması: Canlı yayın ve final teslim üzerinde çalış.
+Bu iş numaralı bir geliştirme fazı değildir. Yalnız D aşaması Faz 1-15 içerir.
+
+Önce AGENTS.md, DURUM.md ve asamalar/F.md dosyalarını oku. DURUM.md ve docs/devir/asama-E.md içindeki E üretim hazırlığı sonucunu kontrol et.
+Hedef: Çalışan HTTPS demosunu ve birbiriyle uyumlu final belgelerini teslim hazırlığına getirmek.
+Yalnız bu aşamanın kapsamını uygula; mevcut dosya/değişiklikleri koru. Bilinmeyen kimlik, bağlantı, test veya onay bilgisi üretme.
+
+Kabul ölçütlerini uygun belge/bağlantı/komut kontrolüyle gerçekten doğrula. Sonucu docs/devir/asama-F.md dosyasına kaydet; DURUM.md, ROADMAP.md ve aşama dosyasının durum/TODO alanlarını güncelle. Gerçek commit/push sonucunu yaz. Öğretmen imzası veya onayını doldurma.
+
+Gerçek final teslim özetini, doğrulanan bağlantıları ve varsa açık eksikleri ver. Yeni faz üretme.
+Engel varsa bu aşamanın devam promptunu ver ve somut engeli belirt.

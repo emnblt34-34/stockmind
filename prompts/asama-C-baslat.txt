@@ -1,0 +1,11 @@
+StockMind projesinde yalnız C aşaması: Yol haritası, sürümler ve AI kuralları üzerinde çalış.
+Bu iş numaralı bir geliştirme fazı değildir. Yalnız D aşaması Faz 1-15 içerir.
+
+Önce AGENTS.md, DURUM.md ve asamalar/C.md dosyalarını oku. DURUM.md ve docs/devir/asama-B.md içindeki B sonucunu kontrol et.
+Hedef: Yalnız D'de yürütülecek 15 fazı, kesin teknoloji sürümlerini ve AI kurallarını hazırlamak.
+Yalnız bu aşamanın kapsamını uygula; mevcut dosya/değişiklikleri koru. Bilinmeyen kimlik, bağlantı, test veya onay bilgisi üretme.
+
+Kabul ölçütlerini uygun belge/bağlantı/komut kontrolüyle gerçekten doğrula. Sonucu docs/devir/asama-C.md dosyasına kaydet; DURUM.md, ROADMAP.md ve aşama dosyasının durum/TODO alanlarını güncelle. Gerçek commit/push sonucunu yaz. Öğretmen imzası veya onayını doldurma.
+
+Başarıda prompts/faz-1-baslat.txt dosyasının TAM içeriğini kopyalanabilir kod bloğunda ver; sonraki işi kendiliğinden başlatma.
+Engel varsa bu aşamanın devam promptunu ver ve somut engeli belirt.

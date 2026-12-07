@@ -1,0 +1,29 @@
+# Öğretmen şablonuyla eşleştirme
+
+Kaynak: [Final_Proje_Dosyasi_Sablonu.pdf](teslim/Final_Proje_Dosyasi_Sablonu.pdf), 3 sayfa. İlk sayfa künye; ikinci A-D; üçüncü E-F ve imzalar. Bu belge öğretmenin imzalı formunun yerine geçmez.
+
+**Son düzeltme:** A/B/C hazırlık ve E/F teslim işleri numaralı fazlardan çıkarıldı. Yalnız D altında 15 geliştirme fazı var. PDF'de 15 sayısı yazılı değildir; sayı kullanıcının son açıklamasına göre belirlenmiştir.
+
+| Kod | Şablondaki beklenti | Karşılığı / kanıt | Şu an |
+|---|---|---|---|
+| A | Kapak, klasör hiyerarşisi, GitHub, dokümantasyon | asamalar/A.md; README ve gerçek depo | Taslak; gerçek depo ve künye bilgileri bekliyor |
+| B | Makalede problem, mimari, hedef kitle, kazanımlar | asamalar/B.md; PROJE_MAKALESI.md | Taslak; öğrenci/danışman incelemesi bekliyor |
+| C-a | Faz faz TODO biçiminde .md yol haritası | ROADMAP.md; roadmap/faz-1.md ... faz-15.md | D'ye ait 15 plan dosyası hazır |
+| C-b | Teknoloji ve sürümler net | C; docs/TEKNOLOJILER.md | Aday aileler var; kesin sürümler doğrulanmadı |
+| C-c | Her faz ayrı ve token dostu dosya | D için 15 ayrı faz dosyası; seçici bağlam | Kuralları yazılı |
+| C-d | Güvenlik, performans/hız, UX ve ön yüz kalitesi | ROADMAP.md, AGENTS.md, kalite ilkeleri | Uygulama kanıtı henüz yok |
+| C-e | GitHub yüklemesi ve düzenli geliştirme | A/C hazırlığı, D boyunca gerçek commit/push | Gerçek depo/commit henüz yok |
+| D-a | Her faz ayrı AI sohbetinde | D Faz 1-15; docs/devir/faz-N.md | Geliştirme başlamadı |
+| D-b | Sıralı fazlar ve yerelde hatasız sistem | D Faz 2-15; DURUM ve çalışma kayıtları | Bekliyor |
+| D-c | Fonksiyonel ve uç durum kontrolü | İlgili D fazlarında test; D Faz 15 bütünleşik kontrol | Test planı var; test çalıştırılmadı |
+| E | Production build, .env, DB geçişleri | asamalar/E.md; üretim hazırlığı kanıtı | D15 sonrasında, numaralı faz değil |
+| F | Canlı sistem, SSL, alan adı ve tüm işlevler | asamalar/F.md; gerçek URL/canlı kontrol | E sonrasında, numaralı faz değil |
+
+## Açık noktalar
+
+- Ayrı sohbet şartı PDF'de açıkça yazılıdır. D15 sonunda tüm proje tamamlanmış sayılmaz; E ve F kalır.
+- Yüklenen kopyada öğrenci/proje alanları boş; danışman Öğr. Gör. Celal DEMİR olarak basılıdır.
+- Ders adı/kodu, teslim tarihi ve kişisel künye bilgileri tahmin edilmez.
+- F'nin alan adı yönlendirmesi şartında platform alt alan adının yeterliliğini öğretmen belirler.
+- AI yardımı, gerçek kontroller ve öğrenci katkısı dürüstçe kaydedilir; imza/onay otomatik doldurulmaz.
+- Kapak ile README aynı bilgileri taşımalıdır; başlangıçta private depo önerilir.

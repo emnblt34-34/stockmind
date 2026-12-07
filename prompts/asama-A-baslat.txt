@@ -1,0 +1,11 @@
+StockMind projesinde yalnız A aşaması: Proje dosyası ve GitHub hazırlığı üzerinde çalış.
+Bu iş numaralı bir geliştirme fazı değildir. Yalnız D aşaması Faz 1-15 içerir.
+
+Önce AGENTS.md, DURUM.md ve asamalar/A.md dosyalarını oku. Başlangıç paketini ve gerçek GitHub erişimini kontrol et.
+Hedef: Hazırlanan başlangıç belgelerini doğru GitHub deposuna yerleştirip proje künyesini doğrulamak.
+Yalnız bu aşamanın kapsamını uygula; mevcut dosya/değişiklikleri koru. Bilinmeyen kimlik, bağlantı, test veya onay bilgisi üretme.
+
+Kabul ölçütlerini uygun belge/bağlantı/komut kontrolüyle gerçekten doğrula. Sonucu docs/devir/asama-A.md dosyasına kaydet; DURUM.md, ROADMAP.md ve aşama dosyasının durum/TODO alanlarını güncelle. Gerçek commit/push sonucunu yaz. Öğretmen imzası veya onayını doldurma.
+
+Başarıda prompts/asama-B-baslat.txt dosyasının TAM içeriğini kopyalanabilir kod bloğunda ver; sonraki işi kendiliğinden başlatma.
+Engel varsa bu aşamanın devam promptunu ver ve somut engeli belirt.

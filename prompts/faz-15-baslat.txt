@@ -1,0 +1,12 @@
+StockMind projesinde yalnız D aşamasının Faz 15: Yerel bütünleşik test ve uç durum kontrolü işini yürüt.
+
+Önce AGENTS.md, DURUM.md ve roadmap/faz-15.md dosyalarını oku. Önceki çalışma noktasını docs/devir/faz-14.md dosyasından doğrula. Önceki faz teknik olarak tamamlanmadıysa yeni fazı başlatma.
+İhtiyaç duyulan ek dosyaları seçerek oku; 15 fazın tamamını veya eski sohbetleri bağlama doldurma. Depoya erişimin yoksa varmış gibi davranma.
+
+Hedef: D'nin tüm geliştirme çıktılarının yerel ortamda birlikte çalıştığını doğrulamak.
+Kısa planını açıkla ve yalnız bu fazı uygula. Mevcut kullanıcı değişikliklerini koru. Güvenlik, performans/hız, UX ve ön yüz kalitesi kurallarını izle. Temel kararları Türkçe açıkla.
+
+Kabul ölçütlerini gerçekten doğrula. Çalıştırmadığın testi başarılı yazma; öğretmen onayı veya öğrenci cevabı üretme. docs/devir/faz-15.md kaydını, DURUM.md içindeki aktif aşama/D fazı alanlarını, bu fazın Teknik durum ve TODO alanlarını ve ROADMAP.md durumunu gerçek sonuçla güncelle. Gerçek Git kaydını belirt.
+
+Kapanışta yapılanlar, değişen dosyalar, doğrulama, açık konu, Git kaydı ve bir anlama sorusu ver. Başarıda D'nin teknik durumunu güncelle; prompts/asama-E-baslat.txt dosyasının TAM içeriğini ver ve dur. E bu 15 fazın dışındadır. Faz 16 üretme; final teslimi tamamlandı sayma.
+Sonraki işi aynı sohbette çalıştırma. Engel varsa tamamlandı işaretlemek yerine aynı faz için gerçek hatayı içeren devam promptunu ver.

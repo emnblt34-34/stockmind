@@ -1,0 +1,54 @@
+# StockMind iş kuralları - ilk sürüm
+
+Bu kurallar proje için önerilen ürün sözleşmesidir. Değişiklik yapılırsa ilgili faz, test ve arayüz metinleri birlikte güncellenir.
+
+## Kapsam ve erişim
+
+- Tek işletme, tek depo, tek yetkili yönetici rolü.
+- Yalnız sisteme önceden izin verilmiş oturum sahibi işlem yapar. Her kayıt olan kişi otomatik yönetici olmaz.
+- Ürünler tek temel birim olarak adet ile izlenir. Miktar pozitif tamsayıdır.
+- Para alanı kullanılacaksa kuruş tamsayısı veya veritabanı numeric türüyle ele alınır; yaklaşık ikili kayan noktayla para hesabı yapılmaz.
+- İlk sürümde çalışan rolü, çoklu işletme/depo, birim dönüşümü ve otomatik satın alma yoktur.
+
+## Ürün ve kategori
+
+SKU benzersiz ürün kodudur. Baş/son boşluk ve harf büyüklüğü politikası tutarlıdır. Ürün adı boş olamaz. Minimum stok sıfır veya pozitif tamsayıdır. Tedarik/güvenlik günleri sıfır veya pozitif tamsayıdır.
+
+Kategori yalnız ürünleri gruplamak içindir; basit bir liste/form yeterlidir. Hareketi olan ürün silinmez, arşivlenir. Arşivli ürüne yeni hareket yapılmaz. Açılış stoğu dahil miktar değişikliği ürün düzenleme ekranından doğrudan yapılmaz.
+
+## Stok hareketleri
+
+Türler: açılış, giriş, normal çıkış, gerekçeli düzeltme girişi, gerekçeli düzeltme çıkışı. Kaydedilen miktar her zaman pozitiftir; tür işareti belirler. Her hareket ürün, miktar, tür, tarih/saat, işlemi yapan kullanıcı ve gerekiyorsa açıklama içerir.
+
+Bakiye = açılış ve tüm girişler - tüm çıkışlar. Açılış da izlenebilir bir hareket türüdür. Bakiye negatif olamaz.
+
+Bakiye kontrolü, hareket ekleme ve bakiye güncelleme aynı atomik veritabanı işlemiyle yapılır. Eş zamanlı çıkışlar yanlış bakiyeye yol açmamalıdır. Bakiyeyi doğrudan değiştiren, hareket kaydını atlayan bir kullanıcı yolu bulunmamalıdır.
+
+Her işlem isteğinin benzersiz kimliği vardır. Aynı kimlik ve aynı içerik tekrar gönderilirse yeni hareket yaratılmaz. Aynı kimlikle farklı içerik gönderilirse çakışma hatası verilir. Bunu yalnız butonu devre dışı bırakarak çözmüş sayma.
+
+Geçmiş hareketler sessizce değiştirilmez/silinmez. Sayım farkları gerekçeli düzeltme hareketiyle kaydedilir. İade, sipariş ve muhasebe süreçleri bu ilk sürümün ayrı modülleri değildir.
+
+## Tarih ve raporlama
+
+Zaman damgaları tutarlı biçimde saklanır; iş günü görünümü Europe/Istanbul üzerinden değerlendirilir. Aralıklar başlangıç dahil, bitiş hariç olarak tanımlanır. Analizde bugün henüz tamamlanmamış olduğu için son 30 tamamlanmış gün kullanılır.
+
+Ürün sayısı ile toplam ürün adedi farklı ölçütlerdir. Stok çıkışı satış gelirine eşit değildir. Stok değeri gösterilirse mevcut adet × tanımlı birim maliyet üzerinden basit gösterge olarak adlandırılır; muhasebe kârı sayılmaz.
+
+CSV dışa aktarımı seçili filtrelerin tamamını kapsar; varsa satır sınırı kullanıcıya açıklanır. Türkçe karakterler, tırnaklar ve satır sonları doğru işlenir; formül çalıştırabilecek hücre içeriği güvenli hale getirilir.
+
+## Açıklanabilir stok önerileri
+
+1. Kritik stok: mevcut stok <= minimum stok.
+2. Gözlem süresi: son 30 tamamlanmış takvim günü. İşlemsiz günler de hesapta yer alır.
+3. Günlük ortalama: bu dönemdeki normal çıkış toplamı / 30.
+4. Yaklaşık stok yeterliliği: mevcut stok / günlük ortalama.
+5. Hedef gün: tedarik süresi + güvenlik günü.
+6. Önerilen sipariş: max(0, ceil(günlük ortalama × hedef gün - mevcut stok)).
+
+Örnek: 30 günde 90 adet normal çıkış, mevcut stok 15, tedarik 7 gün, güvenlik 3 gün ise ortalama 3 adet/gün; yeterlilik yaklaşık 5 gün; sipariş önerisi 15 adettir.
+
+İzlemenin ne zaman başladığı açık bir kayıtla tutulur; ilk çıkış tarihinden çıkarılmaz. 30 tamamlanmış günlük izleme geçmişi yoksa Yeterli veri yok gösterilir. Tam geçmiş var ama çıkış sıfırsa Bu dönemde çıkış yok gösterilir; sıfıra bölme veya sonsuz gün gösterimi yapılmaz. Kritik eşik uyarısı geçmiş olmasa da çalışır.
+
+Normal çıkış dışındaki açılış, giriş ve sayım düzeltmeleri tüketim ortalamasına dahil edilmez. Sentetik geçmiş kullanılacaksa açıkça demo verisi diye etiketlenir; gerçek işletme ölçümü sayılmaz.
+
+Öneri sabit tüketim varsayar; mevsimsellik, kampanya, rezervasyon, açık sipariş ve tedarik belirsizliğini modellemez. Eğitilmiş ML modeli, kesin talep tahmini veya otomatik satın alma değildir.

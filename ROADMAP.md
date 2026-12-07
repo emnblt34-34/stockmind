@@ -1,0 +1,53 @@
+# StockMind - D aşamasında 15 geliştirme fazı
+
+Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındadır. A/B/C hazırlık, E üretim hazırlığı, F canlı yayın ve teslim aşamasıdır. Kaynak PDF A-F yapısını gösterir; 15 sayısı kullanıcının açıklamasına dayanır.
+
+## A-F ana aşamaları
+
+| Aşama | İş | Faz sayımındaki yeri | Teknik durum |
+|---|---|---|---|
+| A | [Proje dosyası, künye ve GitHub](asamalar/A.md) | Hazırlık; faz değil | DEVAM_EDIYOR |
+| B | [Proje makalesi ve kapsam](asamalar/B.md) | Hazırlık; faz değil | PLANLANDI |
+| C | [Yol haritası, sürümler ve AI kuralları](asamalar/C.md) | Hazırlık; faz değil | PLANLANDI |
+| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | PLANLANDI |
+| E | [Üretim ortamına hazırlık](asamalar/E.md) | D sonrasında; faz değil | PLANLANDI |
+| F | [Canlı yayın ve final teslim](asamalar/F.md) | E sonrasında; faz değil | PLANLANDI |
+
+## D'nin 15 fazı
+
+| Faz | Konu | Resmî değerlendirme | Teknik durum |
+|---|---|---|---|
+| 1 | [Stitch tasarımı ve kullanıcı akışları](roadmap/faz-1.md) | D | PLANLANDI |
+| 2 | [Yerelde çalışan uygulama iskeleti](roadmap/faz-2.md) | D | PLANLANDI |
+| 3 | [Veritabanı modeli ve migration](roadmap/faz-3.md) | D | PLANLANDI |
+| 4 | [Giriş ve erişim denetimi](roadmap/faz-4.md) | D | PLANLANDI |
+| 5 | [Kategori yönetimi](roadmap/faz-5.md) | D | PLANLANDI |
+| 6 | [Ürün yönetimi](roadmap/faz-6.md) | D | PLANLANDI |
+| 7 | [Açılış stoğu ve stok girişi](roadmap/faz-7.md) | D | PLANLANDI |
+| 8 | [Stok çıkışı ve eş zamanlılık](roadmap/faz-8.md) | D | PLANLANDI |
+| 9 | [Hareket geçmişi ve gerekçeli düzeltme](roadmap/faz-9.md) | D | PLANLANDI |
+| 10 | [Arama, filtreleme ve sayfalama](roadmap/faz-10.md) | D | PLANLANDI |
+| 11 | [Kontrol paneli ve grafikler](roadmap/faz-11.md) | D | PLANLANDI |
+| 12 | [Açıklanabilir stok önerileri](roadmap/faz-12.md) | D | PLANLANDI |
+| 13 | [CSV raporu](roadmap/faz-13.md) | D | PLANLANDI |
+| 14 | [Kullanılabilirlik ve performans iyileştirmeleri](roadmap/faz-14.md) | D | PLANLANDI |
+| 15 | [Yerel bütünleşik test ve uç durum kontrolü](roadmap/faz-15.md) | D | PLANLANDI |
+
+## Çalışma sırası
+
+A, B ve C hazırlıkları tamamlanır. D'nin 15 fazı aynı proje içinde, sırayla ve her biri yeni AI sohbetinde yürütülür. Her fazın sonunda gerçek kontrol/devir kaydı yazılır. Başarılı Faz 1-14 sonunda sonraki fazın komutu; Faz 15 sonunda E komutu; E sonunda F komutu verilir. Final teslim özeti yalnız F sonunda verilir. Sonraki iş otomatik çalıştırılmaz.
+
+15 fazı aynı derste sırayla başlatma hedefi vardır; süre veya bitiş garantisi verilmez. A/B/C/E/F bu 15 faza ek numara olarak sayılmaz. Yapılmamış geliştirme veya onay tamamlandı gösterilmez.
+
+## Dört kalite önceliği
+
+1. Güvenlik: sırlar korunur; oturum/yetki sunucu ve DB'de denetlenir; stok değişikliği atomik ve izlenebilirdir.
+2. Performans ve hız: küçük kapsam, sayfalama, gerekli indeks ve az bağımlılık; bağlama yalnız gerekli dosyalar alınır.
+3. Kullanıcı deneyimi: anlaşılır Türkçe akış, boş/yükleniyor/hata durumları, klavye ve dar ekran kullanımı.
+4. Ön yüz tasarımı: Stitch'te seçilen tipografi, aralık, tablo ve buton sistemi tutarlı uygulanır.
+
+Ayrıntılar: [Kalite ilkeleri](docs/KALITE_ILKELERI.md). Güvenlik ve temel iş kuralı kontrolleri ilgili fazda yapılır; hepsi 15. faza ertelenmez.
+
+## Başlangıç ve engel kuralı
+
+Hazırlıklar yapılmadıysa [A başlangıç promptu](prompts/asama-A-baslat.txt) ile başlanır. A/B/C gerçekten tamamlandıysa [D Faz 1](prompts/faz-1-baslat.txt) başlatılır. Teknik engelde sonraki işe geçiş yerine aynı faz/aşamanın devam komutu verilir. DURUM.md gerçek aktif aşama ile D faz numarasını ayrı tutar.

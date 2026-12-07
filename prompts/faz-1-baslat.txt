@@ -1,0 +1,12 @@
+StockMind projesinde yalnız D aşamasının Faz 1: Stitch tasarımı ve kullanıcı akışları işini yürüt.
+
+Önce AGENTS.md, DURUM.md ve roadmap/faz-1.md dosyalarını oku. DURUM.md içindeki A, B ve C hazırlıklarının teknik durumunu ve docs/devir/asama-C.md kaydını kontrol et. Hazırlık tamamlanmadıysa D'yi başlatma; somut eksikleri bildir.
+İhtiyaç duyulan ek dosyaları seçerek oku; 15 fazın tamamını veya eski sohbetleri bağlama doldurma. Depoya erişimin yoksa varmış gibi davranma.
+
+Hedef: Kodlama öncesinde gerekli ekranları ve ortak tasarım kurallarını seçmek.
+Kısa planını açıkla ve yalnız bu fazı uygula. Mevcut kullanıcı değişikliklerini koru. Güvenlik, performans/hız, UX ve ön yüz kalitesi kurallarını izle. Temel kararları Türkçe açıkla.
+
+Kabul ölçütlerini gerçekten doğrula. Çalıştırmadığın testi başarılı yazma; öğretmen onayı veya öğrenci cevabı üretme. docs/devir/faz-1.md kaydını, DURUM.md içindeki aktif aşama/D fazı alanlarını, bu fazın Teknik durum ve TODO alanlarını ve ROADMAP.md durumunu gerçek sonuçla güncelle. Gerçek Git kaydını belirt.
+
+Kapanışta yapılanlar, değişen dosyalar, doğrulama, açık konu, Git kaydı ve bir anlama sorusu ver. Başarıda prompts/faz-2-baslat.txt dosyasının TAM içeriğini yeni sohbet için kod bloğunda ver ve dur.
+Sonraki işi aynı sohbette çalıştırma. Engel varsa tamamlandı işaretlemek yerine aynı faz için gerçek hatayı içeren devam promptunu ver.
