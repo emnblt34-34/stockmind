@@ -1,13 +1,13 @@
 # Güncel proje durumu
 
 - Güncelleme: 8 Aralık 2026.
-- Son yapılan iş: C'nin 15 faz/prompt denetimi, kesin sürümler, geçici uyumluluk kontrolü ve kalite kuralları tamamlandı; Supabase projesi ve PostgreSQL 17.12 kullanıcının yetkili panelindeki sorguyla doğrulandı.
+- Son yapılan iş: Kullanıcının isteğiyle GitHub deposu public yapıldı; GitHub API ve oturumsuz erişim doğrulandı. C teknik olarak tamamlandı; D başlamadı.
 - Aktif ana aşama: C — TAMAMLANDI; kullanıcı yeni sohbette D Faz 1'i başlatabilir.
 - Aktif D faz numarası: Yok; D başlamadı.
 - Teknik olarak tamamlanan D fazı: Yok.
 - Sonraki iş: Kullanıcı başlattığında D Faz 1 — Stitch tasarımı ve kullanıcı akışları; prompts/faz-1-baslat.txt.
 - GitHub hesabı: Kullanıcının verdiği emnblt34-34.
-- GitHub hedefi: Kullanıcı emnblt34-34/stockmind özel (private) deposunu onayladı.
+- GitHub görünürlüğü: emnblt34-34/stockmind herkese açık (public). Başlangıçtaki private tercih, kullanıcının 8 Aralık 2026 tarihli açık talebiyle değiştirildi.
 - Gerçek depo URL'si / ilk commit: https://github.com/emnblt34-34/stockmind — 883a6f93369d6a33da4149fdec9c0a5da2d1c705; main dalına push ve uzak dosya ağacı doğrulandı. Kapanış kaydı sonraki dokümantasyon commit'inde tutulur.
 - B içerik commit'i: cb1246b6fed7f5591c7135bd5f6b80de50864498; makale ve mimari kaynak kaydı main dalına gönderildi, uzak commit doğrulandı. B kapanış kayıtları ayrı dokümantasyon commit'inde tutulur.
 - C hazırlık commit'i: bb96839322fee4fe4be303aad446961ee2f372af; 26 dosyadaki sürüm/yol haritası/kalite hazırlığı main dalına gönderildi, yerel ve uzak commit eşleşti. Daha sonra alınan Supabase sorgu kanıtı ve kapanış kaydı ayrı dokümantasyon commit'inde tutulur.
@@ -33,14 +33,16 @@ Teknik tamamlanma gerçek çıktı ve doğrulama gerektirir; danışman imzası 
 
 ## Açık bilgiler
 
-Öğrenci adı/numarası, ders adı/kodu, teslim tarihi ve F'deki alan adı şartının kabul biçimi bilinmiyor; tahmin edilmeyecek. A/B/C teknik hazırlıkları tamamlandı. Supabase ulebuqbhambulpkmewkg projesi, yetkili kullanıcı paneli ve PostgreSQL 17.12 / 170012 sorgu çıktısıyla doğrulandı. Asistan CLI/MCP bağlantısı henüz yok; D Faz 3'te migration öncesinde hazırlanacak. Projenin görünen adı/bölgesi ayrıca okunacak; bu alanlar tahmin edilmedi. Öğrenci anlatımı ve danışman değerlendirmesi bekliyor. Künye ve öğretmen erişimi teslim öncesinde tamamlanmalı.
+Öğrenci adı/numarası, ders adı/kodu, teslim tarihi ve F'deki alan adı şartının kabul biçimi bilinmiyor; tahmin edilmeyecek. A/B/C teknik hazırlıkları tamamlandı. Supabase ulebuqbhambulpkmewkg projesi, yetkili kullanıcı paneli ve PostgreSQL 17.12 / 170012 sorgu çıktısıyla doğrulandı. Asistan CLI/MCP bağlantısı henüz yok; D Faz 3'te migration öncesinde hazırlanacak. Projenin görünen adı/bölgesi ayrıca okunacak; bu alanlar tahmin edilmedi. Öğrenci anlatımı ve danışman değerlendirmesi bekliyor. Künye teslim öncesinde tamamlanmalı; öğretmenin kaynak dosyalara erişimi public bağlantıyla mümkün.
 
-Kullanıcı künye alanlarını kendisi dolduracağını belirtti; bu alanlar için tekrar bilgi talep edilmeyecek. GitHub CLI oturumu emnblt34-34 hesabıyla doğrulandı. Git yazarlığı bu depoya özel hesap adı ve GitHub noreply adresiyle ayarlandı. Öğretmenin özel depoya erişim yöntemi henüz belirlenmedi.
+Kullanıcı künye alanlarını kendisi dolduracağını belirtti; bu alanlar için tekrar bilgi talep edilmeyecek. GitHub CLI oturumu emnblt34-34 hesabıyla doğrulandı. Git yazarlığı bu depoya özel hesap adı ve GitHub noreply adresiyle ayarlandı. Öğretmen herkese açık depo bağlantısından dosyaları görüntüleyebilir.
 
 A kontrolleri [A devir kaydında](docs/devir/asama-A.md) korunuyor. B'de makale iş kuralları ve test planıyla karşılaştırıldı; dokuz gereksinim, altı kullanıcı senaryosu, sayısal örneklerin aritmetiği, belge bağlantıları ve Git biçimi kontrol edildi. Next.js/Supabase mimarisine ilişkin dört resmî kaynak incelendi; bu işlem kesin sürüm seçimi değildir. Makale commit'inin GitHub main dalına gönderimi doğrulandı. Uygulama testi/build çalıştırılmadı; henüz uygulama yok. Ayrıntılar [B devir kaydında](docs/devir/asama-B.md) yer alır.
 
 C'de 16 tam paket sürümü resmî npm kayıtlarından doğrulandı. Sistem varsayılanı Node 24.20.0 / npm 11.19.0; hedef sürüm geçici taşınabilir Node 24.23.0 / npm 11.21.3 ile çalıştırıldı ve dosya özeti doğrulandı. Sıkı engine/peer çözümlemesi geçti; npm audit 0 bilinen açık bildirdi. Gerçek uygulama, kök package.json/package-lock.json veya iş tablosu oluşturulmadı. [C devir kaydı](docs/devir/asama-C.md), [Supabase hazırlığı](docs/SUPABASE_HAZIRLIK.md).
 
 ## Sıradaki komut
+
+Depo görünürlük kaydı (8 Aralık 2026): Codex, Git/GitHub CLI ve Python kullanıldı. Uzak depo emnblt34-34/stockmind, başlangıç görünürlüğü PRIVATE ve yetki ADMIN olarak doğrulandı. Git geçmişindeki 121 dosya nesnesinde denetlenen token, özel anahtar, parolalı bağlantı, oturum bağlantısı ve JWT örüntüleri bulunmadı; GitHub Actions çalışması yoktu. Kullanıcının talebiyle görünürlük PUBLIC yapıldı. GitHub CLI PUBLIC, kimlik doğrulamasız API isteği HTTP 200 / private=false döndürdü. README.md, 00_BASLA.md, docs/DAGITIM.md ve bu dosya güncellendi; görünürlük değişikliği GitHub ayarıdır, belge değişiklikleri ayrı Git commit'iyle kaydedilir. Önceki aşama devirlerindeki private ifadeleri o tarihteki durumu anlatır.
 
 prompts/faz-1-baslat.txt dosyasının tam içeriğiyle D Faz 1 yeni sohbette başlatılabilir. C devir kaydı docs/devir/asama-C.md içindedir. D bu oturumda başlatılmadı.

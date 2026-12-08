@@ -84,7 +84,7 @@ Bu açıklanabilir bir proje kuralıdır, eğitilmiş model değildir. Yeterli g
 
 ## 7. GitHub ve eksik bilgiler
 
-Hesap: emnblt34-34. Gerçek depo: https://github.com/emnblt34-34/stockmind; görünürlük private. Başlangıç belgeleri normal dosyalar olarak aktarıldı, A/B commit ve push işlemleri doğrulandı. Öğretmenin özel depoya erişimi ayrıca düzenlenecek.
+Hesap: emnblt34-34. Gerçek depo: https://github.com/emnblt34-34/stockmind; görünürlük public. Kullanıcının 8 Aralık 2026 tarihli isteğiyle herkese açıldı ve oturumsuz erişim doğrulandı. Başlangıç belgeleri normal dosyalar olarak aktarıldı; gerçek commit/push kayıtları devir dosyalarında. Öğretmen depo bağlantısını doğrudan açabilir.
 
 Öğrenci adı/numarası, ders adı/kodu, teslim tarihi ve F'de platform alt alan adının kabulü henüz doğrulanmadı. Danışman kaynak PDF'de Öğr. Gör. Celal DEMİR. Bu bilgiler tahmin edilmez. A/B/C taslaklarının hazırlanmış olması teknik tamamlanma veya öğretmen onayı anlamına gelmez.
 
