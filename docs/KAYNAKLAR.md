@@ -1,6 +1,6 @@
 # Resmî kaynaklar
 
-Kontrol tarihi: 7 Aralık 2026. Araç ve sürüm bilgileri değişebilir; gerçek kurulumda tekrar doğrulanır. Proje iş kuralları ve faz sıralaması bu proje için hazırlanmış önerilerdir.
+Başlangıç listesinin tarihi: 7 Aralık 2026. Bu tarih, aşağıdaki tüm bağlantı ve sürüm iddialarının bu oturumda doğrulandığı anlamına gelmez. Araç/model ve kesin sürüm bilgileri C aşamasında, kurulum uyumu D Faz 2'de doğrulanacaktır. Proje iş kuralları ve faz sıralaması bu proje için hazırlanmış önerilerdir.
 
 | Kod | Kaynak | Kullanılan bilgi |
 |---|---|---|
@@ -16,6 +16,17 @@ Kontrol tarihi: 7 Aralık 2026. Araç ve sürüm bilgileri değişebilir; gerçe
 | K9 | [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security) | Veri erişimi politikaları ve gizli anahtarların korunması |
 | K10 | [Supabase database functions](https://supabase.com/docs/guides/database/functions) | Veritabanı işlevleri ve güvenli çağırma/yetki sınırları |
 | K11 | [Vercel Git deployment](https://vercel.com/docs/git) ve [Node 26 LTS duyurusu](https://vercel.com/changelog/node-js-26-lts-is-now-generally-available-on-vercel) | Git tabanlı dağıtım ve desteklenen Node ana sürümü |
+
+## B aşamasında doğrulanan mimari kaynaklar — 8 Aralık 2026
+
+| Kaynak | Bu aşamada kontrol edilen bilgi | Kapsam sınırı |
+|---|---|---|
+| [Next.js başlangıç](https://nextjs.org/docs/app/getting-started) | React uygulama yapısı, sunucu/istemci bileşenleri ve veri işlemleri dokümantasyonu | Kesin sürüm seçilmedi; kurulum yapılmadı |
+| [Supabase Auth](https://supabase.com/docs/guides/auth) | Kimlik doğrulama, oturum ve RLS ile erişim denetimi ilişkisi | Giriş yöntemi veya kullanıcı hesabı kurulmadı |
+| [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security) | Kayıt erişimini politika ifadeleriyle sınırlandırma | StockMind politikaları henüz yazılmadı veya test edilmedi |
+| [Supabase veritabanı işlevleri](https://supabase.com/docs/guides/database/functions) | İşlevlerin yetki bağlamı ve çağırma izinlerinin ayrıca sınırlandırılması | Stok işlevi, migration veya veritabanı testi oluşturulmadı |
+
+Makalede bu dört kaynağa doğrudan bağlantı verilir. Üstteki başlangıç listesinin diğer bağlantıları, model adları ve sürüm iddiaları bu B kontrolünün kapsamı dışındadır; doğrulanmış karar olarak kullanılmaz.
 
 ## Ders belgesi
 
