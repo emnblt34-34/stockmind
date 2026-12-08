@@ -7,6 +7,8 @@ Bu hazırlık paketinin taslağı 7 Aralık 2026'da yapay zekâ yardımıyla haz
 | İş | Araç / model | Gerçek durum |
 |---|---|---|
 | Başlangıç planı ve prompt taslakları | ChatGPT | Taslak hazırlandı; öğrenci incelemesi bekliyor |
+| A/B teknik hazırlığı | Codex (GPT-6 tabanlı; kesin alt sürüm görünmüyor) | Gerçek belge kontrolleri ve GitHub gönderimleri devir kayıtlarında |
+| C sürüm/yol haritası hazırlığı | Codex, resmî dokümantasyon, npm/Git/Supabase CLI | Paket çözümlemesi ve belge incelemesi yapıldı; gerçek Supabase proje erişimi/PG sürümü henüz bekliyor |
 | Uygulama kodu | Codex önerildi | Henüz çalıştırılmadı |
 | Arayüz tasarımı | Stitch önerildi | Henüz üretilmedi |
 | İkinci kod incelemesi | Claude Opus 5.5 isteğe bağlı | Henüz yapılmadı |
@@ -15,3 +17,5 @@ Bu hazırlık paketinin taslağı 7 Aralık 2026'da yapay zekâ yardımıyla haz
 Öğrenci, kullandığı desteği saklamadan yazmalı; yapmadığı test/saha çalışmasını veya anlamadığı kodu açıklamış gibi göstermemelidir. Öğretmen imzası ve özgünlük beyanı otomatik doldurulmaz.
 
 İki kodlama asistanı aynı dal ve aynı dosyalarda eş zamanlı yazmamalıdır. İkinci inceleme görevinde yalnız okuma kullanılır; düzeltme ana geliştirme akışında yapılır.
+
+C kontrolünde Claude Opus 5.5'in resmî duyurusu doğrulandı; hesap erişimi veya gerçek kullanım doğrulanmadı. AI araçlarının varlığı, uygulamanın paket sürümü veya çalışan ürün kanıtı sayılmaz. C'deki geçici bağımlılık çözümlemesi, npm audit ve belge denetimleri uygulama fonksiyon testi değildir.

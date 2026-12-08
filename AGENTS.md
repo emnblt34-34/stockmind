@@ -22,6 +22,16 @@ Gerekli ek belge/kod dosyalarını seçerek oku; 15 fazı veya eski sohbetleri b
 
 Arayüz, iş kuralları, veri erişimi ve analiz ayrı sorumluluklarda olsun. Gereksiz sınıf hiyerarşisi/mikroservis/paket kurma. Sürümleri sessizce değiştirme. C'de seçilen sürümler D Faz 2 kurulumunda doğrulanır; kilit dosyası gerçek kurulumda üretilir.
 
+## C sürüm ve doğrulama kararları
+
+- Kesin paket sürümleri için docs/TEKNOLOJILER.md ve docs/dogrulama/asama-C-surumler.json esas alınır. Geçici uyumluluk denemesi gerçek uygulama kurulumu veya test sonucu sayılmaz.
+- D Faz 2'de etkin Node/npm sürümünü, .nvmrc hedefini ve Vercel Node 24.x kararını karşılaştır. Sistem genelindeki araçları sessizce değiştirme.
+- Tek paket yöneticisi npm'dir. Doğrudan paketleri tam sürümle kaydet; gerçek package-lock.json D Faz 2'de oluşur, sonraki kurulumlar npm ci kullanır. --force ve --legacy-peer-deps ile uyumsuzlukları gizleme.
+- Lint/biçimlendirme Biome, tip kontrolü TypeScript'tir. Lint, typecheck ve build ayrı doğrulamalardır; başarılı build diğerlerini yapılmış göstermez.
+- Saf hesaplar Vitest; tarayıcı akışları Playwright; stok/yetki bütünlüğü gerçek geliştirme veritabanı üzerinde kontrol edilir. Eş zamanlılık ve RLS sonucunu yalnız mock veya aritmetik kontrolünden çıkarma.
+- Supabase proje erişimi ve PostgreSQL tam sürümü docs/SUPABASE_HAZIRLIK.md içinde gerçek gözlemle kaydedilir. Örnek proje kimliği, başarılı giriş, migration veya DB sürümü üretme.
+- Kalite ilkelerinin faz/test eşleşmesi ROADMAP.md ve docs/TEST_PLANI.md içindedir. İlgili işte gerekli kayıtları oku; tüm faz dosyalarını birlikte bağlama taşıma.
+
 ## 1. Güvenlik
 
 - Token, parola, özel anahtar ve gerçek kullanıcı verisini depoya/sohbete yazma.

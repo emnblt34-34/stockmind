@@ -1,4 +1,6 @@
-# Teknolojiler ve sürüm kararı
+# Teknolojiler ve kesin sürüm kararı
+
+Doğrulama tarihi: **8 Aralık 2026**. Paket kararları ve geçici uyumluluk kontrolü hazır; Supabase geliştirme projesi ve gerçek PostgreSQL sürümü henüz doğrulanmadı. C'nin son durumu [DURUM.md](../DURUM.md) içindedir.
 
 ## Seçilen yaklaşım
 
@@ -6,29 +8,79 @@ Kullanıcı 7 Aralık 2026'da öğretmenin dil/framework zorunluluğu olmadığ�
 
 Bu seçim bir mühendislik önerisidir. Web uygulaması; arayüz, veri modeli ve yetkilendirme öğrenmeyi yine gerektirir. İlk sürümde ORM, Redis, mikroservis, ücretli LLM API ve mobil istemci eklenmez.
 
-## 7 Aralık 2026 itibarıyla araştırılmış adaylar
+## Çalışma ortamı
 
-| Bileşen | Önerilen aile / gözlem | Kesin kullanılan sürüm |
+| Bileşen | Gözlenen / seçilen değer | Karar ve kanıt |
 |---|---|---|
-| Node.js | 26.x LTS; Vercel desteği resmî duyuruda mevcut [K11] | C aşamasında gerçek yerel sürüm kaydedilecek |
-| npm | Seçilen Node ile uyumlu tek paket yöneticisi | C aşamasında kaydedilecek |
-| Next.js | 16.x Active LTS; kurulum belgesinde 16.5.0 etiketi görülüyor [K5] | C aşamasında güvenlik/uyumluluk kontrolüyle seçilecek |
-| React / react-dom | 19.3.x ailesi; seçilen Next sürümüyle birlikte doğrulanacak [K6] | C aşamasında seçilecek |
-| TypeScript | Seçilen Next ile doğrulanmış kararlı sürüm; sürüm numarası tahmin edilmedi [K8] | C aşamasında seçilecek |
-| Tailwind CSS | 4.x ailesi; resmî rehber 4.3 etiketli [K7] | C aşamasında seçilecek |
-| Supabase JS / SSR yardımcıları | Seçilen auth yaklaşımının gerektirdiği en küçük SDK listesi | C aşamasında seçilecek |
-| PostgreSQL | Supabase projesinde gerçekten kullanılan sürüm | Proje erişiminde gözlenip kaydedilecek |
-| Test araçları | İş kuralı testleri için Vitest; gerekli uçtan uca kontrol için Playwright adayı | C aşamasında ihtiyaç/uyumluluk ve kesin sürüm doğrulanacak |
-| Grafik | Önce sade SVG/CSS ve erişilebilir veri tablosu; ek grafik paketi zorunlu değil | Paket eklenirse C aşaması kararı ve sürüm kaydı gerekir |
-| Vercel | Yönetilen dağıtım hizmeti; GitHub kaynaklı dağıtım [K11] | Dağıtım ayarları ve Node ana sürümü kaydedilecek |
+| Başlangıçtaki yerel Node / npm | 24.20.0 / 11.19.0 | Komutlarla gözlendi; sistem geneli değiştirilmedi. |
+| Seçilen geliştirme Node / npm | **24.23.0 / 11.21.3** | Resmî Node dağıtımından geçici taşınabilir Windows paketi indirildi; SHA-256 doğrulandı ve iki sürüm çalıştırılarak gözlendi. |
+| Hedef Vercel Node | **24.x** | Desteklenen ana sürüm. D Faz 2'de engines.node ve E'de Vercel ayarı 24.x olacak; platform küçük/yama sürümlerini yönetir. |
+| Paket yöneticisi | **npm 11.21.3** | D Faz 2'de packageManager npm@11.21.3 ve tek gerçek package-lock.json kullanılacak. |
+| Supabase CLI | **3.5.0** | npx ile tam sürüm seçilerek yardım ve giriş komutları çalıştırıldı; aynı sürümle proje/migration işlemleri yapılacak. |
 
-Bu tablo kurulum yapıldığı anlamına gelmez. **Kesin sürümler seçilmeden öğretmenin C kriteri tamamlandı sayılamaz.** Hizmet/araç model adları ile uygulamanın paket sürümleri birbirine karıştırılmaz.
+Node 24 LTS ve Vercel 24.x desteği resmî belgelerde doğrulandı. Önceki Node 26 adayı yerine, yerel ortamla aynı ana sürümdeki güncel Node 24 yaması seçildi. [Node sürümleri](https://nodejs.org/en/about/previous-releases), [Node dağıtım kaydı](https://nodejs.org/dist/index.json), [Vercel Node desteği](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions).
 
-## C aşamasının somut çıktısı
+[.nvmrc](../.nvmrc) hedef sürümü kaydeder; Windows'ta otomatik kurulum yaptığı varsayılmaz. D Faz 2'de etkin Node/npm bu tabloyla karşılaştırılır. Geçici doğrulama aracının çalışması sistemde kalıcı kurulum yapıldığı anlamına gelmez.
 
-Her kullanılacak paket için paket adı, tam sürüm, doğrulanan resmî kaynak, doğrulama tarihi ve seçim gerekçesi yazılacak. Yerel Node/npm sürümleri ve hedef barındırma ana sürümü kaydedilecek. Deneysel/beta sürümler varsayılan seçim olmayacak.
+## Uygulama ve geliştirme paketleri
 
-Kurulum D'nin 2. fazında yapıldığında gerçek çözülen sürümler bu tabloyla karşılaştırılacak; package-lock.json depoya eklenecek. Sürüm farkı varsa kayıt güncellenecek, sessizce geçilmeyecek. Kilit dosyası oluşmadan oluşmuş gibi gösterilmeyecek. Üretim servisinin patch güncellemelerini sonsuza kadar sabitleme garantisi verilmeyecek.
+Tüm satırlar 8 Aralık 2026'da doğrulanan tam kararlı sürümlerdir; latest, ^, ~, canary veya beta seçimi kullanılmaz. Bunlar **kurulum için seçilen sürümlerdir**; uygulamanın kurulmuş bağımlılıkları değildir. Kaynaklar yayımlayan ekibin npm kayıtlarıdır.
+
+| Paket | Tam sürüm | Kullanım / gerekçe | Kaynak |
+|---|---|---|---|
+| next | 16.5.1 | App Router; desteklenen 16.x ailesi | [Kayıt](https://registry.npmjs.org/next/16.5.1) |
+| react | 19.3.1 | Arayüz; Next'in React 19 aralığında | [Kayıt](https://registry.npmjs.org/react/19.3.1) |
+| react-dom | 19.3.1 | React ile aynı yama sürümü | [Kayıt](https://registry.npmjs.org/react-dom/19.3.1) |
+| @supabase/supabase-js | 2.120.0 | Auth/veri erişimi; Node >=22 şartı karşılanıyor | [Kayıt](https://registry.npmjs.org/@supabase/supabase-js/2.120.0) |
+| @supabase/ssr | 0.12.7 | Sunucu/istemci oturum yardımcıları; SDK ^2.114.0 aralığıyla uyumlu | [Kayıt](https://registry.npmjs.org/@supabase/ssr/0.12.7) |
+| typescript | 6.0.3 | Kararlı TypeScript 6; gerçek uygulama tip kontrolü D Faz 2'de | [Kayıt](https://registry.npmjs.org/typescript/6.0.3) |
+| tailwindcss | 4.3.5 | Ortak arayüz stilleri | [Kayıt](https://registry.npmjs.org/tailwindcss/4.3.5) |
+| @tailwindcss/postcss | 4.3.5 | Tailwind ile aynı sürümde PostCSS eklentisi | [Kayıt](https://registry.npmjs.org/@tailwindcss/postcss/4.3.5) |
+| postcss | 8.5.34 | Tailwind/Next stil derleme hattı | [Kayıt](https://registry.npmjs.org/postcss/8.5.34) |
+| @types/node | 24.19.4 | Node 24 tip ailesi | [Kayıt](https://registry.npmjs.org/@types/node/24.19.4) |
+| @types/react | 19.3.3 | React 19.3 tipleri | [Kayıt](https://registry.npmjs.org/@types/react/19.3.3) |
+| @types/react-dom | 19.3.0 | React DOM 19.3 tipleri | [Kayıt](https://registry.npmjs.org/@types/react-dom/19.3.0) |
+| @biomejs/biome | 2.6.10 | Tek lint/biçimlendirme aracı | [Kayıt](https://registry.npmjs.org/@biomejs/biome/2.6.10) |
+| vitest | 5.1.2 | Saf analiz ve anlamlı iş kuralı testleri; gerektiğinde SDK ile geliştirme DB kontrolleri | [Kayıt](https://registry.npmjs.org/vitest/5.1.2) |
+| vite | 8.4.2 | Vitest'in gerekli bağımlılığı; ayrı uygulama sunucusu kurulmaz | [Kayıt](https://registry.npmjs.org/vite/8.4.2) |
+| @playwright/test | 1.65.2 | Giriş, temel tarayıcı akışları, klavye/dar ekran kontrolleri | [Kayıt](https://registry.npmjs.org/@playwright/test/1.65.2) |
+
+İlk beş satır uygulama bağımlılığı, kalanlar geliştirme bağımlılığıdır. Test araçlarının kurulu olması testlerin yapıldığı anlamına gelmez. Grafik için ek paket seçilmedi; sade SVG/CSS ve erişilebilir veri tablosu kullanılacak.
+
+### Lint seçimi
+
+İlk aday eslint-config-next 16.5.1, TypeScript için <6.1.0 ister; güncel TypeScript 7.0.2 bu aralıkta değildir. ESLint 10.16.0 ile denenen aynı yapı, alt bağımlılık eslint-plugin-import 2.32.0 en fazla ESLint 9 kabul ettiği için sıkı npm çözümlemesinde reddedildi. Uyumlu ESLint 9.39.5 ise resmî olarak destek sonundadır. Bu nedenle **Biome 2.6.10** seçildi; eski ESLint zinciri pakete alınmayacak.
+
+Next.js kurulum belgesi Biome seçeneğini destekler. Tip kontrolü ayrıca TypeScript ile yapılır. next build lint çalıştırmış sayılmaz; D Faz 2'de lint (Biome), typecheck (tsc) ve build ayrı komutlar olacaktır. [Next.js lint kurulumu](https://nextjs.org/docs/app/getting-started/installation), [ESLint destek durumu](https://eslint.org/version-support/), [Biome kurulumu](https://biomejs.dev/installation/quick-start/).
+
+## Gerçek uyumluluk kontrolü ve sınırı
+
+Depo dışındaki geçici dizinde seçilen 16 paketle deneme manifesti hazırlandı. Doğrulanan Node 24.23.0 / npm 11.21.3 ile şu komutlar geçti:
+
+```text
+npm install --package-lock-only --ignore-scripts --strict-peer-deps --engine-strict --no-audit --no-fund
+npm audit --json
+```
+
+İlk komut bağımlılık ve engine aralıklarını çözümledi; yaşam döngüsü betikleri veya uygulama kurulumu çalıştırılmadı. İkinci komut geçici ağacın 183 bağımlılık kaydı için 0 bilinen açık bildirdi. Bu sonuç güvenlik garantisi veya çalışma zamanı testi değildir. Tam sürüm, bağımlılık aralığı, Node dosya özeti ve denetim özeti [C sürüm kanıtındadır](dogrulama/asama-C-surumler.json).
+
+Geçici çözümleme kilidi **projenin kilit dosyası değildir** ve depoya taşınmadı. Proje kökünde henüz package.json, package-lock.json veya node_modules yok. Gerçek kilit D Faz 2'de kurulumla üretilip Git'e eklenir; sonrasında npm ci kullanılır. Yeni bulgu veya uyumsuzluk çıkarsa karar ve kilit birlikte güncellenir. --force veya --legacy-peer-deps ile uyumsuzluk gizlenmez.
+
+## Supabase ve PostgreSQL
+
+| Alan | Gerçek durum |
+|---|---|
+| Yetkili hesap / proje erişimi | Henüz araç üzerinden doğrulanmadı; hesap/organizasyon hazırlığı sürüyor. |
+| Geliştirme projesi | Henüz doğrulanmadı; önerilen ad stockmind-dev. |
+| PostgreSQL tam sürümü | **BEKLİYOR**; gerçek projede salt okunur sürüm sorgusu çalıştırılmalı. |
+| Auth servis sürümü | Yönetilen hizmet; SDK sürümleri sabit, hizmet yaması sabitlenmiş değil. |
+| İş tabloları / migration | Henüz yok; D Faz 3 kapsamı. |
+
+Hesap erişimi ve PostgreSQL sürümü C'nin açık kabul maddesidir; tahmin edilen sürüm yazılmaz. Adımlar [Supabase hazırlığındadır](SUPABASE_HAZIRLIK.md).
+
+## AI araçları
+
+Codex kodlama desteği, Stitch D Faz 1 tasarımı için kullanılacak. Claude Opus 5.5 isteğe bağlı ikinci inceleyicidir; resmî duyurusu kontrol edildi, kullanıcının erişimi/kullanımı doğrulanmadı. Bunlar uygulama npm bağımlılığı değildir. Gerçekte kullanılan araç/model bilgisi ilgili devir kaydına yazılır.
 
 ## Modül sınırları
 

@@ -27,9 +27,15 @@
 | T21 | Klavye, dar ekran, boş/yükleniyor/hata | Temel işlevler kullanılabilir | D14-D15 |
 | T22 | Production build ve gerekli env/migration | Gerçek build başarılı, eksik ayar yok | E |
 | T23 | Canlı HTTPS, auth, veri ve rapor | Gerçek demo üzerinde temel kontroller başarılı | F |
+| T24 | Kategori ekleme/düzenleme; boş/tekrar ad ve bağlı ürün varken silme | Geçerli kayıt çalışır; geçersiz işlem ve ilişkiyi bozan silme reddedilir | D5 |
+| T25 | Gerekçesiz düzeltme veya eski hareketi doğrudan değiştirme/silme | Geçmiş korunur; yalnız gerekçeli yeni düzeltme işlenir | D9 |
+| T26 | 30 günde 90 normal çıkış, stok 40, tedarik7/güvenlik3 | max(0, ceil(30−40)) = 0; negatif sipariş önerilmez | D12 |
+| T27 | Bugünkü çıkış, işlemsiz gün ve izleme başlangıcı sınırı | Bugün hariç son 30 tamamlanmış Europe/Istanbul günü kullanılır; payda 30, kısa geçmişte veri yetersiz | D12 |
 
 D4 gibi ifadeler D aşamasının ilgili fazını gösterir. E ve F numaralı faz değildir.
 
 Kritik iş kuralları otomatik testle desteklenir. Görsel/etkileşim kontrolleri gerçek ekran incelemesiyle yapılır. Doküman düzenlemeleri için anlamsız uygulama testleri yazılmaz.
 
 Demo verisinde bir kaç ürün ve elle hesaplanabilir küçük hareket seti kullanılır. Analiz için 30 günlük sentetik geçmiş varsa sentetik olduğu açıkça belirtilir. Güvenlik ve stok kontrolleri geçmiyorsa faz tamamlandı sayılmaz.
+
+C'de yalnız test planı ve araç sürümleri doğrulandı. D2'de gerçek lint, tip kontrolü, build ve yerel açılış kontrolü; D3'te temiz geliştirme şemasına migration/kısıt kontrolü ayrıca yapılacaktır. Vitest ve Playwright tam sürümleri docs/TEKNOLOJILER.md içindedir. T07 gerçek eş zamanlı iki istekle, T02/T11/T25 doğrudan sunucu/DB sınırından denenir; yalnız form veya mock testi bu ölçütleri karşılamaz.

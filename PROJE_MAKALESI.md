@@ -47,7 +47,7 @@ Aşağıdaki sayılar sentetik örneklerdir; çalışan uygulamada elde edilmiş
 
 ## 4. Önerilen çözüm mimarisi
 
-Arayüzün React, Next.js, TypeScript ve Tailwind CSS ile geliştirilmesi; veritabanı ve oturum işlemleri için Supabase PostgreSQL ve Auth kullanılması planlanmaktadır. Next.js, React arayüzüyle sunucudaki veri işlemlerini aynı uygulama yapısında düzenlemek için seçilmiştir. Kesin sürümler ve kurulum uyumluluğu C aşamasında doğrulanacaktır. [Next.js başlangıç dokümantasyonu](https://nextjs.org/docs/app/getting-started).
+Arayüzün React, Next.js, TypeScript ve Tailwind CSS ile geliştirilmesi; veritabanı ve oturum işlemleri için Supabase PostgreSQL ve Auth kullanılması planlanmaktadır. Next.js, React arayüzüyle sunucudaki veri işlemlerini aynı uygulama yapısında düzenlemek için seçilmiştir. C'nin tam paket kararları ve kalan veritabanı kontrolü [teknoloji kaydındadır](docs/TEKNOLOJILER.md); gerçek kurulum D Faz 2'de doğrulanacaktır. [Next.js başlangıç dokümantasyonu](https://nextjs.org/docs/app/getting-started).
 
 ```mermaid
 flowchart TD
@@ -89,7 +89,7 @@ Proje, öğretmenin A-F ana değerlendirme aşamalarıyla izlenecektir. A proje 
 
 Yalnız D aşaması 15 geliştirme fazına ayrılacaktır. Her D fazı yeni bir AI sohbetinde başlatılacak; gerçek çıktı, doğrulama ve GitHub ilerlemesi kaydedilecektir. Başarılı Faz 1-14 sonunda sonraki fazın başlangıç promptu verilecek; kullanıcı aynı projede yeni sohbet açarak devam edecektir. D'nin 15. fazından sonra E üretim hazırlığı, E'den sonra F canlı yayın ve final teslim aşaması yürütülecektir. D'nin tamamlanması tek başına final tesliminin tamamlandığı anlamına gelmez.
 
-Kullanıcının hedefi D'nin 15 fazını aynı derste sırayla çalıştırmaktır; süre erişim, kurulum ve hata giderme gereksinimlerine bağlıdır. Proje planında kodlama desteği için Codex, arayüz tasarımı için Stitch ve gerektiğinde ikinci inceleme aracı kullanımı yer almaktadır. Kesin araç/model sürümleri ve erişimleri C aşamasında doğrulanacaktır. AI yardımı ve öğrencinin gerçekten yaptığı doğrulamalar [AI kullanım kaydına](docs/AI_KULLANIMI.md) uygun biçimde belgelenecektir.
+Kullanıcının hedefi D'nin 15 fazını aynı derste sırayla çalıştırmaktır; süre erişim, kurulum ve hata giderme gereksinimlerine bağlıdır. Proje planında kodlama desteği için Codex, arayüz tasarımı için Stitch ve gerektiğinde ikinci inceleme aracı kullanımı yer almaktadır. Araç seçimi ve doğrulanabilen erişimlerin durumu C kayıtlarında tutulur; kullanılmamış bir araç kullanılmış sayılmaz. AI yardımı ve öğrencinin gerçekten yaptığı doğrulamalar [AI kullanım kaydına](docs/AI_KULLANIMI.md) uygun biçimde belgelenecektir.
 
 ## 7. Doğrulama planı
 
@@ -105,6 +105,6 @@ Final sürümü bir eğitim demosudur. Gerçek işletme kullanımına geçmeden 
 
 ## Kaynaklar ve doğrulama sınırı
 
-Bu makalede bağlantı verilen Next.js başlangıç, Supabase Auth, RLS ve veritabanı işlevleri sayfaları 8 Aralık 2026'da mimari açıklamalar için kontrol edildi. Bu kontrol kesin sürüm seçimi veya kurulum doğrulaması değildir. [Kaynak listesindeki](docs/KAYNAKLAR.md) B doğrulama kaydı kapsamı belirtir; diğer araç/model/sürüm iddiaları C'de yeniden incelenecektir.
+Bu makalede bağlantı verilen Next.js başlangıç, Supabase Auth, RLS ve veritabanı işlevleri sayfaları 8 Aralık 2026'da mimari açıklamalar için kontrol edildi. Bu B kontrolü kesin sürüm seçimi veya kurulum doğrulaması değildir. [Kaynak listesindeki](docs/KAYNAKLAR.md) ayrı B/C kayıtları, mimari kaynak kontrolü ile sonraki paket/araç kararlarını ayırır.
 
 Ürün gereksinimleri ve analiz formülü [iş kurallarından](docs/IS_KURALLARI.md), A–F sıralaması öğretmenin [teslim şablonundan](docs/teslim/Final_Proje_Dosyasi_Sablonu.pdf), D'nin 15 faz olması kullanıcı tarafından belirlenen proje planından alınmıştır. Kullanıcı araştırması, ölçülmüş verimlilik sonucu, öğrenci anlatım onayı veya danışman imzası bu makaleyle gerçekleşmiş sayılmaz.

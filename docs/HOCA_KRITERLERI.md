@@ -8,11 +8,11 @@ Kaynak: [Final_Proje_Dosyasi_Sablonu.pdf](teslim/Final_Proje_Dosyasi_Sablonu.pdf
 |---|---|---|---|
 | A | Kapak, klasör hiyerarşisi, GitHub, dokümantasyon | asamalar/A.md; README ve gerçek depo | Teknik hazırlık tamamlandı; künye alanları kullanıcıya, depo erişimi ve değerlendirme öğretmene bağlı |
 | B | Makalede problem, mimari, hedef kitle, kazanımlar | asamalar/B.md; PROJE_MAKALESI.md; docs/devir/asama-B.md | Belge ve kapsam kontrolleri tamamlandı; öğrenciyle inceleme/sözlü anlatım ve danışman değerlendirmesi bekliyor |
-| C-a | Faz faz TODO biçiminde .md yol haritası | ROADMAP.md; roadmap/faz-1.md ... faz-15.md | D'ye ait 15 plan dosyası hazır |
-| C-b | Teknoloji ve sürümler net | C; docs/TEKNOLOJILER.md | Aday aileler var; kesin sürümler doğrulanmadı |
-| C-c | Her faz ayrı ve token dostu dosya | D için 15 ayrı faz dosyası; seçici bağlam | Kuralları yazılı |
-| C-d | Güvenlik, performans/hız, UX ve ön yüz kalitesi | ROADMAP.md, AGENTS.md, kalite ilkeleri | Uygulama kanıtı henüz yok |
-| C-e | GitHub yüklemesi ve düzenli geliştirme | A/C hazırlığı, D boyunca gerçek commit/push | A'nın gerçek deposu ve ilk push doğrulandı; C ve D çalışmaları henüz başlamadı |
+| C-a | Faz faz TODO biçiminde .md yol haritası | ROADMAP.md; roadmap/faz-1.md ... faz-15.md | 15 faz/prompt sırası ve TODO/kabul yapısı denetlendi; D başlamadı |
+| C-b | Teknoloji ve sürümler net | C; docs/TEKNOLOJILER.md; docs/dogrulama/asama-C-surumler.json | 16 tam paket sürümü/Node/npm ve geçici çözümleme hazır; gerçek Supabase proje/PG sürümü bekliyor |
+| C-c | Her faz ayrı ve token dostu dosya | D için 15 ayrı faz dosyası; seçici bağlam | 15 ayrı dosya, önceki devir ve sonraki prompt bağlantıları kontrol edildi |
+| C-d | Güvenlik, performans/hız, UX ve ön yüz kalitesi | ROADMAP.md, AGENTS.md, kalite ilkeleri | Faz/test eşleşmeleri netleştirildi; uygulama kanıtı D fazlarında üretilecek |
+| C-e | GitHub yüklemesi ve düzenli geliştirme | A/C hazırlığı, D boyunca gerçek commit/push | A/B gönderimleri doğrulandı; C hazırlığı yerelde hazır, gönderim kaydı C devir dosyasında tutulacak; D başlamadı |
 | D-a | Her faz ayrı AI sohbetinde | D Faz 1-15; docs/devir/faz-N.md | Geliştirme başlamadı |
 | D-b | Sıralı fazlar ve yerelde hatasız sistem | D Faz 2-15; DURUM ve çalışma kayıtları | Bekliyor |
 | D-c | Fonksiyonel ve uç durum kontrolü | İlgili D fazlarında test; D Faz 15 bütünleşik kontrol | Test planı var; test çalıştırılmadı |

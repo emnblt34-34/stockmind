@@ -8,7 +8,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 |---|---|---|---|
 | A | [Proje dosyası, künye ve GitHub](asamalar/A.md) | Hazırlık; faz değil | TAMAMLANDI |
 | B | [Proje makalesi ve kapsam](asamalar/B.md) | Hazırlık; faz değil | TAMAMLANDI (belge); öğrenci anlatımı bekliyor |
-| C | [Yol haritası, sürümler ve AI kuralları](asamalar/C.md) | Hazırlık; faz değil | PLANLANDI |
+| C | [Yol haritası, sürümler ve AI kuralları](asamalar/C.md) | Hazırlık; faz değil | DEVAM_EDIYOR; Supabase erişimi/PG sürümü bekliyor |
 | D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | PLANLANDI |
 | E | [Üretim ortamına hazırlık](asamalar/E.md) | D sonrasında; faz değil | PLANLANDI |
 | F | [Canlı yayın ve final teslim](asamalar/F.md) | E sonrasında; faz değil | PLANLANDI |
@@ -47,6 +47,30 @@ A, B ve C hazırlıkları tamamlanır. D'nin 15 fazı aynı proje içinde, sıra
 4. Ön yüz tasarımı: Stitch'te seçilen tipografi, aralık, tablo ve buton sistemi tutarlı uygulanır.
 
 Ayrıntılar: [Kalite ilkeleri](docs/KALITE_ILKELERI.md). Güvenlik ve temel iş kuralı kontrolleri ilgili fazda yapılır; hepsi 15. faza ertelenmez.
+
+## C kararları ve doğrulama dağılımı
+
+8 Aralık 2026'da 15 faz dosyası ve 15 başlangıç promptunun varlığı, sırası, TODO/kabul/kalite başlıkları ve sonraki prompt bağlantıları denetlendi. Bütün D fazları PLANLANDI durumundadır. Kesin paketler [teknoloji kararında](docs/TEKNOLOJILER.md), geçici uyumluluk sonucu [C sürüm kaydında](docs/dogrulama/asama-C-surumler.json), açık veritabanı maddesi [Supabase hazırlığındadır](docs/SUPABASE_HAZIRLIK.md).
+
+| D fazı | Gerçek iş sırasında aranacak kanıt |
+|---|---|
+| 1 | Altı ekran/akış, masaüstü/dar ekran, ortak tasarım ve gerçek Stitch çıktıları |
+| 2 | Tam sürüm/gerçek kilit, Biome lint, TypeScript typecheck, Next build ve yerel açılış |
+| 3 | Doğru geliştirme projesi; migration, kısıt ve başlangıç erişim reddi |
+| 4 | T01–T02: yönetici giriş/çıkış ve doğrudan yetkisiz isteklerin reddi |
+| 5 | T24: kategori doğrulaması ve ürün ilişkisini koruyan silme |
+| 6 | T03–T04 ve arşivleme/geçmiş koruma |
+| 7 | T08–T11, atomik giriş ve hata halinde geri alma |
+| 8 | T05–T11; özellikle gerçek eş zamanlı iki çıkış |
+| 9 | T25, gerekçeli düzeltme, negatif stok ve tekrar gönderim kontrolü |
+| 10 | T12: filtre, kararlı sayfalama ve tarih sınırları |
+| 11 | T14–T15: panel sayıları/grafik ve kritik eşik |
+| 12 | T16–T19, T26–T27: formüller, kısa geçmiş, sıfır çıkış, tarih ve düzeltme ayrımı |
+| 13 | T13: tüm filtre sonucu, Türkçe/kaçış, formül güvenliği ve erişim |
+| 14 | T21: klavye/dar ekran, durum ekranları ve ölçülen performans |
+| 15 | T20–T21 ve ilgili kritik kontrollerin birlikte çalışması; gerçek devir kayıtları |
+
+E'de T22, F'de T23 uygulanır. Kodlama testlerinin durumu ve somut verileri [test planında](docs/TEST_PLANI.md) açıklanır; bu tablo testlerin çalıştırıldığını göstermez.
 
 ## Başlangıç ve engel kuralı
 

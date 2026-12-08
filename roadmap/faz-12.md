@@ -29,6 +29,8 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 
 - [ ] 30 günde 90 adet çıkış, mevcut stok 15: ortalama 3/gün, yaklaşık 5 gün yeterlilik.
 - [ ] Tedarik 7 gün ve güvenlik 3 gün: ceil(3*(7+3)-15) = 15 adet öneri.
+- [ ] Aynı tüketimde stok 40 ise max(0, ceil(3*(7+3)-40)) = 0; negatif öneri oluşmuyor (T26).
+- [ ] Bugünkü hareketler hariç tutuluyor, işlemsiz günler paydaya dahil ve izleme başlangıcı ayrı kayıttan okunuyor; kısa geçmiş tam 30 gün sayılmıyor (T27).
 - [ ] Verisizlik, sıfır çıkış ve yeterli stok için yanlış sayısal kesinlik gösterilmiyor.
 - [ ] Sayım düzeltmeleri ve açılış stoğu normal talep sayılmıyor.
 

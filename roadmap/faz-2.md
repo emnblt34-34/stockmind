@@ -21,6 +21,8 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 
 - [ ] C'de seçilen kesin sürümlerle Next.js iskeletini ekle; mevcut hazırlık belgelerini ve AI kurallarını koru.
 - [ ] Tek npm kilit dosyası üret; çözülen sürümleri teknoloji belgesiyle karşılaştır.
+- [ ] Node 24.23.0 / npm 11.21.3 hedefini etkin ortamda doğrula; .nvmrc ve Vercel için engines.node 24.x ayarını eşleştir. Gerekirse sürüm değişikliğini açıkça kaydet.
+- [ ] Biome lint, TypeScript typecheck ve Next build komutlarını ayrı tanımla; üç kontrolü gerçek iskelet üzerinde çalıştır. Geçici C kilidini proje kilidi olarak kopyalama.
 - [ ] Stitch tasarımına uygun ortak sayfa çerçevesi, navigasyon ve temel bileşenleri oluştur.
 - [ ] Sır içermeyen .env.example ekle; yerel sır dosyalarını sürüm kontrolünden dışla.
 - [ ] Yerel geliştirme sunucusunu aç ve gerçekten denenen komutları README'ye yaz.
@@ -29,6 +31,7 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 
 - [ ] Yerel ana sayfa açılıyor; kurulum/çalıştırma hataları giderilmiş.
 - [ ] Kilit dosyası ve kullanılan sürümler kayıtlı; hazırlık belgeleri korunmuş.
+- [ ] npm run lint, npm run typecheck ve npm run build gerçek iskelette başarılı; C'de seçilen tam paket sürümleriyle farklar açıklanmış.
 - [ ] Temel gezinme ve dar ekran çerçevesi kullanılabilir.
 
 ## Dört kalite odağı

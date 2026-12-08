@@ -7,7 +7,7 @@
 | Projenin adı | StockMind |
 | Açıklayıcı başlık | Küçük ve Orta Ölçekli İşletmeler için Akıllı Stok Yönetimi ve Veri Analizi Sistemi |
 | Projenin konusu ve amacı | Küçük ve orta ölçekli işletmelerin ürünlerini ve stok giriş-çıkışlarını tek bir web uygulamasında takip etmelerini, kritik stokları görmelerini ve geçmiş hareketlerden elde edilen açıklanabilir analizlerle stok kararlarını desteklemelerini sağlamak. |
-| Kullanılan temel teknolojiler | Planlanan: Next.js, React, TypeScript, Tailwind CSS, Supabase Auth/PostgreSQL; dağıtım: Vercel. Kesin sürümler C aşamasında kaydedilecek. |
+| Kullanılan temel teknolojiler | Seçilen: Node 24.23.0, Next.js 16.5.1, React 19.3.1, TypeScript 6.0.3, Tailwind CSS 4.3.5; Supabase Auth/PostgreSQL, Vercel Node 24.x. [Tam sürümler ve bekleyen DB doğrulaması](docs/TEKNOLOJILER.md). |
 | Canlı sunucu (demo) URL | Henüz oluşturulmadı. |
 | GitHub kaynak kod linki | [emnblt34-34/stockmind](https://github.com/emnblt34-34/stockmind); özel (private) depo. Öğretmenin erişim yöntemi henüz belirlenmedi. |
 | Öğrencinin adı soyadı | BİLGİ BEKLENİYOR |
@@ -23,7 +23,7 @@ Kişisel ve ders künye alanlarını kullanıcı kendisi dolduracaktır. Eksik a
 
 ## Şu anki durum
 
-A'nın teknik hazırlığı ve B'nin proje makalesi/kapsam çalışması tamamlandı; belgeler özel GitHub deposuna gönderildi ve doğrulandı. Makalede dokuz gereksinim, altı senaryo, mimari şeması ve açıklanabilir analiz hesabı bulunuyor. Öğrencinin kendi anlatımı ve danışman değerlendirmesi bekliyor. Kişisel künye alanlarını kullanıcı dolduracak; öğretmenin depo erişimi ayrıca düzenlenecek. C hazırlığı ve D geliştirmesi başlamadı. Uygulama kodu, kurulum, uygulama testi veya canlı yayın tamamlanmış değildir. Güncel gerçek durum: [DURUM.md](DURUM.md).
+A/B teknik hazırlıkları tamamlandı ve GitHub'a gönderildi. C'nin 15 faz/prompt denetimi, tam paket kararları ve kalite kuralları hazır; Supabase geliştirme projesi ve gerçek PostgreSQL sürümü doğrulaması sürüyor. Öğrencinin kendi anlatımı ve danışman değerlendirmesi bekliyor. Künye alanlarını kullanıcı dolduracak; öğretmenin depo erişimi ayrıca düzenlenecek. D geliştirmesi, uygulama kurulumu/testi ve canlı yayın henüz yapılmadı. Güncel durum: [DURUM.md](DURUM.md).
 
 ## Ürün kapsamı
 
@@ -50,6 +50,8 @@ A/B/C hazırlık, E üretim hazırlığı ve F canlı teslim aşamasıdır; bunl
 ## Kurulum ve doğrulama
 
 Uygulama iskeleti D'nin 2. fazında oluşturulacağı için henüz çalıştırılabilir kurulum veya test komutu yoktur. O fazda gerçekten denenmiş komutlar, ortam değişkeni adları ve kilit dosyası buraya eklenecektir.
+
+C'de bağımlılıklar depo dışındaki geçici dizinde Node 24.23.0 / npm 11.21.3 ile çözümlendi; npm audit 0 bilinen açık bildirdi. Bu kontrol uygulama kurulumu değildir. [.nvmrc](.nvmrc) hedef sürümü, [.npmrc](.npmrc) tam sürüm/engine politikasını kaydeder. Makinenin varsayılan Node/npm sürümü henüz 24.20.0 / 11.19.0; D Faz 2'de hedef sürüm etkinleştirilecektir.
 
 ## Yapay zekâ kullanımı
 

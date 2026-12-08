@@ -28,6 +28,7 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 ## Kabul ölçütleri
 
 - [ ] CSV sütunları/satırları filtre kapsamıyla uyuşuyor.
+- [ ] En az iki sayfaya yayılan filtre sonucunda CSV tüm sonuçları içeriyor; varsa satır sınırı açıkça bildiriliyor.
 - [ ] Türkçe, tırnak, virgül ve satır sonu örnekleri doğru açılıyor.
 - [ ] Formül benzeri hücreler güvenli; yetkisiz indirme reddediliyor.
 

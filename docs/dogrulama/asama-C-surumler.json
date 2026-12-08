@@ -1,0 +1,379 @@
+{
+  "checkedOn": "2026-12-08",
+  "timezone": "Europe/Istanbul",
+  "scope": "C preparation; temporary dependency resolution only; no project install/build/test",
+  "runtime": {
+    "selectedNode": "24.23.0",
+    "selectedNpm": "11.21.3",
+    "observedDefaultNode": "24.20.0",
+    "observedDefaultNpm": "11.19.0",
+    "verifiedPortableNode": "24.23.0",
+    "verifiedPortableNpm": "11.21.3",
+    "hostingNodeMajor": "24.x",
+    "nodeArtifact": {
+      "source": "https://nodejs.org/dist/v24.23.0/node-v24.23.0-win-x64.zip",
+      "sha256": "7f8cb5585b380e593928948c25f94dedea987f5f5a8d51fbbf3b2a1511cc8772",
+      "verified": true
+    }
+  },
+  "packages": [
+    {
+      "package": "next",
+      "version": "16.5.1",
+      "engines": {
+        "node": ">=20.9.0"
+      },
+      "peerDependencies": {
+        "sass": "^1.3.0",
+        "react": "^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0",
+        "react-dom": "^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0",
+        "@playwright/test": "^1.51.1",
+        "@opentelemetry/api": "^1.1.0",
+        "babel-plugin-react-compiler": "*"
+      },
+      "peerDependenciesMeta": {
+        "sass": {
+          "optional": true
+        },
+        "@playwright/test": {
+          "optional": true
+        },
+        "@opentelemetry/api": {
+          "optional": true
+        },
+        "babel-plugin-react-compiler": {
+          "optional": true
+        }
+      },
+      "source": "https://registry.npmjs.org/next/16.5.1",
+      "deprecated": null
+    },
+    {
+      "package": "react",
+      "version": "19.3.1",
+      "engines": {
+        "node": ">=0.10.0"
+      },
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "source": "https://registry.npmjs.org/react/19.3.1",
+      "deprecated": null
+    },
+    {
+      "package": "react-dom",
+      "version": "19.3.1",
+      "engines": {},
+      "peerDependencies": {
+        "react": "^19.3.1"
+      },
+      "peerDependenciesMeta": {},
+      "source": "https://registry.npmjs.org/react-dom/19.3.1",
+      "deprecated": null
+    },
+    {
+      "package": "typescript",
+      "version": "6.0.3",
+      "engines": {
+        "node": ">=14.17"
+      },
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "source": "https://registry.npmjs.org/typescript/6.0.3",
+      "deprecated": null
+    },
+    {
+      "package": "tailwindcss",
+      "version": "4.3.5",
+      "engines": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "source": "https://registry.npmjs.org/tailwindcss/4.3.5",
+      "deprecated": null
+    },
+    {
+      "package": "@tailwindcss/postcss",
+      "version": "4.3.5",
+      "engines": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "source": "https://registry.npmjs.org/%40tailwindcss%2Fpostcss/4.3.5",
+      "deprecated": null
+    },
+    {
+      "package": "postcss",
+      "version": "8.5.34",
+      "engines": {
+        "node": "^10 || ^12 || >=14"
+      },
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "source": "https://registry.npmjs.org/postcss/8.5.34",
+      "deprecated": null
+    },
+    {
+      "package": "@supabase/supabase-js",
+      "version": "2.120.0",
+      "engines": {
+        "node": ">=22.0.0"
+      },
+      "peerDependencies": {
+        "@opentelemetry/api": ">=1.0.0"
+      },
+      "peerDependenciesMeta": {
+        "@opentelemetry/api": {
+          "optional": true
+        }
+      },
+      "source": "https://registry.npmjs.org/%40supabase%2Fsupabase-js/2.120.0",
+      "deprecated": null
+    },
+    {
+      "package": "@supabase/ssr",
+      "version": "0.12.7",
+      "engines": {},
+      "peerDependencies": {
+        "@supabase/supabase-js": "^2.114.0"
+      },
+      "peerDependenciesMeta": {},
+      "source": "https://registry.npmjs.org/%40supabase%2Fssr/0.12.7",
+      "deprecated": null
+    },
+    {
+      "package": "vitest",
+      "version": "5.1.2",
+      "engines": {
+        "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+      },
+      "peerDependencies": {
+        "vite": "^6.4.0 || ^7.0.0 || ^8.0.0",
+        "jsdom": "*",
+        "happy-dom": "*",
+        "@vitest/ui": "5.1.2",
+        "@types/node": "^22.0.0 || >=24.0.0",
+        "@edge-runtime/vm": "*",
+        "@opentelemetry/api": "^1.9.0",
+        "@vitest/coverage-v8": "5.1.2",
+        "@vitest/browser-preview": "5.1.2",
+        "@vitest/coverage-istanbul": "5.1.2",
+        "@vitest/browser-playwright": "5.1.2",
+        "@vitest/browser-webdriverio": "^5.0.0-beta.5 || >=5.0.0"
+      },
+      "peerDependenciesMeta": {
+        "vite": {
+          "optional": false
+        },
+        "jsdom": {
+          "optional": true
+        },
+        "happy-dom": {
+          "optional": true
+        },
+        "@vitest/ui": {
+          "optional": true
+        },
+        "@types/node": {
+          "optional": true
+        },
+        "@edge-runtime/vm": {
+          "optional": true
+        },
+        "@opentelemetry/api": {
+          "optional": true
+        },
+        "@vitest/coverage-v8": {
+          "optional": true
+        },
+        "@vitest/browser-preview": {
+          "optional": true
+        },
+        "@vitest/coverage-istanbul": {
+          "optional": true
+        },
+        "@vitest/browser-playwright": {
+          "optional": true
+        },
+        "@vitest/browser-webdriverio": {
+          "optional": true
+        }
+      },
+      "source": "https://registry.npmjs.org/vitest/5.1.2",
+      "deprecated": null
+    },
+    {
+      "package": "vite",
+      "version": "8.4.2",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "peerDependencies": {
+        "tsx": "^4.8.1",
+        "jiti": ">=1.21.0",
+        "less": "^4.0.0",
+        "sass": "^1.70.0",
+        "yaml": "^2.4.2",
+        "stylus": ">=0.54.8",
+        "terser": "^5.16.0",
+        "esbuild": "^0.27.0 || ^0.28.0",
+        "sugarss": "^5.0.0",
+        "@types/node": "^20.19.0 || >=22.12.0",
+        "sass-embedded": "^1.70.0",
+        "@vitejs/devtools": "^0.7.1 || ^0.8.0 || ^0.9.0"
+      },
+      "peerDependenciesMeta": {
+        "tsx": {
+          "optional": true
+        },
+        "jiti": {
+          "optional": true
+        },
+        "less": {
+          "optional": true
+        },
+        "sass": {
+          "optional": true
+        },
+        "yaml": {
+          "optional": true
+        },
+        "stylus": {
+          "optional": true
+        },
+        "terser": {
+          "optional": true
+        },
+        "esbuild": {
+          "optional": true
+        },
+        "sugarss": {
+          "optional": true
+        },
+        "@types/node": {
+          "optional": true
+        },
+        "sass-embedded": {
+          "optional": true
+        },
+        "@vitejs/devtools": {
+          "optional": true
+        }
+      },
+      "source": "https://registry.npmjs.org/vite/8.4.2",
+      "deprecated": null
+    },
+    {
+      "package": "@playwright/test",
+      "version": "1.65.2",
+      "engines": {
+        "node": ">=20"
+      },
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "source": "https://registry.npmjs.org/%40playwright%2Ftest/1.65.2",
+      "deprecated": null
+    },
+    {
+      "package": "@types/node",
+      "version": "24.19.4",
+      "engines": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "source": "https://registry.npmjs.org/%40types%2Fnode/24.19.4",
+      "deprecated": null
+    },
+    {
+      "package": "@types/react",
+      "version": "19.3.3",
+      "engines": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "source": "https://registry.npmjs.org/%40types%2Freact/19.3.3",
+      "deprecated": null
+    },
+    {
+      "package": "@types/react-dom",
+      "version": "19.3.0",
+      "engines": {},
+      "peerDependencies": {
+        "@types/react": "^19.3.0"
+      },
+      "peerDependenciesMeta": {},
+      "source": "https://registry.npmjs.org/%40types%2Freact-dom/19.3.0",
+      "deprecated": null
+    },
+    {
+      "package": "@biomejs/biome",
+      "version": "2.6.10",
+      "engines": {
+        "node": ">=14.21.3"
+      },
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "source": "https://registry.npmjs.org/%40biomejs%2Fbiome/2.6.10",
+      "deprecated": null
+    }
+  ],
+  "developerTools": [
+    {
+      "package": "supabase",
+      "version": "3.5.0",
+      "source": "https://registry.npmjs.org/supabase/3.5.0",
+      "observed": "login help and browser authentication launched; no completed database session yet"
+    }
+  ],
+  "rejectedCombinations": [
+    {
+      "packages": [
+        "typescript@7.0.2",
+        "eslint-config-next@16.5.1"
+      ],
+      "reason": "TypeScript peer range >=4.8.4 <6.1.0"
+    },
+    {
+      "packages": [
+        "eslint@10.16.0",
+        "eslint-config-next@16.5.1"
+      ],
+      "reason": "Strict npm resolution rejected eslint-plugin-import@2.32.0 peer (up to ESLint 9)"
+    },
+    {
+      "packages": [
+        "eslint@9.39.5"
+      ],
+      "reason": "Deprecated / EOL per official ESLint support policy"
+    }
+  ],
+  "resolution": {
+    "command": "npm install --package-lock-only --ignore-scripts --strict-peer-deps --engine-strict --no-audit --no-fund",
+    "exitCode": 0,
+    "location": "temporary directory outside repository",
+    "temporaryLockSha256": "218abf40e943b8c3bfa1551b9b36cb41f6592f72ede93c06870505c631117585",
+    "applicationInstalled": false,
+    "projectLockFileCreated": false
+  },
+  "audit": {
+    "command": "npm audit --json",
+    "exitCode": 0,
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 31,
+      "dev": 104,
+      "optional": 106,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 183
+    },
+    "limitation": "Registry advisories for the temporary resolved graph; not a security guarantee or runtime test"
+  },
+  "database": {
+    "projectVerified": false,
+    "postgresVersion": null,
+    "status": "Awaiting Supabase account/project access"
+  }
+}

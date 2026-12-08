@@ -31,7 +31,9 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 - [ ] 0 + 20 giriş - 7 çıkış = 13 stok ve iki hareket.
 - [ ] Stok 5 iken 8 çıkış reddedilir; bakiye ve geçmiş değişmez.
 - [ ] Stok 5 iken eş zamanlı iki adet 4 çıkıştan yalnız biri başarılı olur; sonuç 1 olur.
+- [ ] Eş zamanlılık iki ayrı gerçek DB isteğiyle doğrulanıyor; seri/mocked çağrı bu kanıtın yerine geçmiyor.
 - [ ] Aynı işlem kimliği iki kez gönderildiğinde stok bir kez değişir.
+- [ ] Aynı kimlik farklı içerikle gönderildiğinde ikinci işlem reddedilir ve ilk işlem sonucu korunur (T09).
 - [ ] 0/negatif/ondalıklı miktar ve arşivli ürüne hareket reddedilir.
 
 ## Dört kalite odağı
@@ -47,7 +49,7 @@ Kritik stok kontrolü başarısızsa sonraki faza geçme; düzeltme ekranını b
 
 ## Öğrenme kontrolü
 
-İki kullanıcı aynı son ürünü aynı anda çıkarmaya çalışırsa ne olur?
+Tek yöneticinin iki açık oturumu aynı son ürünü aynı anda çıkarmaya çalışırsa ne olur?
 
 ## Bu fazı yeni sohbette başlat
 

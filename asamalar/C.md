@@ -1,8 +1,9 @@
 # C - Yol haritası, sürümler ve AI kuralları
 
 - Numaralı geliştirme fazı: Hayır
-- Teknik durum: PLANLANDI
+- Teknik durum: DEVAM_EDIYOR
 - Danışman değerlendirmesi: INCELENMEDI
+- Güncelleme: 8 Aralık 2026.
 
 ## Hedef
 
@@ -18,18 +19,20 @@ DURUM.md ve docs/devir/asama-B.md içindeki B sonucunu kontrol et.
 
 ## Yapılacaklar
 
-- [ ] D'ye ait 15 ayrı faz dosyasının ve 15 başlangıç promptunun varlığını ve sırasını denetle.
-- [ ] Node.js, Next.js, React, TypeScript, Tailwind ve kullanılacak test/SDK araçlarının uyumlu kararlı tam sürümlerini resmî kaynaklardan doğrula; aday tabloyu kesin karar tablosuna çevir.
-- [ ] Gerçekte kurulu Node/npm sürümlerini kaydet. Desteklenen Node ana sürümünü yerel ve hedef dağıtım ortamında eşleştir.
+- [x] D'ye ait 15 ayrı faz dosyasının ve 15 başlangıç promptunun varlığını ve sırasını denetle.
+- [x] Node.js, Next.js, React, TypeScript, Tailwind ve kullanılacak test/SDK araçlarının uyumlu kararlı tam sürümlerini resmî kaynaklardan doğrula; aday tabloyu kesin karar tablosuna çevir.
+- [x] Gerçekte kurulu Node/npm sürümlerini kaydet. Desteklenen Node ana sürümünü yerel ve hedef dağıtım ortamında eşleştir.
 - [ ] Supabase geliştirme projesi ve yetkili hesap erişimini hazırla; kullanılan PostgreSQL sürümünü gerçekte gözleyerek kaydet. Bu adımda iş tabloları henüz uygulanmayacak.
-- [ ] Güvenlik, performans, UX ve ön yüz kalitesi kurallarını AGENTS.md ile tutarlı hale getir.
-- [ ] Bağımlılık kilit dosyasının D'nin 2. fazındaki kurulumda üretileceğini açıkça kaydet; henüz yoksa üretilmiş gibi gösterme.
+- [x] Güvenlik, performans, UX ve ön yüz kalitesi kurallarını AGENTS.md ile tutarlı hale getir.
+- [x] Bağımlılık kilit dosyasının D'nin 2. fazındaki kurulumda üretileceğini açıkça kaydet; henüz yoksa üretilmiş gibi gösterme.
+
+Geçici Node 24.23.0 / npm 11.21.3 ortamında 16 paket sıkı engine/peer kontrolüyle çözümlendi; npm audit 0 bilinen açık bildirdi. Proje kökünde uygulama veya gerçek kilit dosyası oluşturulmadı. Supabase erişimi ve PostgreSQL sürümü doğrulanmadan C tamamlandı işaretlenmez. Kanıtlar: [sürüm kararı](../docs/TEKNOLOJILER.md), [doğrulama kaydı](../docs/dogrulama/asama-C-surumler.json), [Supabase hazırlığı](../docs/SUPABASE_HAZIRLIK.md).
 
 ## Kabul ölçütleri
 
 - [ ] Kesin sürüm tablosu ve doğrulama tarihi dolu; sürüm seçimi bekleyen bileşen C için açık engel olarak listeli.
-- [ ] Her faz TODO, kabul ölçütü ve ayrı sohbet başlangıç komutu içeriyor.
-- [ ] Dört kalite ilkesi hem yol haritasında hem AI kurallarında bulunuyor.
+- [x] Her faz TODO, kabul ölçütü ve ayrı sohbet başlangıç komutu içeriyor.
+- [x] Dört kalite ilkesi hem yol haritasında hem AI kurallarında bulunuyor.
 - [ ] GitHub belgeleri güncel; C danışman onayı ayrıca bekliyor.
 
 ## Kapsam sınırı

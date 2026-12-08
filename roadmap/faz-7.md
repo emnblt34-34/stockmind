@@ -30,6 +30,7 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 
 - [ ] Stok 0 iken 20 giriş sonucu bakiye 20 ve tek hareket.
 - [ ] Aynı giriş isteği tekrarlandığında ikinci artış yok.
+- [ ] Aynı işlem kimliği farklı içerikle gönderildiğinde çakışma hatası oluşuyor; bakiye ve hareket değişmiyor (T09).
 - [ ] Geçersiz miktar, arşivli ürün veya yetkisiz kullanıcı reddediliyor.
 - [ ] İşlem başarısız olursa bakiye ve hareket birlikte geri alınıyor.
 
