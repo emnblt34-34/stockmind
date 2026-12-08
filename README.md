@@ -23,7 +23,7 @@ Kişisel ve ders künye alanlarını kullanıcı kendisi dolduracaktır. Eksik a
 
 ## Şu anki durum
 
-A aşamasının teknik hazırlığı tamamlandı: başlangıç belgeleri özel GitHub deposuna gönderildi ve doğrulandı. Kişisel künye alanlarını kullanıcı dolduracak; öğretmenin depo erişimi ayrıca düzenlenecek. B/C hazırlıkları ve D geliştirmesi başlamadı. Uygulama kodu, kurulum, test, canlı yayın veya öğretmen onayı tamamlanmış değildir. Güncel gerçek durum: [DURUM.md](DURUM.md).
+A'nın teknik hazırlığı ve B'nin proje makalesi/kapsam çalışması tamamlandı; belgeler özel GitHub deposuna gönderildi ve doğrulandı. Makalede dokuz gereksinim, altı senaryo, mimari şeması ve açıklanabilir analiz hesabı bulunuyor. Öğrencinin kendi anlatımı ve danışman değerlendirmesi bekliyor. Kişisel künye alanlarını kullanıcı dolduracak; öğretmenin depo erişimi ayrıca düzenlenecek. C hazırlığı ve D geliştirmesi başlamadı. Uygulama kodu, kurulum, uygulama testi veya canlı yayın tamamlanmış değildir. Güncel gerçek durum: [DURUM.md](DURUM.md).
 
 ## Ürün kapsamı
 
