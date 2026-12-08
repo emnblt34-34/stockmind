@@ -8,7 +8,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 |---|---|---|---|
 | A | [Proje dosyası, künye ve GitHub](asamalar/A.md) | Hazırlık; faz değil | TAMAMLANDI |
 | B | [Proje makalesi ve kapsam](asamalar/B.md) | Hazırlık; faz değil | TAMAMLANDI (belge); öğrenci anlatımı bekliyor |
-| C | [Yol haritası, sürümler ve AI kuralları](asamalar/C.md) | Hazırlık; faz değil | DEVAM_EDIYOR; Supabase erişimi/PG sürümü bekliyor |
+| C | [Yol haritası, sürümler ve AI kuralları](asamalar/C.md) | Hazırlık; faz değil | TAMAMLANDI |
 | D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | PLANLANDI |
 | E | [Üretim ortamına hazırlık](asamalar/E.md) | D sonrasında; faz değil | PLANLANDI |
 | F | [Canlı yayın ve final teslim](asamalar/F.md) | E sonrasında; faz değil | PLANLANDI |
@@ -50,7 +50,7 @@ Ayrıntılar: [Kalite ilkeleri](docs/KALITE_ILKELERI.md). Güvenlik ve temel iş
 
 ## C kararları ve doğrulama dağılımı
 
-8 Aralık 2026'da 15 faz dosyası ve 15 başlangıç promptunun varlığı, sırası, TODO/kabul/kalite başlıkları ve sonraki prompt bağlantıları denetlendi. Bütün D fazları PLANLANDI durumundadır. Kesin paketler [teknoloji kararında](docs/TEKNOLOJILER.md), geçici uyumluluk sonucu [C sürüm kaydında](docs/dogrulama/asama-C-surumler.json), açık veritabanı maddesi [Supabase hazırlığındadır](docs/SUPABASE_HAZIRLIK.md).
+8 Aralık 2026'da 15 faz dosyası ve 15 başlangıç promptunun varlığı, sırası, TODO/kabul/kalite başlıkları ve sonraki prompt bağlantıları denetlendi. Bütün D fazları PLANLANDI durumundadır. Kesin paketler [teknoloji kararında](docs/TEKNOLOJILER.md), geçici uyumluluk sonucu [C sürüm kaydında](docs/dogrulama/asama-C-surumler.json), kullanıcı panelinden doğrulanan proje ve PostgreSQL 17.12 sonucu [Supabase hazırlığındadır](docs/SUPABASE_HAZIRLIK.md).
 
 | D fazı | Gerçek iş sırasında aranacak kanıt |
 |---|---|

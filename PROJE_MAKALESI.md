@@ -47,7 +47,7 @@ Aşağıdaki sayılar sentetik örneklerdir; çalışan uygulamada elde edilmiş
 
 ## 4. Önerilen çözüm mimarisi
 
-Arayüzün React, Next.js, TypeScript ve Tailwind CSS ile geliştirilmesi; veritabanı ve oturum işlemleri için Supabase PostgreSQL ve Auth kullanılması planlanmaktadır. Next.js, React arayüzüyle sunucudaki veri işlemlerini aynı uygulama yapısında düzenlemek için seçilmiştir. C'nin tam paket kararları ve kalan veritabanı kontrolü [teknoloji kaydındadır](docs/TEKNOLOJILER.md); gerçek kurulum D Faz 2'de doğrulanacaktır. [Next.js başlangıç dokümantasyonu](https://nextjs.org/docs/app/getting-started).
+Arayüzün React, Next.js, TypeScript ve Tailwind CSS ile geliştirilmesi; veritabanı ve oturum işlemleri için Supabase PostgreSQL ve Auth kullanılması planlanmaktadır. Next.js, React arayüzüyle sunucudaki veri işlemlerini aynı uygulama yapısında düzenlemek için seçilmiştir. C'nin tam paket kararları ve gerçek veritabanı sürüm kaydı [teknoloji kaydındadır](docs/TEKNOLOJILER.md); gerçek uygulama kurulumu D Faz 2'de doğrulanacaktır. [Next.js başlangıç dokümantasyonu](https://nextjs.org/docs/app/getting-started).
 
 ```mermaid
 flowchart TD

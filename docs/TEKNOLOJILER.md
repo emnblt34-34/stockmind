@@ -1,6 +1,6 @@
 # Teknolojiler ve kesin sürüm kararı
 
-Doğrulama tarihi: **8 Aralık 2026**. Paket kararları ve geçici uyumluluk kontrolü hazır; Supabase geliştirme projesi ve gerçek PostgreSQL sürümü henüz doğrulanmadı. C'nin son durumu [DURUM.md](../DURUM.md) içindedir.
+Doğrulama tarihi: **8 Aralık 2026**. Paket kararları ve geçici uyumluluk kontrolü hazır; Supabase geliştirme projesi ve PostgreSQL 17.12 kullanıcının yetkili panelindeki sorgu sonucuyla doğrulandı. C'nin son durumu [DURUM.md](../DURUM.md) içindedir.
 
 ## Seçilen yaklaşım
 
@@ -70,13 +70,13 @@ Geçici çözümleme kilidi **projenin kilit dosyası değildir** ve depoya taş
 
 | Alan | Gerçek durum |
 |---|---|
-| Yetkili hesap / proje erişimi | Henüz araç üzerinden doğrulanmadı; hesap/organizasyon hazırlığı sürüyor. |
-| Geliştirme projesi | Henüz doğrulanmadı; önerilen ad stockmind-dev. |
-| PostgreSQL tam sürümü | **BEKLİYOR**; gerçek projede salt okunur sürüm sorgusu çalıştırılmalı. |
+| Yetkili hesap / proje erişimi | Kullanıcının panelindeki gerçek SQL çıktısıyla doğrulandı; asistan CLI/MCP erişimi henüz kurulmadı. |
+| Geliştirme projesi | **ulebuqbhambulpkmewkg**, StockMind / Free organizasyonu. Görünen proje adı ve gerçek bölge henüz ayrıca okunmadı. |
+| PostgreSQL tam sürümü | **17.12**, server_version_num **170012**, veritabanı **postgres**; kullanıcı sorgu sonuç ekranını paylaştı. |
 | Auth servis sürümü | Yönetilen hizmet; SDK sürümleri sabit, hizmet yaması sabitlenmiş değil. |
 | İş tabloları / migration | Henüz yok; D Faz 3 kapsamı. |
 
-Hesap erişimi ve PostgreSQL sürümü C'nin açık kabul maddesidir; tahmin edilen sürüm yazılmaz. Adımlar [Supabase hazırlığındadır](SUPABASE_HAZIRLIK.md).
+C'nin hesap/proje erişimi ve PostgreSQL sürümü kabulü tamamlandı. Kanıt kullanıcı panelinden geldi; asistanın sorguyu çalıştırdığı veya CLI oturumu açtığı iddia edilmez. D Faz 3'te migration öncesi araç bağlantısı hazırlanır. Kanıt ve sınırlar [Supabase hazırlığındadır](SUPABASE_HAZIRLIK.md).
 
 ## AI araçları
 

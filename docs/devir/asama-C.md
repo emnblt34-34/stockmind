@@ -4,7 +4,7 @@
 - D faz numarası: Uygulanamaz; D başlamadı.
 - Tarih: 8 Aralık 2026 (Europe/Istanbul).
 - Kullanılan araç: Codex (GPT-6 tabanlı; kesin alt model sürümü görünmüyor), PowerShell, Python, Git/GitHub CLI, npm, Supabase CLI ve resmî web dokümantasyonu.
-- Teknik durum: DEVAM_EDIYOR — paket/yol haritası hazırlığı hazır, Supabase proje/PG sürümü doğrulaması bekliyor.
+- Teknik durum: TAMAMLANDI — hazırlık belgeleri, kesin sürümler ve gerçek Supabase proje/PostgreSQL sürüm kaydı doğrulandı.
 - Danışman değerlendirmesi: INCELENMEDI.
 
 ## Yetki ve başlangıç
@@ -19,7 +19,8 @@ Kullanıcı C'nin bu sohbet içinde yapılmasını istedi. AGENTS.md, DURUM.md, 
 - Geçici dizinde --package-lock-only, --ignore-scripts, --strict-peer-deps ve --engine-strict ile bağımlılık çözümlemesi geçti; npm audit 0 bilinen açık bildirdi. Bu kontrol gerçek uygulama kurulumu değildir; geçici kilit depoya taşınmadı.
 - ESLint 10 + Next lint paketi adayında gerçek ERESOLVE bulundu; TypeScript 7 aralık dışıydı. Uyumlu ESLint 9'un EOL olduğu resmî kaynakta doğrulanınca, Next'in desteklediği Biome seçildi. Hata --force/--legacy-peer-deps ile atlanmadı.
 - Dört kalite ilkesi faz/test kanıtlarıyla eşleştirildi; tekrar kimliği çakışması, gerçek eş zamanlılık, negatif sipariş önerisi, gün sınırı ve tüm CSV filtre kapsamı ölçütleri netleştirildi.
-- Supabase eklentisi bulundu ancak bağlantısı doğrulanmadı. Kullanıcı hesabı hazırladı; ekranında StockMind / Free organizasyonu ve yeni proje formu görüldü. CLI erişimi/gerçek PostgreSQL sürümü henüz doğrulanmadı.
+- Supabase eklentisi bulundu ancak bağlantısı doğrulanmadı. Kullanıcı StockMind / Free organizasyonunda projesini açtı; yetkili SQL Editor üzerinden istenen salt okunur sorguyu çalıştırıp sonuç ekranını ve proje adresini paylaştı. Proje **ulebuqbhambulpkmewkg**, PostgreSQL **17.12**, sürüm numarası **170012**, veritabanı **postgres** olarak kaydedildi.
+- Veritabanı kanıtı kullanıcı panelinden geldi; sorguyu asistanın çalıştırdığı iddia edilmez. Tamamlanmayan CLI oturumu iptal edildi. D Faz 3'te migration öncesinde araç bağlantısı, görünen proje adı/bölge ve izinler ayrıca kontrol edilecek.
 
 ## Dosyalar
 
@@ -41,28 +42,32 @@ Durum/kaynak uyumu: asamalar/C.md, DURUM.md, README.md, 00_BASLA.md, PROJE_MAKAL
 | npm audit --json | Çıkış 0; 183 bağımlılık kaydı, tüm önem düzeylerinde 0 bilinen açık |
 | Faz yapısı ilk kontrolü | 15/15 fazın TODO/kabul/kalite bölümü ve sonraki promptu mevcut |
 | Supabase CLI yardım/giriş | 3.5.0 çalıştı; ilk JSON istem hatası metin moduyla giderildi |
-| Supabase projeleri listeleme | Access token not provided; araç erişimi henüz yok |
-| Kullanıcı ekranı | StockMind / Free organizasyonu ve oluşturulmakta olan proje formu görüldü |
-| Gerçek PostgreSQL sürüm sorgusu | Henüz çalıştırılmadı; C'nin açık maddesi |
-| Son belge/bağlantı kontrolü | 66 Markdown/metin dosyasında 95 yerel bağlantı hedefi mevcut; 15 faz/promptun önceki devir ve sonraki başlangıç yolları doğru |
+| Supabase projeleri listeleme | Access token not provided; asistanın araç erişimi henüz yok, tamamlanmayan oturum kapatıldı |
+| Kullanıcı ekranı ve adres | StockMind / Free organizasyonu; ardından SQL sonuç ekranı ve ulebuqbhambulpkmewkg proje adresi kullanıcı tarafından paylaşıldı |
+| Gerçek PostgreSQL sürüm sorgusu | Kullanıcının yetkili panelinde 17.12 / 170012 / postgres sonucu görüldü; asistan tarafından yürütülmüş sorgu değildir |
+| Son belge/bağlantı kontrolü | 66 Markdown/metin dosyasında 96 yerel bağlantı hedefi mevcut; 15 faz/promptun önceki devir ve sonraki başlangıç yolları doğru |
 | Test planı ve sürüm tutarlılığı | T01–T27 kimlikleri tekil ve sıralı; 16 paket teknoloji tablosu, JSON kanıtı ve geçici manifestte eşleşiyor; .nvmrc/.npmrc hedefle aynı |
 | Geçici kanıt ve kapsam | Geçici kilidin SHA-256 değeri kanıtla aynı; kökte package.json/package-lock.json/node_modules yok |
 | Sır örüntüsü ve Git biçimi | Belgelerde denetlenen token/özel anahtar/oturum URL'si/parolalı bağlantı örüntüsü bulunmadı; git diff --check geçti |
+| Hazırlık commit/push ve uzak kontrol | bb96839322fee4fe4be303aad446961ee2f372af main dalına gönderildi; yerel ve uzak kimlik aynı, gönderim sonrası çalışma ağacı temiz |
+| Kapanış durum/DB eşleşmesi | C görev dosyasında açık TODO kalmadı; DURUM/ROADMAP/devir TAMAMLANDI, D'nin 15 fazı PLANLANDI. Beş temel belge ve JSON kanıtı aynı proje/PG sonucunu gösteriyor; CLI bağlantısının tamamlanmadığı açık. |
 
 İlk yapısal betik Faz 15 promptunda “yeni sohbet” sözcüklerini aradığı için tek uyarı verdi. Dosya incelendi: E'ye doğru geçiş var ve sonraki işi aynı sohbette çalıştırmayı açıkça yasaklıyor. Sözcük eşleşmesi gereğinden dardı; içerik hatası bulunmadı. Bu kural anlamsal olarak ayrıca kontrol edildi.
 
-Git gönderimi kapanışta ayrıca doğrulanacak. Uygulama build'i, lint, tip kontrolü, testler, migration ve iş tablosu oluşturma bu aşamada çalıştırılmadı. Geçici npm çözümlemesi bunların yerine geçmez.
+Hazırlık dosyalarının Git gönderimi doğrulandı; sonraki durum/sorgu kayıtları ayrı commit ile tutulur. Uygulama build'i, lint, tip kontrolü, testler, migration ve iş tablosu oluşturma bu aşamada çalıştırılmadı. Geçici npm çözümlemesi bunların yerine geçmez. Veritabanı sürüm sorgusu kullanıcı tarafından çalıştırıldı; sorgu kanıtı [Supabase hazırlığında](../SUPABASE_HAZIRLIK.md) kayıtlıdır.
 
 ## Git kaydı
 
 - Depo: https://github.com/emnblt34-34/stockmind; dal main.
 - Başlangıç: ab55b1e454349deb3afd7cc8e732b00af0fbffc9.
-- C commit/push: Henüz yapılmadı; gerçek sonuçla güncellenecek.
+- C hazırlık commit'i: bb96839322fee4fe4be303aad446961ee2f372af — docs: C asamasi surumlerini ve gelistirme kurallarini hazirla.
+- Push sonucu: Başarılı; yerel HEAD ve git ls-remote origin refs/heads/main aynı kimliği döndürdü.
+- Bu gönderim/sorgu durum kaydı sonraki dokümantasyon commit'inde tutulur; kendi commit kimliği tahmin edilmez.
 
 ## Açık konu ve sonraki iş
 
-Kalan teknik madde, gerçek Supabase geliştirme projesi erişimi ve PostgreSQL tam sürümünün gözlenmesidir. Kullanıcı hesabı/organizasyonu hazırlıyor; sırlar ve giriş kodları bu kayda yazılmaz. C tamamlanmadan D Faz 1 başlatılmaz.
+C'yi engelleyen teknik madde kalmadı. Kesin sürümler/tarih, 15 ayrı faz/prompt, dört kalite ilkesi, gerçek kullanıcı paneli erişimi ve PostgreSQL sürümü doğrulandı; Git hazırlık gönderimi mevcut. Araç üzerinden DB erişimi ve kaydedilmiş bölge/izin ayarları D Faz 3'te migration öncesinde doğrulanacak. Öğrenci anlatımı ve danışman değerlendirmesi bekliyor; bunlar başarılı gösterilmedi. Kişisel künye alanlarını kullanıcı dolduracak.
 
 - Anlama sorusu: Paket sürümlerini tam olarak seçmek ile çalışan uygulamanın kurulumunu doğrulamak arasında ne fark var?
 - Öğrencinin gerçek cevabı: Henüz yok; cevap bekleniyor.
-- Başarıda sonraki prompt: prompts/faz-1-baslat.txt; bu aşamada D başlatılmadı.
+- Sonraki prompt: prompts/faz-1-baslat.txt; D Faz 1 yalnız kullanıcı yeni sohbette başlattığında yürütülür. Bu oturumda D başlatılmadı.

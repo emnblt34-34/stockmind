@@ -1,6 +1,6 @@
 # StockMind - D aşamasında 15 faz
 
-Güncelleme: 8 Aralık 2026. Yalnız D, 15 geliştirme fazı içerir. A/B teknik hazırlıkları ve gerçek GitHub gönderimleri tamamlandı; C'nin sürüm/yol haritası hazırlığı sürüyor. Uygulama henüz geliştirilmedi ve uygulama testleri çalıştırılmadı. Güncel durum DURUM.md içindedir.
+Güncelleme: 8 Aralık 2026. Yalnız D, 15 geliştirme fazı içerir. A/B/C teknik hazırlıkları tamamlandı; gerçek GitHub gönderimleri devir kayıtlarında tutulur. Uygulama henüz geliştirilmedi ve uygulama testleri çalıştırılmadı. Güncel durum DURUM.md içindedir.
 
 ## 1. Ana yapı
 
@@ -19,7 +19,7 @@ Kaynak PDF A-F yapısını gösterir; 15 sayısı son açıklamana göre D'nin a
 
 StockMind küçük işletme yöneticisinin ürünlerini, adet bazlı stok giriş-çıkışlarını ve analizlerini tarayıcıdan yönettiği web uygulamasıdır. İlk sürüm tek işletme, tek depo ve tek yöneticiyle sınırlıdır.
 
-Kodlama ana aracı Codex; arayüz Stitch; gerektiğinde ikinci inceleyici Claude Opus 5.5. Teknoloji tercihi Next.js, React, TypeScript, Tailwind CSS, Supabase Auth/PostgreSQL; hedef yayın Vercel. C'de seçilen tam paket sürümleri ve bekleyen PostgreSQL doğrulaması docs/TEKNOLOJILER.md içindedir. Uygulama iskeleti D Faz 2'de, veri modeli D Faz 3'te kurulur. Gerekçeler ve kaynaklar docs/KAYNAKLAR.md içindedir.
+Kodlama ana aracı Codex; arayüz Stitch; gerektiğinde ikinci inceleyici Claude Opus 5.5. Teknoloji tercihi Next.js, React, TypeScript, Tailwind CSS, Supabase Auth/PostgreSQL; hedef yayın Vercel. C'de seçilen tam paket sürümleri ve gerçek PostgreSQL 17.12 doğrulaması docs/TEKNOLOJILER.md içindedir. Uygulama iskeleti D Faz 2'de, veri modeli D Faz 3'te kurulur. Gerekçeler ve kaynaklar docs/KAYNAKLAR.md içindedir.
 
 Kategori/ürün, stok girişi-çıkışı, gerekçeli düzeltme, hareket geçmişi, filtre, panel, açıklanabilir stok önerileri ve CSV ilk kapsamdadır. Mobil uygulama, çoklu depo, muhasebe, barkod cihazı, çalışan rolleri ve eğitilmiş ML modeli eklenmez.
 

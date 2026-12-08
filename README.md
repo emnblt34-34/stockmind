@@ -7,7 +7,7 @@
 | Projenin adı | StockMind |
 | Açıklayıcı başlık | Küçük ve Orta Ölçekli İşletmeler için Akıllı Stok Yönetimi ve Veri Analizi Sistemi |
 | Projenin konusu ve amacı | Küçük ve orta ölçekli işletmelerin ürünlerini ve stok giriş-çıkışlarını tek bir web uygulamasında takip etmelerini, kritik stokları görmelerini ve geçmiş hareketlerden elde edilen açıklanabilir analizlerle stok kararlarını desteklemelerini sağlamak. |
-| Kullanılan temel teknolojiler | Seçilen: Node 24.23.0, Next.js 16.5.1, React 19.3.1, TypeScript 6.0.3, Tailwind CSS 4.3.5; Supabase Auth/PostgreSQL, Vercel Node 24.x. [Tam sürümler ve bekleyen DB doğrulaması](docs/TEKNOLOJILER.md). |
+| Kullanılan temel teknolojiler | Seçilen: Node 24.23.0, Next.js 16.5.1, React 19.3.1, TypeScript 6.0.3, Tailwind CSS 4.3.5; Supabase Auth/PostgreSQL 17.12, Vercel Node 24.x. [Tam sürümler ve doğrulama sınırları](docs/TEKNOLOJILER.md). |
 | Canlı sunucu (demo) URL | Henüz oluşturulmadı. |
 | GitHub kaynak kod linki | [emnblt34-34/stockmind](https://github.com/emnblt34-34/stockmind); özel (private) depo. Öğretmenin erişim yöntemi henüz belirlenmedi. |
 | Öğrencinin adı soyadı | BİLGİ BEKLENİYOR |
@@ -23,7 +23,7 @@ Kişisel ve ders künye alanlarını kullanıcı kendisi dolduracaktır. Eksik a
 
 ## Şu anki durum
 
-A/B teknik hazırlıkları tamamlandı ve GitHub'a gönderildi. C'nin 15 faz/prompt denetimi, tam paket kararları ve kalite kuralları hazır; Supabase geliştirme projesi ve gerçek PostgreSQL sürümü doğrulaması sürüyor. Öğrencinin kendi anlatımı ve danışman değerlendirmesi bekliyor. Künye alanlarını kullanıcı dolduracak; öğretmenin depo erişimi ayrıca düzenlenecek. D geliştirmesi, uygulama kurulumu/testi ve canlı yayın henüz yapılmadı. Güncel durum: [DURUM.md](DURUM.md).
+A/B/C teknik hazırlıkları tamamlandı. C'nin 15 faz/prompt denetimi, tam paket kararları ve kalite kuralları hazır; Supabase geliştirme projesi ve PostgreSQL 17.12 kullanıcının yetkili panelindeki sorgu çıktısıyla doğrulandı. Gerçek Git kayıtları devir dosyalarındadır. Öğrencinin kendi anlatımı ve danışman değerlendirmesi bekliyor. Künye alanlarını kullanıcı dolduracak; öğretmenin depo erişimi ayrıca düzenlenecek. D geliştirmesi, uygulama kurulumu/testi ve canlı yayın henüz yapılmadı. Güncel durum: [DURUM.md](DURUM.md).
 
 ## Ürün kapsamı
 

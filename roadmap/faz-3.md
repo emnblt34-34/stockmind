@@ -25,6 +25,7 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 - [ ] İzleme başlangıcı, arşiv durumu, işlem kimliği ve tarih/saat alanlarını iş kurallarıyla eşleştir.
 - [ ] Şemayı migration dosyalarıyla kur; gerekli indeksleri ekle ve geliştirme veritabanında doğrula.
 - [ ] C'de doğrulanan geliştirme proje referansını ve PostgreSQL sürümünü kontrol et; migration için doğru ortamı kullan. Var olan kullanıcı/üretim verisini sıfırlama.
+- [ ] C'nin veritabanı kanıtı kullanıcı panelinden geldi; CLI/MCP bağlantısı henüz kurulmadı. Migration öncesinde yetkili araç erişimini tamamla ve projenin görünen adı/bölgesi ile gerçek tablo/işlev izinlerini doğrula.
 - [ ] Dışa açık tabloları başlangıçta erişime kapalı tut; kullanıcı erişim politikalarını D'nin 4. fazına bırak.
 - [ ] Yalnız sentetik veri kullan; bakiyeyi geçmişten kopuk doldurma.
 

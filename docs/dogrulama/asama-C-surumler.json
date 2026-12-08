@@ -317,7 +317,7 @@
       "package": "supabase",
       "version": "3.5.0",
       "source": "https://registry.npmjs.org/supabase/3.5.0",
-      "observed": "login help and browser authentication launched; no completed database session yet"
+      "observed": "CLI 3.5.0 help worked; interactive login did not complete; pending session cancelled after user dashboard verification"
     }
   ],
   "rejectedCombinations": [
@@ -372,8 +372,23 @@
     "limitation": "Registry advisories for the temporary resolved graph; not a security guarantee or runtime test"
   },
   "database": {
-    "projectVerified": false,
-    "postgresVersion": null,
-    "status": "Awaiting Supabase account/project access"
+    "projectVerified": true,
+    "projectRef": "ulebuqbhambulpkmewkg",
+    "projectDashboard": "https://supabase.com/dashboard/project/ulebuqbhambulpkmewkg",
+    "queryDashboard": "https://supabase.com/dashboard/project/ulebuqbhambulpkmewkg/sql/d7107ab6-1821-4823-82bd-c262a15d54ff",
+    "organizationDisplayName": "StockMind",
+    "organizationPlanObserved": "FREE",
+    "projectDisplayName": null,
+    "region": null,
+    "postgresVersion": "17.12",
+    "postgresVersionNum": 170012,
+    "databaseName": "postgres",
+    "checkedOn": "2026-12-08",
+    "verificationMethod": "User executed the documented read-only SQL query in their authorized Supabase dashboard and supplied a result screenshot plus the project SQL Editor URL",
+    "accountAccessVerified": "user dashboard",
+    "agentCliAuthenticated": false,
+    "agentExecutedQuery": false,
+    "businessSchemaApplied": false,
+    "status": "C database preparation verified; agent CLI/MCP connection and saved region/permissions must be checked before D phase 3 migrations"
   }
 }

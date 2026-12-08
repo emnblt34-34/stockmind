@@ -6,12 +6,12 @@ Güncelleme: 8 Aralık 2026. C aşamasının hesap/proje erişimi ve PostgreSQL 
 
 - Kullanıcı Supabase hesabı/projesi olmadığını belirtti; tarayıcıda hesap açma adımına geçti.
 - Paylaşılan ekran organizasyon sayfasını gösteriyor; o ekranda mevcut organizasyon yoktu.
-- Sonraki kullanıcı ekranında **StockMind / FREE** organizasyonu ve yeni proje formu görüldü. Organizasyon oluşturma adımı kullanıcı arayüzünde doğrulandı; proje henüz hazır gösterilmedi.
+- Sonraki kullanıcı ekranında **StockMind / FREE** organizasyonu ve yeni proje formu görüldü. Ardından kullanıcı projeyi açtığını bildirdi, sürüm sorgusunun sonucunu ekran görüntüsüyle ve projenin SQL Editor adresini metinle paylaştı.
 - Supabase eklentisi bulundu, ancak bağlı olduğu doğrulanmadı.
 - CLI 3.5.0 çalışıyor. İlk girişte JSON modunun etkileşimli istemi engellemesi, metin çıktısıyla çözüldü.
-- Kullanıcı tarayıcıda “user not found” hatası bildirdi. Proje listeleme yetkilendirme bulunmadığını bildirdi; ilk giriş oturumu iptal edilip yeniden başlatıldı. İkinci girişte de doğrulama tamamlandığı gözlenmedi.
-- Kullanıcı proje formu için yönlendirmeden sonra “tamam açtım” dedi. Gerçek proje adresi ve panelde çalıştırılan sürüm sorgusunun sonucu bekleniyor; yalnız bu beyanla proje/DB sürümü doğrulandı sayılmadı.
-- Proje erişimi ve PostgreSQL tam sürümü henüz doğrulanmadı. Anahtar, parola ve giriş kodları bu kayda eklenmedi.
+- Kullanıcı tarayıcıda “user not found” hatası bildirdi. Proje listeleme yetkilendirme bulunmadığını bildirdi; ilk giriş oturumu iptal edilip yeniden başlatıldı. İkinci giriş tamamlanmadı ve panel doğrulamasından sonra bekleyen CLI oturumu iptal edildi.
+- **C'nin proje/hesap erişimi ve sürüm kabulü, kullanıcının yetkili Supabase panelindeki gerçek sorgu çıktısıyla doğrulandı.** Asistanın CLI/MCP bağlantısı kurulmuş sayılmaz; D Faz 3'te migration uygulamadan önce araç erişimi ayrıca hazırlanmalıdır.
+- Anahtar, parola ve giriş kodları bu kayda eklenmedi. İş tablosu veya migration oluşturulmadı.
 
 ## Hazırlık adımları
 
@@ -29,15 +29,21 @@ select
   current_database() as database_name;
 ```
 
-## Doğrulanacak kayıt
+## Gerçek doğrulama kaydı
 
 | Alan | Değer |
 |---|---|
 | Organizasyon | StockMind / Free — kullanıcı ekranında görüldü; organizasyon kimliği henüz API'den okunmadı. |
-| Geliştirme projesi adı / referansı | BEKLİYOR |
-| Bölge / hazır olma durumu | BEKLİYOR |
-| Hesap erişimi | BEKLİYOR |
-| PostgreSQL sürümü / sürüm numarası | BEKLİYOR |
-| Sorgunun gerçek sonucu ve kontrol tarihi | BEKLİYOR |
+| Geliştirme projesi referansı | **ulebuqbhambulpkmewkg** — kullanıcı SQL Editor adresini paylaştı. |
+| Proje adı / bölge | stockmind-dev adı ve Auto bölge seçimi önerildi; kaydedilmiş görünen ad ve gerçek coğrafi bölge ayrıca okunmadı. D Faz 3'te doğru proje referansı üzerinden kontrol edilir. |
+| Hazır olma durumu | Kullanıcının panelinde salt okunur SQL sorgusu başarıyla sonuç döndürdü. API sağlık kontrolü ayrıca çalıştırılmadı. |
+| Hesap erişimi | Kullanıcının yetkili panel erişimi sorgu çıktısıyla doğrulandı; asistan CLI/MCP erişimi tamamlanmadı. |
+| PostgreSQL sürümü / sürüm numarası | **17.12 / 170012** |
+| Veritabanı adı | **postgres** |
+| Kanıt ve tarih | 8 Aralık 2026, Europe/Istanbul; kullanıcı tarafından paylaşılan sorgu sonuç ekranı ve proje adresi. Sorguyu asistanın çalıştırdığı iddia edilmez. |
+
+[Geliştirme projesi](https://supabase.com/dashboard/project/ulebuqbhambulpkmewkg), [kullanıcının paylaştığı SQL Editor kaydı](https://supabase.com/dashboard/project/ulebuqbhambulpkmewkg/sql/d7107ab6-1821-4823-82bd-c262a15d54ff). Bu panel bağlantıları yetkili hesap gerektirir; herkese açık uygulama/demo bağlantısı değildir.
+
+C'nin veritabanı hazırlığı tamamlandı. Sonraki geliştirme sırasında aynı proje referansı korunur; gerçek araç bağlantısı, tablo/işlev izinleri ve RLS politikaları D Faz 3/4 kapsamındadır. Formda önerilen güvenlik kutularının son kaydedilmiş değerleri bu sorguyla doğrulanmış sayılmaz.
 
 Free plan 8 Aralık 2026'da 0 USD/ay ve sınırlı kapasiteyle listeleniyordu; hareketsiz projeler duraklatılabilir. Gelecekteki tüm kullanımın ücretsiz olacağı varsayılmaz. [Fiyatlandırma](https://supabase.com/pricing), [proje başlangıç rehberi](https://supabase.com/docs/guides/getting-started/quickstarts/nextjs), [CLI giriş başvurusu](https://supabase.com/docs/reference/cli/supabase-login).
