@@ -3,7 +3,7 @@
 - Numaralı geliştirme fazı: Hayır
 - Teknik durum: TAMAMLANDI
 - Danışman değerlendirmesi: INCELENMEDI
-- Güncelleme: 8 Aralık 2026.
+- Güncelleme: 11 Aralık 2026; teknik hazırlık 8 Aralık'ta, teslim paket kontrolü 11 Aralık'ta tamamlandı.
 
 ## Hedef
 
@@ -36,6 +36,8 @@ Geçici Node 24.23.0 / npm 11.21.3 ortamında 16 paket sıkı engine/peer kontro
 - [x] GitHub belgeleri güncel; C danışman onayı ayrıca bekliyor.
 
 ## Kapsam sınırı
+
+11 Aralık teslim eki: 15 faz planı, 15 başlangıç promptu ve yalnız gerekli C belgeleri StockMind_C_Bolumu_Teslim.zip içinde toplandı. Kullanıcının birleştirilmiş Word'ü baytları değiştirilmeden yol_haritası_sohbeti.docx adıyla köke kondu; SHA-256 eşleşti. [Teslim kontrol kaydı](../docs/teslim/C_TESLIM_KONTROL.md) C-a–C-e kanıtlarını ve gerçek kontrolleri içerir.
 
 Tüm fazları aynı sohbette çalıştırma; uygulama işlevlerini bu aşamada geliştirme.
 

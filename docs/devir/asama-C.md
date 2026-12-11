@@ -71,3 +71,15 @@ C'yi engelleyen teknik madde kalmadı. Kesin sürümler/tarih, 15 ayrı faz/prom
 - Anlama sorusu: Paket sürümlerini tam olarak seçmek ile çalışan uygulamanın kurulumunu doğrulamak arasında ne fark var?
 - Öğrencinin gerçek cevabı: Henüz yok; cevap bekleniyor.
 - Sonraki prompt: prompts/faz-1-baslat.txt; D Faz 1 yalnız kullanıcı yeni sohbette başlattığında yürütülür. Bu oturumda D başlatılmadı.
+
+## C teslim paketi eki — 11 Aralık 2026
+
+Kullanıcı, C belgelerinin ve değiştirilmemiş birleştirilmiş sohbet Word'ünün StockMind_C_Bolumu_Teslim.zip içinde hazırlanmasını istedi. Önceki C kararları korundu. Güncel public depo, yedi mevcut commit ve 47 seçili kaynak dosyanın uzak Git nesneleri doğrulandı; başlangıç HEAD'i 5c6b3a90c632e3a5edc9b08ead31aed083975512 idi. Paketleme sırasında yeni uygulama, hesap, veritabanı, migration veya canlı dağıtım oluşturulmadı.
+
+Başlangıçta yalnız iki ayrı Word bulunduğu için kaynak açıklaması istendi. Kullanıcı birleşik yol_haritası_sohbeti.docx dosyasını indirdi; 208314 baytlık bu dosya değiştirilmeden ZIP köküne eklendi. Kaynak ve ZIP içi SHA-256 değeri ee095a7d25b3a138d0d0033bbda1bb91f7dd598836638a5761a76b63dc05eb32 olarak eşleşti. Üç ekran görüntüsü korundu; maskelenmiş kodlar geri getirilmedi. İlk başlık eşleştirmesi kaynak belgenin yeni birleşik başlığı nedeniyle eşleşmedi; gerçek içerik okunarak doğru birleşik belge olduğu doğrulandı. Dosya değiştirilmedi.
+
+Arşiv yeniden açıldı: 54 dosya, tam 15 faz planı/15 başlangıç promptu, gerekli göreli bağlantılar ve Word özeti doğrulandı. A/B/E/F tam teslim belgeleri, uygulama/derleme dosyaları ve sır dosyaları dışarıda tutuldu. Teslim kopyasındaki kapsam notları asıl faz/prompt dosyalarına uygulanmadı.
+
+Değişen depo kayıtları: DURUM.md, asamalar/C.md, bu devir dosyası ve yeni docs/teslim/C_TESLIM_KONTROL.md. Araçlar Codex, PowerShell, Python, Git/GitHub CLI. Gerçek paket sonuçları [C teslim kontrolünde](../teslim/C_TESLIM_KONTROL.md) kayıtlıdır; ZIP içindeki Git/manifest/kontrol dosyaları nihai kaynak kimliklerini taşır. Sohbet Word'ü ve ZIP public depoya yüklenmez. Teslim kaydı anlaşılır ayrı commit ile gönderilir; gerçek kimlik Git geçmişi ve paket kanıtında okunur.
+
+C teslimini engelleyen eksik kalmadı; danışman değerlendirmesi ve öğrencinin anlatımı bekliyor. Anlama sorusu: C paketindeki 15 faz planı neden çalışan uygulama kanıtı değildir? Öğrenci cevabı verilmiş sayılmaz. Sonraki iş yalnız kullanıcı başlattığında yeni sohbette D Faz 1'dir.

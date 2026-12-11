@@ -1,7 +1,7 @@
 # Güncel proje durumu
 
-- Güncelleme: 8 Aralık 2026.
-- Son yapılan iş: Kullanıcının isteğiyle GitHub deposu public yapıldı; GitHub API ve oturumsuz erişim doğrulandı. C teknik olarak tamamlandı; D başlamadı.
+- Güncelleme: 11 Aralık 2026.
+- Son yapılan iş: C teslim ZIP'i hazırlandı; 15 faz/15 başlangıç promptu, kapsam, bağlantılar ve kaynak Word'ün değişmeyen SHA-256 değeri doğrulandı. Teslim kontrol kaydı docs/teslim/C_TESLIM_KONTROL.md içindedir. C teknik olarak tamamlandı; D başlamadı.
 - Aktif ana aşama: C — TAMAMLANDI; kullanıcı yeni sohbette D Faz 1'i başlatabilir.
 - Aktif D faz numarası: Yok; D başlamadı.
 - Teknik olarak tamamlanan D fazı: Yok.
@@ -42,6 +42,8 @@ A kontrolleri [A devir kaydında](docs/devir/asama-A.md) korunuyor. B'de makale 
 C'de 16 tam paket sürümü resmî npm kayıtlarından doğrulandı. Sistem varsayılanı Node 24.20.0 / npm 11.19.0; hedef sürüm geçici taşınabilir Node 24.23.0 / npm 11.21.3 ile çalıştırıldı ve dosya özeti doğrulandı. Sıkı engine/peer çözümlemesi geçti; npm audit 0 bilinen açık bildirdi. Gerçek uygulama, kök package.json/package-lock.json veya iş tablosu oluşturulmadı. [C devir kaydı](docs/devir/asama-C.md), [Supabase hazırlığı](docs/SUPABASE_HAZIRLIK.md).
 
 ## Sıradaki komut
+
+C teslim kaydı (11 Aralık 2026): StockMind_C_Bolumu_Teslim.zip, İndirilenler klasöründe oluşturuldu. Kullanıcının indirdiği yol_haritası_sohbeti.docx değiştirilmeden ZIP köküne eklendi; kaynak ve ZIP kopyası SHA-256 ile eşleşti. 47 kaynak belge/karar ve teslim kanıtları seçildi; toplam 54 dosya, 15 faz ve 15 başlangıç promptu kontrol edildi. Güncel public GitHub dosyaları uzak main ile karşılaştırıldı. Ayrıntılar [C teslim kontrolünde](docs/teslim/C_TESLIM_KONTROL.md); paket içindeki kontrol kaydı nihai sayıları taşır. D/E/F uygulanmadı, öğretmen onayı verilmedi ve ödev sitesine yükleme yapılmadı.
 
 Depo görünürlük kaydı (8 Aralık 2026): Codex, Git/GitHub CLI ve Python kullanıldı. Uzak depo emnblt34-34/stockmind, başlangıç görünürlüğü PRIVATE ve yetki ADMIN olarak doğrulandı. Git geçmişindeki 121 dosya nesnesinde denetlenen token, özel anahtar, parolalı bağlantı, oturum bağlantısı ve JWT örüntüleri bulunmadı; GitHub Actions çalışması yoktu. Kullanıcının talebiyle görünürlük PUBLIC yapıldı. GitHub CLI PUBLIC, kimlik doğrulamasız API isteği HTTP 200 / private=false döndürdü. README.md, 00_BASLA.md, docs/DAGITIM.md ve bu dosya güncellendi; görünürlük değişikliği GitHub ayarıdır, belge değişiklikleri ayrı Git commit'iyle kaydedilir. Önceki aşama devirlerindeki private ifadeleri o tarihteki durumu anlatır.
 
