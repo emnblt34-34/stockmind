@@ -67,7 +67,9 @@ Faz 1'i engelleyen teknik konu kalmadı. Doğrudan Stitch oturumu hâlâ yok; ka
 - Depo: https://github.com/emnblt34-34/stockmind; dal main.
 - Başlangıç: `89816b900139d21f86bdf242d7e9c3c8262a2e4a`.
 - GitHub API bu oturumda push yetkisini ve varsayılan dalın main olduğunu doğruladı.
-- Bu kayıt hazırlanırken commit/push henüz yapılmadı; gerçek kimlik gönderimden sonra eklenecek.
+- Faz 1 içerik commit'i: `4d531dbc8e77c72ce7b37d196accc63daddcaa1b` — `docs: D Faz 1 Stitch tasarimlarini ve akislarini tamamla`; 44 dosya.
+- Push başarılı: main dalına gönderildi. `git ls-remote origin refs/heads/main` aynı tam kimliği döndürdü; gönderim sonrası çalışma ağacı temizdi. Stage'deki 13 kaynak/türev dosyanın SHA-256 değerleri manifestle ayrıca eşleşti ve `git diff --cached --check` geçti.
+- Bu gerçek gönderim kaydı ayrı kapanış commit'inde tutulur; kendi commit kimliği tahmin edilmez.
 
 ## Öğrenme kontrolü ve sonraki iş
 

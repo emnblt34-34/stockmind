@@ -11,6 +11,7 @@
 - Gerçek depo URL'si / ilk commit: https://github.com/emnblt34-34/stockmind — 883a6f93369d6a33da4149fdec9c0a5da2d1c705; main dalına push ve uzak dosya ağacı doğrulandı. Kapanış kaydı sonraki dokümantasyon commit'inde tutulur.
 - B içerik commit'i: cb1246b6fed7f5591c7135bd5f6b80de50864498; makale ve mimari kaynak kaydı main dalına gönderildi, uzak commit doğrulandı. B kapanış kayıtları ayrı dokümantasyon commit'inde tutulur.
 - C hazırlık commit'i: bb96839322fee4fe4be303aad446961ee2f372af; 26 dosyadaki sürüm/yol haritası/kalite hazırlığı main dalına gönderildi, yerel ve uzak commit eşleşti. Daha sonra alınan Supabase sorgu kanıtı ve kapanış kaydı ayrı dokümantasyon commit'inde tutulur.
+- D Faz 1 içerik commit'i: 4d531dbc8e77c72ce7b37d196accc63daddcaa1b; 44 dosyalık tasarım/kanıt kaydı main dalına gönderildi, uzak kimlik doğrulandı. Bu gönderim bilgisi ayrı kapanış commit'inde tutulur.
 - Yerel uygulama / canlı demo: Henüz oluşturulmadı.
 - Kesin teknoloji sürümleri: Node 24.23.0 / npm 11.21.3, Next 16.5.1, React 19.3.1, TypeScript 6.0.3, Tailwind 4.3.5, PostgreSQL 17.12; tam liste docs/TEKNOLOJILER.md.
 - Takvim: D'nin 15 fazı aynı derste ayrı sohbetlerle sırayla yürütülmek isteniyor; ders süresi ve final tarihi bilinmiyor.
