@@ -9,7 +9,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 | A | [Proje dosyası, künye ve GitHub](asamalar/A.md) | Hazırlık; faz değil | TAMAMLANDI |
 | B | [Proje makalesi ve kapsam](asamalar/B.md) | Hazırlık; faz değil | TAMAMLANDI (belge); öğrenci anlatımı bekliyor |
 | C | [Yol haritası, sürümler ve AI kuralları](asamalar/C.md) | Hazırlık; faz değil | TAMAMLANDI |
-| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | PLANLANDI |
+| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | DEVAM_EDIYOR; Faz 1 TAMAMLANDI |
 | E | [Üretim ortamına hazırlık](asamalar/E.md) | D sonrasında; faz değil | PLANLANDI |
 | F | [Canlı yayın ve final teslim](asamalar/F.md) | E sonrasında; faz değil | PLANLANDI |
 
@@ -17,7 +17,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 
 | Faz | Konu | Resmî değerlendirme | Teknik durum |
 |---|---|---|---|
-| 1 | [Stitch tasarımı ve kullanıcı akışları](roadmap/faz-1.md) | D | PLANLANDI |
+| 1 | [Stitch tasarımı ve kullanıcı akışları](roadmap/faz-1.md) | D | TAMAMLANDI |
 | 2 | [Yerelde çalışan uygulama iskeleti](roadmap/faz-2.md) | D | PLANLANDI |
 | 3 | [Veritabanı modeli ve migration](roadmap/faz-3.md) | D | PLANLANDI |
 | 4 | [Giriş ve erişim denetimi](roadmap/faz-4.md) | D | PLANLANDI |
@@ -35,6 +35,8 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 
 ## Çalışma sırası
 
+15 Aralık 2026 Faz 1 tamamlandı: A/B/C ön koşulları doğrulandı. İlk Stitch erişim engeli kullanıcı ZIP'iyle giderildi; 12 HTML, gerçek tasarım sistemi belgesi, altı temel ekran/akış, 19 PNG ve masaüstü/dar ekran incelemesi kaydedildi. [Devir](docs/devir/faz-1.md), [tasarım kayıtları](docs/tasarim/README.md). Sonraki iş yeni sohbette Faz 2; Faz 2–15 başlatılmadı.
+
 A, B ve C hazırlıkları tamamlanır. D'nin 15 fazı aynı proje içinde, sırayla ve her biri yeni AI sohbetinde yürütülür. Her fazın sonunda gerçek kontrol/devir kaydı yazılır. Başarılı Faz 1-14 sonunda sonraki fazın komutu; Faz 15 sonunda E komutu; E sonunda F komutu verilir. Final teslim özeti yalnız F sonunda verilir. Sonraki iş otomatik çalıştırılmaz.
 
 15 fazı aynı derste sırayla başlatma hedefi vardır; süre veya bitiş garantisi verilmez. A/B/C/E/F bu 15 faza ek numara olarak sayılmaz. Yapılmamış geliştirme veya onay tamamlandı gösterilmez.
@@ -50,7 +52,7 @@ Ayrıntılar: [Kalite ilkeleri](docs/KALITE_ILKELERI.md). Güvenlik ve temel iş
 
 ## C kararları ve doğrulama dağılımı
 
-8 Aralık 2026'da 15 faz dosyası ve 15 başlangıç promptunun varlığı, sırası, TODO/kabul/kalite başlıkları ve sonraki prompt bağlantıları denetlendi. Bütün D fazları PLANLANDI durumundadır. Kesin paketler [teknoloji kararında](docs/TEKNOLOJILER.md), geçici uyumluluk sonucu [C sürüm kaydında](docs/dogrulama/asama-C-surumler.json), kullanıcı panelinden doğrulanan proje ve PostgreSQL 17.12 sonucu [Supabase hazırlığındadır](docs/SUPABASE_HAZIRLIK.md).
+8 Aralık 2026'da 15 faz dosyası ve 15 başlangıç promptunun varlığı, sırası, TODO/kabul/kalite başlıkları ve sonraki prompt bağlantıları denetlendi. C kapanışında bütün D fazları PLANLANDI idi; güncel teknik durum yukarıdaki tablodadır. Kesin paketler [teknoloji kararında](docs/TEKNOLOJILER.md), geçici uyumluluk sonucu [C sürüm kaydında](docs/dogrulama/asama-C-surumler.json), kullanıcı panelinden doğrulanan proje ve PostgreSQL 17.12 sonucu [Supabase hazırlığındadır](docs/SUPABASE_HAZIRLIK.md).
 
 | D fazı | Gerçek iş sırasında aranacak kanıt |
 |---|---|

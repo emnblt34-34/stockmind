@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockMind — Faz 1 tasarım seçimi</title>
+<style>
+body{margin:0;background:#f6f8fa;color:#0f172a;font:16px/1.6 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:32px 20px}h1{font-size:32px;line-height:1.2}h2{font-size:20px}p{max-width:78ch}a{color:#047857;text-underline-offset:3px}a:focus-visible{outline:2px solid #2563eb;outline-offset:4px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px}.card a{display:inline-block;padding:8px 0;margin-right:14px}.note{background:#e7f4ea;color:#003825;border-radius:10px;padding:16px}li{margin-block:8px}
+</style>
+<main>
+<p>STOCKMIND · D FAZ 1</p>
+<h1>Stok yönetimi ekranları</h1>
+<p class="note">Demo verisi · Tasarım örnekleri. Bu dosyalar oturum açmaz, stok kaydetmez ve CSV üretmez. Senaryo düğmeleri yalnız örnek durumları gösterir.</p>
+<p>Kaynak: <a href="https://stitch.google.com/projects/1681369928393609046">Stitch projesi</a>. Kullanıcının ZIP dışa aktarımından alınmış ve Faz 1 incelemesinde düzeltilmiş kopyalar. <a href="TASARIM_KARARLARI.md">Ortak kararlar</a> · <a href="stitch/DESIGN.md">Stitch tasarım sistemi</a>.</p>
+<div class="grid">
+<section class="card"><h2>01 · Yönetici girişi</h2><p>Giriş, yükleniyor, hata, erişim reddi ve oturum sonu durumları.</p><a href="stitch/giris.html">Giriş ekranı</a></section>
+<section class="card"><h2>02 · Kontrol paneli</h2><p>Ürün sayısı, stok adedi, kritik stok ve son hareketler.</p><a href="stitch/panel.html">Masaüstü</a><a href="stitch/panel-tablet.html">Tablet</a><a href="stitch/panel-mobil.html">Mobil</a></section>
+<section class="card"><h2>03 · Ürünler</h2><p>Ad/SKU arama, stok bilgisi ve ürün eylemleri.</p><a href="stitch/urunler.html">Masaüstü</a><a href="stitch/urunler-mobil.html">Mobil</a></section>
+<section class="card"><h2>04 · Ürün formu</h2><p>Yeni ürün, düzenleme, kategori ve doğrulama hataları. Mevcut stok salt okunur.</p><a href="stitch/urun-formu.html">Ürün formu</a></section>
+<section class="card"><h2>05 · Stok hareketleri</h2><p>Giriş/çıkış/düzeltme, önizleme, sonuç ve değiştirilemeyen geçmiş.</p><a href="stitch/hareketler.html">Masaüstü</a><a href="stitch/hareketler-mobil.html">Mobil</a></section>
+<section class="card"><h2>06 · Analiz</h2><p>Kritik stok ve açıklanabilir öneri; eksik geçmiş ve sıfır çıkış.</p><a href="stitch/analiz.html">Masaüstü</a><a href="stitch/analiz-mobil.html">Mobil</a></section>
+</div>
+<h2>Ürün bulma → stok çıkışı → sonuç</h2>
+<ol>
+<li><a href="stitch/urunler.html">Ürün listesinde</a> <strong>SM-1001</strong> arayın; Kablosuz Mouse satırında <strong>20 adet</strong> görünür.</li>
+<li>Satırdaki “Stok çıkışı yap” eylemi <a href="stitch/hareketler.html">stok hareketi tasarımını</a> açar. Örnek miktar <strong>7 adet</strong>, tahmini kalan stok <strong>13 adet</strong>.</li>
+<li>“Kaydediliyor”, “Başarılı İşlem”, “Yetersiz Stok” ve “Sonuç belirsiz” düğmeleriyle ayrı örnek durumları inceleyin. Bunlar gerçek kaydetme sonucunu temsil etmez.</li>
+</ol>
+<h2>Ortak durumlar</h2>
+<p><a href="stitch/durumlar.html">Boş liste, sonuç bulunamadı, yükleniyor ve bağlantı hatası</a>. Girişte erişim reddi, ürün formunda alan hataları, hareketlerde başarı ve yetersiz stok ayrıca seçilebilir.</p>
+<p>Dışa aktarım Tailwind ve font CDN'leri kullanır; HTML önizlemesi için ağ gerekir. Depodaki <a href="README.md">PNG kanıtları ve inceleme kaydı</a> ayrıca kullanılabilir. Bunlar uygulama bağımlılıkları değildir.</p>
+</main>
+</html>

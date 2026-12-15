@@ -1,0 +1,329 @@
+{
+  "date": "2026-12-15",
+  "scope": "static-design-only",
+  "results": [
+    {
+      "name": "giris",
+      "title": "Yönetici Girişi — StockMind",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "height": 1060,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "name": "panel",
+      "title": "Kontrol Paneli — StockMind",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "height": 1553,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "name": "urunler",
+      "title": "Ürün Yönetimi — StockMind",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "height": 1265,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "name": "urun-formu",
+      "title": "Ürün Ekleme ve Düzenleme — StockMind",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "height": 1085,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "name": "hareketler",
+      "title": "Stok Hareketleri — StockMind",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "height": 1174,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "name": "analiz",
+      "title": "Akıllı Stok Analizi ve Raporlama — StockMind",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "height": 1128,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "name": "durumlar",
+      "title": "Kullanıcı Deneyimi Durumları — StockMind",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "height": 1060,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "name": "panel-tablet",
+      "title": "Kontrol Paneli (Tablet) — StockMind",
+      "width": 768,
+      "scrollWidth": 753,
+      "height": 1060,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "name": "panel-mobil",
+      "title": "Kontrol Paneli (Mobil) — StockMind",
+      "width": 390,
+      "scrollWidth": 375,
+      "height": 940,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "name": "urunler-mobil",
+      "title": "Ürün Yönetimi (Mobil) — StockMind",
+      "width": 390,
+      "scrollWidth": 375,
+      "height": 940,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "name": "hareketler-mobil",
+      "title": "Stok Hareketleri (Mobil) — StockMind",
+      "width": 390,
+      "scrollWidth": 375,
+      "height": 951,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "name": "analiz-mobil",
+      "title": "Akıllı Stok Analizi (Mobil) — StockMind",
+      "width": 390,
+      "scrollWidth": 375,
+      "height": 1033,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "name": "giris-erisim-reddi-mobil",
+      "title": "Yönetici Girişi — StockMind",
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 844,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "check": "access-denied-visible",
+      "value": true
+    },
+    {
+      "name": "urun-formu-hata",
+      "title": "Ürün Ekleme ve Düzenleme — StockMind",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "height": 1143,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "check": "lead-zero-allowed",
+      "value": true
+    },
+    {
+      "check": "product-to-movement-link",
+      "value": true
+    },
+    {
+      "name": "hareket-loading",
+      "title": "Stok Hareketleri — StockMind",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "height": 1174,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "check": "movement-loading",
+      "value": true
+    },
+    {
+      "name": "hareket-success",
+      "title": "Stok Hareketleri — StockMind",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "height": 1252,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "check": "movement-success",
+      "value": true
+    },
+    {
+      "name": "hareket-insufficient",
+      "title": "Stok Hareketleri — StockMind",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "height": 1274,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "check": "movement-insufficient",
+      "value": true
+    },
+    {
+      "name": "hareket-unknown",
+      "title": "Stok Hareketleri — StockMind",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "height": 1254,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "check": "movement-unknown",
+      "value": true
+    },
+    {
+      "name": "hareket-mobil-duzeltme",
+      "title": "Stok Hareketleri (Mobil) — StockMind",
+      "width": 390,
+      "scrollWidth": 375,
+      "height": 1031,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": true
+    },
+    {
+      "check": "mobile-reason-required",
+      "value": true
+    },
+    {
+      "name": "panel-mobil-320",
+      "title": "Kontrol Paneli (Mobil) — StockMind",
+      "width": 320,
+      "scrollWidth": 305,
+      "height": 940,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": false
+    },
+    {
+      "name": "urunler-mobil-320",
+      "title": "Ürün Yönetimi (Mobil) — StockMind",
+      "width": 320,
+      "scrollWidth": 305,
+      "height": 970,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": false
+    },
+    {
+      "name": "hareketler-mobil-320",
+      "title": "Stok Hareketleri (Mobil) — StockMind",
+      "width": 320,
+      "scrollWidth": 305,
+      "height": 1057,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": false
+    },
+    {
+      "name": "analiz-mobil-320",
+      "title": "Akıllı Stok Analizi (Mobil) — StockMind",
+      "width": 320,
+      "scrollWidth": 305,
+      "height": 1142,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": false
+    },
+    {
+      "name": "giris-320",
+      "title": "Yönetici Girişi — StockMind",
+      "width": 320,
+      "scrollWidth": 320,
+      "height": 800,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": false
+    },
+    {
+      "name": "urun-formu-320",
+      "title": "Ürün Ekleme ve Düzenleme — StockMind",
+      "width": 320,
+      "scrollWidth": 305,
+      "height": 2500,
+      "background": "rgb(246, 248, 250)",
+      "font": "Inter, sans-serif",
+      "unlabelledInputs": 0,
+      "screenshot": false
+    },
+    {
+      "check": "keyboard-tab-focus",
+      "value": {
+        "tag": "A",
+        "text": "Ekranlar ve akış",
+        "outline": "solid"
+      }
+    },
+    {
+      "check": "mobile-menu-escape",
+      "value": {
+        "opened": true,
+        "closed": true,
+        "focus": "Menüyü aç"
+      }
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stok Hareketleri (Mobil) — StockMind</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#059669',
+        'accent-dark': '#047857',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#E7F4EA',
+        'on-success-container': '#003825',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-amber': '#D97706',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#6E3900',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#EEF0FF',
+        'on-info-container': '#002A78',
+        'light-background': '#F6F8FA',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F8FAFC',
+        'light-on-surface-subtle': '#64748B',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E7F4EA',
+        'light-on-primary-container': '#003825',
+        'light-secondary': '#2563EB',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEF0FF',
+        'light-on-secondary-container': '#002A78',
+        'light-outline': '#E2E8F0',
+        'light-outline-strong': '#CBD5E1',
+        'light-on-surface-muted': '#64748B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="inceleme.css">
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col bg-light-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobil Üst Çubuk -->
+    <header class="bg-light-surface border-b border-light-outline px-md py-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <button type="button" onclick="toggleMobileMenu()" aria-label="Menüyü aç" class="w-10 h-10 rounded border border-light-outline inline-flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Stok Hareketleri</span>
+      </div>
+      <span data-design-text-token="label-sm" class="text-label-sm px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container tabular-nums">Tek Depo</span>
+    </header>
+
+    <!-- Açılır Mobil Menü -->
+    <nav id="mobile-menu" aria-label="Mobil navigasyon" class="bg-light-surface border-b border-light-outline p-md flex flex-col gap-xs" hidden>
+      <a href="#" class="px-md py-sm rounded text-light-on-surface-muted text-label-md">Kontrol Paneli</a>
+      <a href="#" class="px-md py-sm rounded text-light-on-surface-muted text-label-md">Ürünler</a>
+      <a href="#" aria-current="page" class="px-md py-sm rounded bg-light-primary-container text-light-on-primary-container text-label-md">Stok Hareketleri</a>
+      <a href="#" class="px-md py-sm rounded text-light-on-surface-muted text-label-md">Analizler</a>
+    </nav>
+
+    <main class="p-md flex flex-col gap-md">
+
+      <!-- Mobil İşlem Formu -->
+      <form class="bg-light-surface border border-light-outline rounded-md p-md flex flex-col gap-md" novalidate>
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Hızlı Stok İşlemi</h1>
+
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Ürün Seçimi</span>
+          <select class="w-full rounded border border-light-outline bg-light-surface px-md py-sm text-body-md text-light-on-surface">
+            <option>Kablosuz Mouse (Mevcut: 20 adet)</option>
+            <option>Mekanik Klavye (Mevcut: 15 adet)</option>
+          </select>
+        </label>
+
+        <div class="grid grid-cols-1 gap-sm">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Hareket Türü</span>
+            <select class="w-full rounded border border-light-outline bg-light-surface px-sm py-sm text-body-sm text-light-on-surface">
+              <option>Stok Çıkışı</option>
+              <option>Stok Girişi</option>
+              <option>Açılış Stoğu</option><option>Düzeltme Girişi</option><option>Düzeltme Çıkışı</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Miktar (Adet)</span>
+            <input type="number" value="7" min="1" class="w-full rounded border border-light-outline bg-light-surface px-sm py-sm text-body-md text-light-on-surface tabular-nums">
+          </label>
+        </div>
+
+        <!-- İşlem Önizlemesi -->
+        <div class="p-md rounded bg-light-surface-subtle border border-light-outline flex items-center justify-between">
+          <div>
+            <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Tahmini kalan stok</p>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface tabular-nums">20 − 7 = 13 adet</p>
+          </div>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary tabular-nums">13 adet</span>
+        </div>
+
+        <label class="flex flex-col gap-xs"><span class="text-label-md">Açıklama / düzeltme gerekçesi</span><input id="mobile-reason" type="text" class="rounded border border-light-outline p-sm" placeholder="Düzeltmede gerekçe zorunludur"><span class="text-body-sm text-light-on-surface-muted">Düzeltme girişi ve çıkışında boş bırakılamaz.</span></label>
+        <button type="submit" class="w-full py-sm rounded bg-light-primary text-light-on-primary text-label-lg">İşlemi Kaydet</button>
+      <div class="flex flex-wrap gap-sm" aria-label="Örnek işlem durumları"><button type="button" onclick="mobileState('success')">Başarı örneği</button><button type="button" onclick="mobileState('insufficient')">Yetersiz stok</button><button type="button" onclick="mobileState('loading')">Kaydediliyor</button></div><p id="mobile-result" role="status" class="p-sm rounded bg-light-primary-container text-light-on-primary-container" hidden></p></form>
+
+      <!-- Mobil Hareket Geçmişi Kartları -->
+      <section aria-label="Son hareketler" class="flex flex-col gap-sm">
+        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Hareket Geçmişi</h2>
+
+        <article class="bg-light-surface border border-light-outline rounded-md p-md flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Kablosuz Mouse</span>
+            <span data-design-text-token="label-md" class="text-label-md text-light-on-surface tabular-nums">-7 adet</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-muted tabular-nums">15 Ara, 11:40 · Stok Çıkışı</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-muted tabular-nums">20 → 13 adet</span>
+          </div>
+        </article>
+
+        <article class="bg-light-surface border border-light-outline rounded-md p-md flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">USB-C Kablo</span>
+            <span data-design-text-token="label-md" class="text-label-md text-success tabular-nums">+60 adet</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-muted tabular-nums">15 Ara, 10:15 · Stok Girişi</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-muted tabular-nums">125 → 185 adet</span>
+          </div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      var menu = document.getElementById('mobile-menu');
+      menu.hidden = !menu.hidden;
+    }
+  </script>
+
+
+<script src="inceleme.js"></script>
+</body></html>

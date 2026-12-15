@@ -1,7 +1,7 @@
 # Faz 1 - Stitch tasarımı ve kullanıcı akışları
 
 - Resmî değerlendirme: D
-- Teknik durum: PLANLANDI
+- Teknik durum: TAMAMLANDI
 - Danışman değerlendirmesi: INCELENMEDI
 
 ## Hedef
@@ -19,17 +19,21 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 
 ## Yapılacaklar
 
-- [ ] Stitch promptunu kullanarak giriş, panel, ürün listesi, ürün formu, stok hareketi ve analiz ekranlarını üret.
-- [ ] Bir tasarım yönü seç; masaüstü ve dar ekran örneklerini incele.
-- [ ] Boş, yükleniyor, hata, başarılı işlem, yetersiz stok ve erişim reddi durumlarını tasarımda göster.
-- [ ] Seçilen ekranları ve mümkünse DESIGN.md dışa aktarımını docs/tasarim altında sakla; araç erişimi yoksa bunu engel olarak kaydet.
-- [ ] Türkçe etiketler, stok miktarı, birim ve tarih gösteriminde tutarlı tasarım kararları oluştur.
+- [x] Stitch promptunu kullanarak giriş, panel, ürün listesi, ürün formu, stok hareketi ve analiz ekranlarını üret. Kullanıcının mevcut Stitch dışa aktarımı istem kapsamıyla karşılaştırılarak kullanıldı; bu oturumda Stitch'e yeni üretim komutu gönderilmedi.
+- [x] Bir tasarım yönü seç; masaüstü ve dar ekran örneklerini incele. 1440/768/390 px görseller ve 320 px taşma ölçümleri kayıtlı.
+- [x] Boş, yükleniyor, hata, başarılı işlem, yetersiz stok ve erişim reddi durumlarını tasarımda göster. Gerçek HTML durumları açıldı ve PNG'ler incelendi.
+- [x] Seçilen ekranları ve mümkünse DESIGN.md dışa aktarımını docs/tasarim altında sakla; araç erişimi yoksa bunu engel olarak kaydet. İlk erişim engeli kullanıcı ZIP'iyle giderildi; kaynak manifesti ve gerçek DESIGN.md saklandı.
+- [x] Türkçe etiketler, stok miktarı, birim ve tarih gösteriminde tutarlı tasarım kararları oluştur. [Seçilen ortak kararlar](../docs/tasarim/TASARIM_KARARLARI.md).
+
+15 Aralık 2026 gerçek sonuç: A/B/C ön koşulları doğrulandı. Kullanıcının ZIP'indeki 12 HTML ve tasarım sistemi belgesi incelendi; tedarik günü, mobil gerekçe, analiz/işlem metinleri ve ortak kontroller düzeltildi. Altı ekran seçildi, 19 PNG kaydedildi. [Ekran/akış kaydı](../docs/tasarim/EKRAN_AKISLARI.md), [galeri](../docs/tasarim/index.html).
 
 ## Kabul ölçütleri
 
-- [ ] Altı temel ekran veya aynı ihtiyacı karşılayan ekran akışları seçilmiş.
-- [ ] Ürün bulma -> stok çıkışı -> sonuç akışı tasarımdan izlenebiliyor.
-- [ ] Tasarım görüntüleri/bağlantısı ve tasarım kararları depoda kayıtlı.
+- [x] Altı temel ekran veya aynı ihtiyacı karşılayan ekran akışları seçilmiş. E01–E06 gerçek dosyalarla eşlendi.
+- [x] Ürün bulma -> stok çıkışı -> sonuç akışı tasarımdan izlenebiliyor. SM-1001 araması, satırdan hareket ekranına bağlantı ve örnek sonuç durumları tarayıcıda yürütüldü.
+- [x] Tasarım görüntüleri/bağlantısı ve tasarım kararları depoda kayıtlı. [Kaynaklar ve görüntüler](../docs/tasarim/README.md), DESIGN.md, manifest ve kararlar mevcut.
+
+Kabul ölçütleri tasarım düzeyinde karşılandı. Durum seçicileri sentetik örneklerdir; uygulama stok/yetki/CSV testi değildir. Teknik durum TAMAMLANDI; Faz 2 yalnız yeni sohbette. [Devir kaydı](../docs/devir/faz-1.md).
 
 ## Dört kalite odağı
 

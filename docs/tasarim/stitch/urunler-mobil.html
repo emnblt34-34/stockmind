@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ürün Yönetimi (Mobil) — StockMind</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#059669',
+        'accent-dark': '#047857',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#E7F4EA',
+        'on-success-container': '#003825',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-amber': '#D97706',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#6E3900',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#EEF0FF',
+        'on-info-container': '#002A78',
+        'light-background': '#F6F8FA',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F8FAFC',
+        'light-on-surface-subtle': '#64748B',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E7F4EA',
+        'light-on-primary-container': '#003825',
+        'light-secondary': '#2563EB',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEF0FF',
+        'light-on-secondary-container': '#002A78',
+        'light-outline': '#E2E8F0',
+        'light-outline-strong': '#CBD5E1',
+        'light-on-surface-muted': '#64748B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="inceleme.css">
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col bg-light-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobil Üst Çubuk -->
+    <header class="bg-light-surface border-b border-light-outline px-md py-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <button type="button" onclick="toggleMobileMenu()" aria-label="Menüyü aç" class="w-10 h-10 rounded border border-light-outline inline-flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex items-center gap-xs">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#047857"></rect>
+            <path d="M8 11.5L16 7L24 11.5V20.5L16 25L8 20.5V11.5Z" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round"></path>
+            <path d="M12 19V15.5M16 19V13M20 19V14.5" stroke="#85F8C4" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">StockMind</span>
+        </div>
+      </div>
+
+      <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-light-primary text-light-on-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        <span data-design-text-token="label-md" class="text-label-md">Yeni Ürün</span>
+      </button>
+    </header>
+
+    <!-- Açılır Mobil Menü -->
+    <nav id="mobile-menu" aria-label="Mobil navigasyon" class="bg-light-surface border-b border-light-outline p-md flex flex-col gap-xs" hidden>
+      <a href="#" class="px-md py-sm rounded text-light-on-surface-muted text-label-md">Kontrol Paneli</a>
+      <a href="#" aria-current="page" class="px-md py-sm rounded bg-light-primary-container text-light-on-primary-container text-label-md">Ürünler</a>
+      <a href="#" class="px-md py-sm rounded text-light-on-surface-muted text-label-md">Kategoriler</a>
+      <a href="#" class="px-md py-sm rounded text-light-on-surface-muted text-label-md">Stok Hareketleri</a>
+      <a href="#" class="px-md py-sm rounded text-light-on-surface-muted text-label-md">Analizler</a>
+      <a href="#" class="px-md py-sm rounded text-light-on-surface-muted text-label-md">Raporlar</a>
+    </nav>
+
+    <main class="p-md flex flex-col gap-md">
+      <div>
+        <h1 data-design-text-token="display-md-mobile" class="font-headline text-display-md-mobile text-light-on-surface">Ürünler</h1>
+        <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface tabular-nums">248 aktif ürün · Adet bazlı takip</p>
+      </div>
+
+      <!-- Arama ve Filtre -->
+      <div class="flex flex-col gap-sm">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-muted absolute left-md pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Ürün adı veya SKU ara..." class="w-full rounded border border-light-outline bg-light-surface pl-2xl pr-md py-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-muted">
+        </div>
+        <div class="grid grid-cols-2 gap-sm">
+          <select aria-label="Kategori" class="rounded border border-light-outline bg-light-surface px-sm py-xs text-body-sm text-light-on-surface">
+            <option>Tüm Kategoriler</option>
+            <option>Çevre Birimleri</option>
+          </select>
+          <select aria-label="Stok durumu" class="rounded border border-light-outline bg-light-surface px-sm py-xs text-body-sm text-light-on-surface">
+            <option>Tüm Durumlar</option>
+            <option>Kritik Stok</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Mobil Kart Listesi (Tablo Yerine Okunaklı Kartlar) -->
+      <section aria-label="Ürün kartları" class="flex flex-col gap-sm">
+
+        <!-- Kart 1: Mekanik Klavye -->
+        <article class="bg-light-surface border border-light-outline rounded-md p-md flex flex-col gap-sm">
+          <div class="flex items-start justify-between gap-sm">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Mekanik Klavye</h2>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-muted">SM-1002 · Çevre Birimleri</p>
+            </div>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container whitespace-nowrap">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">warning</span>
+              <span data-design-text-token="label-sm" class="text-label-sm">Kritik Stok</span>
+            </span>
+          </div>
+          <div class="flex items-center justify-between pt-xs border-t border-light-outline">
+            <div class="flex items-center gap-md">
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface tabular-nums">Mevcut: 15 adet</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-muted tabular-nums">Min: 20 adet</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <button type="button" class="px-sm py-xs rounded bg-light-primary-container text-light-on-primary-container text-label-sm">Giriş</button>
+              <button type="button" class="px-sm py-xs rounded border border-light-outline text-light-on-surface text-label-sm">Çıkış</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kart 2: Kablosuz Mouse -->
+        <article class="bg-light-surface border border-light-outline rounded-md p-md flex flex-col gap-sm">
+          <div class="flex items-start justify-between gap-sm">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Kablosuz Mouse</h2>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-muted">SM-1001 · Çevre Birimleri</p>
+            </div>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container whitespace-nowrap">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm" class="text-label-sm">Yeterli Stok</span>
+            </span>
+          </div>
+          <div class="flex items-center justify-between pt-xs border-t border-light-outline">
+            <div class="flex items-center gap-md">
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface tabular-nums">Mevcut: 20 adet</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-muted tabular-nums">Min: 15 adet</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <button type="button" class="px-sm py-xs rounded bg-light-primary-container text-light-on-primary-container text-label-sm">Giriş</button>
+              <button type="button" class="px-sm py-xs rounded border border-light-outline text-light-on-surface text-label-sm">Çıkış</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kart 3: Taşınabilir SSD -->
+        <article class="bg-light-surface border border-error rounded-md p-md flex flex-col gap-sm">
+          <div class="flex items-start justify-between gap-sm">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Taşınabilir SSD</h2>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-muted">SM-1007 · Depolama</p>
+            </div>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container whitespace-nowrap">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">error</span>
+              <span data-design-text-token="label-sm" class="text-label-sm">Stok Tükendi</span>
+            </span>
+          </div>
+          <div class="flex items-center justify-between pt-xs border-t border-light-outline">
+            <div class="flex items-center gap-md">
+              <span data-design-text-token="body-sm" class="text-body-sm text-error tabular-nums">Mevcut: 0 adet</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-muted tabular-nums">Min: 10 adet</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <button type="button" class="px-sm py-xs rounded bg-light-primary text-light-on-primary text-label-sm">Stok girişi</button>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    <nav aria-label="Ürün sayfaları" class="flex flex-wrap items-center justify-between gap-sm"><button type="button" class="rounded border border-light-outline px-sm" disabled>Önceki</button><span class="text-body-sm">1. sayfa · 248 ürün</span><button type="button" class="rounded border border-light-outline px-sm">Sonraki</button></nav><button type="button" class="text-label-md text-light-primary">Filtreleri temizle</button></main>
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      var menu = document.getElementById('mobile-menu');
+      menu.hidden = !menu.hidden;
+    }
+  </script>
+
+
+<script src="inceleme.js"></script>
+</body></html>

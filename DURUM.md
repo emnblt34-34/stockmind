@@ -1,11 +1,11 @@
 # Güncel proje durumu
 
-- Güncelleme: 11 Aralık 2026.
-- Son yapılan iş: C teslim ZIP'i hazırlandı; 15 faz/15 başlangıç promptu, kapsam, bağlantılar ve kaynak Word'ün değişmeyen SHA-256 değeri doğrulandı. Teslim kontrol kaydı docs/teslim/C_TESLIM_KONTROL.md içindedir. C teknik olarak tamamlandı; D başlamadı.
-- Aktif ana aşama: C — TAMAMLANDI; kullanıcı yeni sohbette D Faz 1'i başlatabilir.
-- Aktif D faz numarası: Yok; D başlamadı.
-- Teknik olarak tamamlanan D fazı: Yok.
-- Sonraki iş: Kullanıcı başlattığında D Faz 1 — Stitch tasarımı ve kullanıcı akışları; prompts/faz-1-baslat.txt.
+- Güncelleme: 15 Aralık 2026.
+- Son yapılan iş: D Faz 1 tamamlandı. Kullanıcının Stitch ZIP'indeki 12 HTML ve tasarım sistemi belgesi incelendi; altı temel ekran/akış seçildi, tasarım düzeltmeleri yapıldı, 19 PNG ve tarayıcı kontrol sonuçları kaydedildi. Ayrıntılar docs/devir/faz-1.md içindedir.
+- Aktif ana aşama: D — DEVAM_EDIYOR; Faz 1 teknik olarak TAMAMLANDI.
+- Aktif D faz numarası: 1 — TAMAMLANDI; Faz 2 henüz başlamadı.
+- Teknik olarak tamamlanan D fazı: 1.
+- Sonraki iş: Yeni sohbette D Faz 2 — Yerelde çalışan uygulama iskeleti; prompts/faz-2-baslat.txt.
 - GitHub hesabı: Kullanıcının verdiği emnblt34-34.
 - GitHub görünürlüğü: emnblt34-34/stockmind herkese açık (public). Başlangıçtaki private tercih, kullanıcının 8 Aralık 2026 tarihli açık talebiyle değiştirildi.
 - Gerçek depo URL'si / ilk commit: https://github.com/emnblt34-34/stockmind — 883a6f93369d6a33da4149fdec9c0a5da2d1c705; main dalına push ve uzak dosya ağacı doğrulandı. Kapanış kaydı sonraki dokümantasyon commit'inde tutulur.
@@ -20,7 +20,7 @@
 | A | TAMAMLANDI | INCELENMEDI |
 | B | TAMAMLANDI (belge); öğrenci anlatımı bekliyor | INCELENMEDI |
 | C | TAMAMLANDI | INCELENMEDI |
-| D (Faz 1-15) | PLANLANDI | INCELENMEDI |
+| D (Faz 1-15) | DEVAM_EDIYOR; Faz 1 TAMAMLANDI, Faz 2–15 PLANLANDI | INCELENMEDI |
 | E | PLANLANDI | INCELENMEDI |
 | F | PLANLANDI | INCELENMEDI |
 
@@ -32,6 +32,8 @@ Danışman değerlendirmesi: INCELENMEDI / ONAY_BEKLIYOR / ONAYLANDI.
 Teknik tamamlanma gerçek çıktı ve doğrulama gerektirir; danışman imzası ayrıca kaydedilir. İmza beklenmesi tek başına ek izin akışı oluşturmaz; öğretmenin gerçek ders yönergesi izlenir.
 
 ## Açık bilgiler
+
+Faz 1'in ilk Stitch erişim engeli, kullanıcının İndirilenler'deki gerçek dışa aktarım ZIP'ini sağlamasıyla giderildi. [Tasarım galerisi](docs/tasarim/index.html), [seçim/kanıt kaydı](docs/tasarim/README.md), DESIGN.md ve masaüstü/dar ekran görüntüleri depoda. Kaynak/inceleme özetleri kayıtlı; doğrudan Stitch oturumu açıldığı iddia edilmez. Tasarım prototipi gerçek stok/yetki işlemi değildir. Danışman değerlendirmesi ve öğrenci cevabı bekliyor.
 
 Öğrenci adı/numarası, ders adı/kodu, teslim tarihi ve F'deki alan adı şartının kabul biçimi bilinmiyor; tahmin edilmeyecek. A/B/C teknik hazırlıkları tamamlandı. Supabase ulebuqbhambulpkmewkg projesi, yetkili kullanıcı paneli ve PostgreSQL 17.12 / 170012 sorgu çıktısıyla doğrulandı. Asistan CLI/MCP bağlantısı henüz yok; D Faz 3'te migration öncesinde hazırlanacak. Projenin görünen adı/bölgesi ayrıca okunacak; bu alanlar tahmin edilmedi. Öğrenci anlatımı ve danışman değerlendirmesi bekliyor. Künye teslim öncesinde tamamlanmalı; öğretmenin kaynak dosyalara erişimi public bağlantıyla mümkün.
 
@@ -47,4 +49,4 @@ C teslim kaydı (11 Aralık 2026): StockMind_C_Bolumu_Teslim.zip, İndirilenler 
 
 Depo görünürlük kaydı (8 Aralık 2026): Codex, Git/GitHub CLI ve Python kullanıldı. Uzak depo emnblt34-34/stockmind, başlangıç görünürlüğü PRIVATE ve yetki ADMIN olarak doğrulandı. Git geçmişindeki 121 dosya nesnesinde denetlenen token, özel anahtar, parolalı bağlantı, oturum bağlantısı ve JWT örüntüleri bulunmadı; GitHub Actions çalışması yoktu. Kullanıcının talebiyle görünürlük PUBLIC yapıldı. GitHub CLI PUBLIC, kimlik doğrulamasız API isteği HTTP 200 / private=false döndürdü. README.md, 00_BASLA.md, docs/DAGITIM.md ve bu dosya güncellendi; görünürlük değişikliği GitHub ayarıdır, belge değişiklikleri ayrı Git commit'iyle kaydedilir. Önceki aşama devirlerindeki private ifadeleri o tarihteki durumu anlatır.
 
-prompts/faz-1-baslat.txt dosyasının tam içeriğiyle D Faz 1 yeni sohbette başlatılabilir. C devir kaydı docs/devir/asama-C.md içindedir. D bu oturumda başlatılmadı.
+D Faz 1 teknik olarak tamamlandı; [Faz 1 devir kaydı](docs/devir/faz-1.md) gerçek kontrolleri ve sınırları içerir. prompts/faz-2-baslat.txt dosyasının tam içeriğiyle D Faz 2 yalnız yeni sohbette başlatılır. Önceki C teslim kaydı tarihsel olarak korunur.

@@ -1,0 +1,21 @@
+/* Stitch çıktısına Faz 1 tasarım incelemesi düzeltmeleri; uygulama stili değildir. */
+:root { color-scheme: light; }
+button, input, select { min-height: 44px; }
+button { min-width: 44px; }
+input, select { border-color: #64748b !important; max-width: 100%; }
+:focus-visible { outline: 2px solid #2563eb !important; outline-offset: 2px; }
+[hidden] { display: none !important; }
+.design-note { padding: 8px 16px; background: #e7f4ea; color: #003825; font: 13px/20px system-ui, sans-serif; }
+.design-note a { text-decoration: underline; margin-inline-start: 8px; display: inline-block; }
+.design-period { margin: 8px 0; font-size: 14px; color: #475569; }
+.design-filter-label { font-size: 14px; color: #475569; }
+[aria-label="Örnek işlem durumları"] button { padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; background: white; font-size: 13px; }
+@media (max-width: 600px) {
+  main { padding: 16px !important; min-height: 0 !important; }
+  header, form, section, label { min-width: 0; }
+  #auth-btn-default, #auth-btn-error, #auth-btn-loading, #auth-btn-denied, #auth-btn-expired { white-space: normal; }
+  [aria-label="Yönetici giriş formu"] { padding: 24px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

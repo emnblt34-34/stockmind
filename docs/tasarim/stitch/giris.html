@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yönetici Girişi — StockMind</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#059669',
+        'accent-dark': '#047857',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#E7F4EA',
+        'on-success-container': '#003825',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-amber': '#D97706',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#6E3900',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#EEF0FF',
+        'on-info-container': '#002A78',
+        'light-background': '#F6F8FA',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F8FAFC',
+        'light-on-surface-subtle': '#64748B',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E7F4EA',
+        'light-on-primary-container': '#003825',
+        'light-secondary': '#2563EB',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEF0FF',
+        'light-on-secondary-container': '#002A78',
+        'light-outline': '#E2E8F0',
+        'light-outline-strong': '#CBD5E1',
+        'light-on-surface-muted': '#64748B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="inceleme.css">
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <main class="min-h-[1024px] flex flex-col items-center justify-center p-lg gap-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Durum Önizleme Seçici (Tasarım incelemesi için) -->
+    <div class="inline-flex flex-wrap items-center justify-center gap-xs rounded border border-light-outline bg-light-surface p-xs shadow-sm" role="group" aria-label="Giriş ekranı durumları">
+      <button type="button" id="auth-btn-default" onclick="setAuthState(&#39;default&#39;)" class="px-md py-xs rounded-sm bg-light-primary-container text-light-on-primary-container text-label-md">Varsayılan</button>
+      <button type="button" id="auth-btn-error" onclick="setAuthState(&#39;error&#39;)" class="px-md py-xs rounded-sm text-light-on-surface-muted hover:text-light-on-surface text-label-md">Hatalı Giriş</button>
+      <button type="button" id="auth-btn-loading" onclick="setAuthState(&#39;loading&#39;)" class="px-md py-xs rounded-sm text-light-on-surface-muted hover:text-light-on-surface text-label-md">Yükleniyor</button>
+      <button type="button" id="auth-btn-denied" onclick="setAuthState(&#39;denied&#39;)" class="px-md py-xs rounded-sm text-light-on-surface-muted hover:text-light-on-surface text-label-md">Erişim Reddedildi</button>
+      <button type="button" id="auth-btn-expired" onclick="setAuthState(&#39;expired&#39;)" class="px-md py-xs rounded-sm text-light-on-surface-muted hover:text-light-on-surface text-label-md">Oturum Süresi Doldu</button>
+    </div>
+
+    <!-- Giriş Kartı -->
+    <section aria-label="Yönetici giriş formu" class="w-full max-w-md bg-light-surface border border-light-outline rounded-lg p-xl shadow-sm flex flex-col gap-lg">
+
+      <!-- Logo ve Başlık -->
+      <header class="flex flex-col items-center text-center gap-md">
+        <div class="flex items-center gap-sm">
+          <svg width="40" height="40" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#047857"></rect>
+            <path d="M8 11.5L16 7L24 11.5V20.5L16 25L8 20.5V11.5Z" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round"></path>
+            <path d="M12 19V15.5M16 19V13M20 19V14.5" stroke="#85F8C4" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">StockMind</span>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Hoş geldiniz</h1>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Stoklarınızı yönetmek için giriş yapın.</p>
+        </div>
+      </header>
+
+      <!-- Durum Bildirimleri -->
+      <div id="alert-error" role="alert" class="flex items-start gap-sm p-md rounded bg-error-container text-on-error-container" hidden>
+        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+        <div class="flex flex-col gap-xs">
+          <p data-design-text-token="label-md" class="text-label-md">E-posta adresi veya şifre hatalı.</p>
+          <p data-design-text-token="body-sm" class="text-body-sm">Bilgilerinizi kontrol edip tekrar deneyin.</p>
+        </div>
+      </div>
+
+      <div id="alert-denied" role="alert" class="flex items-start gap-sm p-md rounded bg-error-container text-on-error-container" hidden>
+        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">gpp_bad</span>
+        <div class="flex flex-col gap-xs">
+          <p data-design-text-token="label-md" class="text-label-md">Erişim reddedildi.</p>
+          <p data-design-text-token="body-sm" class="text-body-sm">Bu panele yalnızca yetkili işletme yöneticisi erişebilir.</p>
+        </div>
+      </div>
+
+      <div id="alert-expired" role="status" class="flex items-start gap-sm p-md rounded bg-warning-container text-on-warning-container" hidden>
+        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">schedule</span>
+        <div class="flex flex-col gap-xs">
+          <p data-design-text-token="label-md" class="text-label-md">Oturum süreniz doldu.</p>
+          <p data-design-text-token="body-sm" class="text-body-sm">Güvenliğiniz için lütfen yeniden giriş yapın.</p>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form class="flex flex-col gap-md" novalidate>
+        <!-- E-posta Adresi -->
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">E-posta Adresi</span>
+          <input id="login-email" type="email" autocomplete="email" value="yonetici@example.invalid" placeholder="yonetici@example.invalid" class="w-full rounded border border-light-outline bg-light-surface px-md py-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+        </label>
+
+        <!-- Şifre -->
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Şifre</span>
+          <div class="relative flex items-center">
+            <input id="login-password" type="password" autocomplete="current-password" value="••••••••••••" placeholder="Şifrenizi girin" class="w-full rounded border border-light-outline bg-light-surface pl-md pr-2xl py-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+            <button type="button" id="toggle-pw-btn" onclick="togglePasswordVisibility()" aria-label="Şifreyi göster veya gizle" class="absolute right-sm w-8 h-8 rounded-sm inline-flex items-center justify-center text-light-on-surface-muted hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span id="toggle-pw-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <!-- Giriş Yap Butonu -->
+        <!-- COMPONENT: button-primary -->
+        <button id="login-submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full mt-sm inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-light-primary text-light-on-primary hover:bg-accent-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change disabled:opacity-60 disabled:cursor-not-allowed">
+          <span id="login-spinner" class="material-symbols-outlined text-title-md" aria-hidden="true" hidden>progress_activity</span>
+          <span id="login-btn-text" data-design-text-token="label-lg" class="text-label-lg">Giriş Yap</span>
+        </button>
+      </form>
+
+      <footer class="pt-md border-t border-light-outline text-center">
+        <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-muted">
+          Tek işletme · Tek depo yetkili yönetici erişimi
+        </p>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    function togglePasswordVisibility() {
+      var pw = document.getElementById('login-password');
+      var icon = document.getElementById('toggle-pw-icon');
+      if (pw.type === 'password') {
+        pw.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        pw.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function setAuthState(state) {
+      var states = ['default', 'error', 'loading', 'denied', 'expired'];
+      states.forEach(function(s) {
+        var btn = document.getElementById('auth-btn-' + s);
+        btn.className = s === state
+          ? 'px-md py-xs rounded-sm bg-light-primary-container text-light-on-primary-container text-label-md'
+          : 'px-md py-xs rounded-sm text-light-on-surface-muted hover:text-light-on-surface text-label-md';
+      });
+
+      document.getElementById('alert-error').hidden = state !== 'error';
+      document.getElementById('alert-denied').hidden = state !== 'denied';
+      document.getElementById('alert-expired').hidden = state !== 'expired';
+
+      var submitBtn = document.getElementById('login-submit');
+      var spinner = document.getElementById('login-spinner');
+      var btnText = document.getElementById('login-btn-text');
+
+      if (state === 'loading') {
+        submitBtn.disabled = true;
+        spinner.hidden = false;
+        btnText.textContent = 'Giriş yapılıyor...';
+      } else {
+        submitBtn.disabled = false;
+        spinner.hidden = true;
+        btnText.textContent = 'Giriş Yap';
+      }
+    }
+  </script>
+
+
+<script src="inceleme.js"></script>
+</body></html>

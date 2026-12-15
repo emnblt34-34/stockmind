@@ -1,0 +1,503 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stok Hareketleri — StockMind</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#059669',
+        'accent-dark': '#047857',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#E7F4EA',
+        'on-success-container': '#003825',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-amber': '#D97706',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#6E3900',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#EEF0FF',
+        'on-info-container': '#002A78',
+        'light-background': '#F6F8FA',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F8FAFC',
+        'light-on-surface-subtle': '#64748B',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E7F4EA',
+        'light-on-primary-container': '#003825',
+        'light-secondary': '#2563EB',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEF0FF',
+        'light-on-secondary-container': '#002A78',
+        'light-outline': '#E2E8F0',
+        'light-outline-strong': '#CBD5E1',
+        'light-on-surface-muted': '#64748B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="inceleme.css">
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sol Sabit Navigasyon Menüsü (Ortak Kabuk) -->
+    <aside id="sidebar" class="hidden lg:flex lg:flex-col w-64 shrink-0 min-h-[1024px] bg-light-surface border-r border-light-outline justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-lg flex items-center justify-between border-b border-light-outline">
+          <a href="#" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#047857"></rect>
+              <path d="M8 11.5L16 7L24 11.5V20.5L16 25L8 20.5V11.5Z" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round"></path>
+              <path d="M12 19V15.5M16 19V13M20 19V14.5" stroke="#85F8C4" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-none">StockMind</span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted mt-xs">Stok &amp; Analiz</span>
+            </div>
+          </a>
+          <button type="button" aria-label="Menüyü daralt" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+          </button>
+        </div>
+
+        <nav aria-label="Ana navigasyon" class="p-md flex flex-col gap-xs">
+          <a href="#" class="flex items-center gap-sm px-md py-sm rounded text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md" class="text-label-md">Kontrol Paneli</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-md py-sm rounded text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-md" class="text-label-md">Ürünler</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-md py-sm rounded text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+            <span data-design-text-token="label-md" class="text-label-md">Kategoriler</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-sm px-md py-sm rounded bg-light-primary-container text-light-on-primary-container">
+            <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">swap_vert</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Stok Hareketleri</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-md py-sm rounded text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span>
+            <span data-design-text-token="label-md" class="text-label-md">Analizler</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-md py-sm rounded text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+            <span data-design-text-token="label-md" class="text-label-md">Raporlar</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-md border-t border-light-outline flex flex-col gap-sm">
+        <div class="flex items-center gap-sm px-sm py-xs">
+          <div class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="text-label-md">DY</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-md" class="text-label-md text-light-on-surface truncate">Demo Yönetici</p>
+            <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted truncate">Yetkili Yönetici</p>
+          </div>
+        </div>
+        <button type="button" class="w-full flex items-center gap-sm px-md py-sm rounded text-light-on-surface-muted hover:text-error hover:bg-error-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="text-label-md">Oturumu Kapat</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Sağ Ana İçerik -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Üst Başlık Çubuğu -->
+      <header class="bg-light-surface border-b border-light-outline px-lg py-md flex flex-wrap items-center justify-between gap-md">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Stok Hareketleri</h1>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Stok girişi, çıkışı, açılış stoğu ve sayım düzeltmelerini kaydedin</p>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <a href="#" class="inline-flex items-center gap-sm px-md py-sm rounded-full bg-error-container text-on-error-container hover:opacity-90 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">warning</span>
+            <span data-design-text-token="label-md" class="text-label-md tabular-nums">14 Kritik Stok</span>
+          </a>
+
+          <div class="hidden sm:flex items-center gap-sm pl-md border-l border-light-outline">
+            <div class="w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span data-design-text-token="label-sm" class="text-label-sm">DY</span>
+            </div>
+            <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Demo Yönetici</span>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-light-primary text-light-on-primary hover:bg-accent-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Hareketleri Dışa Aktar</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Ana İçerik -->
+      <main class="p-lg flex flex-col gap-lg">
+
+        <!-- Akış Durum Seçicisi -->
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface">Örnek işlem senaryoları:</p>
+          <div class="inline-flex flex-wrap rounded border border-light-outline bg-light-surface p-xs gap-xs" role="group" aria-label="İşlem akışı önizlemesi">
+            <button type="button" id="flow-preview" onclick="setFlowState(&#39;preview&#39;)" class="px-md py-xs rounded-sm bg-light-primary-container text-light-on-primary-container text-label-md">İşlem Önizlemesi (20 → 13)</button>
+            <button type="button" id="flow-success" onclick="setFlowState(&#39;success&#39;)" class="px-md py-xs rounded-sm text-light-on-surface-muted hover:text-light-on-surface text-label-md">Başarılı İşlem</button>
+            <button type="button" id="flow-insufficient" onclick="setFlowState(&#39;insufficient&#39;)" class="px-md py-xs rounded-sm text-light-on-surface-muted hover:text-light-on-surface text-label-md">Yetersiz Stok (5 &lt; 8)</button>
+            <button type="button" id="flow-loading" onclick="setFlowState(&#39;loading&#39;)" class="px-md py-xs rounded-sm text-light-on-surface-muted hover:text-light-on-surface text-label-md">Kaydediliyor</button><button type="button" id="flow-unknown" onclick="setFlowState('unknown')" class="px-md py-xs rounded-sm text-label-md">Sonuç belirsiz</button>
+          </div>
+        </div>
+
+        <div id="banner-unknown" role="alert" class="p-md rounded-md bg-warning-container text-on-warning-container" hidden>İşlemin sonucu doğrulanamadı. Yeniden göndermeden önce hareket geçmişini kontrol edin.</div>
+        <!-- İşlem Sonucu Bildirimleri -->
+        <div id="banner-success" role="status" class="flex items-center justify-between gap-md p-md rounded-md bg-success-container text-on-success-container border border-light-primary" hidden>
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <p data-design-text-token="label-lg" class="text-label-lg tabular-nums">Stok çıkışı başarıyla kaydedildi. Güncel stok 13 adet.</p>
+          </div>
+          <span data-design-text-token="body-sm" class="text-body-sm">7 adet normal çıkış · Örnek işlem sonucu</span>
+        </div>
+
+        <div id="banner-insufficient" role="alert" class="flex items-center gap-sm p-md rounded-md bg-error-container text-on-error-container border border-error" hidden>
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+          <div class="flex flex-col gap-xs">
+            <p data-design-text-token="label-lg" class="text-label-lg tabular-nums">Yetersiz stok. Mevcut stok 5 adet olduğundan 8 adet çıkış yapılamaz.</p>
+            <p data-design-text-token="body-sm" class="text-body-sm">Çıkış kaydedilmedi. Negatif stok oluşmasına izin verilmez. Lütfen miktarı 5 adet veya daha az olacak şekilde güncelleyin.</p>
+          </div>
+        </div>
+
+        <!-- Üst Bölüm: İşlem Formu + Canlı İşlem Önizlemesi -->
+        <section aria-label="Yeni stok hareketi" class="grid grid-cols-1 xl:grid-cols-3 gap-lg items-start">
+
+          <!-- Sol 2 Sütun: Stok Hareketi Formu -->
+          <form class="xl:col-span-2 bg-light-surface border border-light-outline rounded-md p-lg shadow-sm flex flex-col gap-md" novalidate>
+            <header class="border-b border-light-outline pb-md flex items-center justify-between gap-sm">
+              <div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Yeni Stok Hareketi Oluştur</h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-muted">Miktar yalnızca pozitif tam sayı olabilir; kayıtlar sonradan değiştirilemez.</p>
+              </div>
+              <span id="current-stock-pill" data-design-text-token="label-md" class="text-label-md px-md py-xs rounded-full bg-light-surface-subtle border border-light-outline text-light-on-surface tabular-nums">Mevcut Stok: 20 adet</span>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+              <!-- Ürün Seçimi ve Arama -->
+              <label class="flex flex-col gap-xs md:col-span-2">
+                <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Ürün Seçimi <span class="text-error">*</span></span>
+                <select id="tx-product" class="w-full rounded border border-light-outline bg-light-surface px-md py-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+                  <option value="SM-1001" selected>Kablosuz Mouse (SM-1001) — Mevcut: 20 adet</option>
+                  <option value="SM-1002">Mekanik Klavye (SM-1002) — Mevcut: 15 adet</option>
+                  <option value="SM-1003">USB-C Kablo (SM-1003) — Mevcut: 185 adet</option>
+                  <option value="SM-1006">HDMI Kablo (SM-1006) — Mevcut: 5 adet</option>
+                </select>
+              </label>
+
+              <!-- Hareket Türü -->
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Hareket Türü <span class="text-error">*</span></span>
+                <select id="tx-type" onchange="toggleAdjustmentReason()" class="w-full rounded border border-light-outline bg-light-surface px-md py-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+                  <option value="out" selected>Stok Çıkışı</option>
+                  <option value="in">Stok Girişi</option>
+                  <option value="opening">Açılış Stoğu</option>
+                  <option value="adj_in">Düzeltme Girişi</option>
+                  <option value="adj_out">Düzeltme Çıkışı</option>
+                </select>
+              </label>
+
+              <!-- Miktar (Adet) -->
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Miktar (Adet) <span class="text-error">*</span></span>
+                <input id="tx-qty" type="number" min="1" step="1" value="7" class="w-full rounded border border-light-outline bg-light-surface px-md py-sm text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+              </label>
+
+              <!-- Açıklama -->
+              <label class="flex flex-col gap-xs md:col-span-2">
+                <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Açıklama</span>
+                <input id="tx-note" type="text" value="Demo çıkış kaydı" placeholder="İşlemle ilgili kısa not ekleyin..." class="w-full rounded border border-light-outline bg-light-surface px-md py-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+              </label>
+
+              <!-- Düzeltme Gerekçesi (Düzeltme türlerinde zorunlu) -->
+              <label id="adj-reason-wrap" class="flex flex-col gap-xs md:col-span-2" hidden>
+                <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Düzeltme Gerekçesi <span class="text-error">*</span></span>
+                <input type="text" placeholder="Sayım farkı, hasarlı ürün veya iade gerekçesini belirtin (zorunlu)..." class="w-full rounded border border-light-outline bg-light-surface px-md py-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+              </label>
+            </div>
+
+            <footer class="pt-md border-t border-light-outline flex flex-wrap items-center justify-between gap-md">
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-muted">Kaydedilirken buton kilitlenir; sonuç bu alanda gösterilir.</span>
+              <!-- COMPONENT: button-primary -->
+              <button id="tx-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-light-primary text-light-on-primary hover:bg-accent-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change disabled:opacity-60 disabled:cursor-not-allowed">
+                <span id="tx-spinner" class="material-symbols-outlined text-title-md" aria-hidden="true" hidden>progress_activity</span>
+                <span id="tx-submit-label" data-design-text-token="label-lg" class="text-label-lg">İşlemi Kaydet</span>
+              </button>
+            </footer>
+          </form>
+
+          <!-- Sağ 1 Sütun: İşlem Önizlemesi Kartı -->
+          <aside aria-label="İşlem önizlemesi" class="bg-light-surface border border-light-outline rounded-md p-lg shadow-sm flex flex-col gap-md">
+            <header class="border-b border-light-outline pb-md">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">İşlem Önizlemesi</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-muted">Kaydetmeden önce stok etkisini doğrulayın</p>
+            </header>
+
+            <dl class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between py-xs">
+                <dt data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Mevcut stok</dt>
+                <dd id="prev-current" data-design-text-token="label-lg" class="text-label-lg text-light-on-surface tabular-nums">20 adet</dd>
+              </div>
+              <div class="flex items-center justify-between py-xs">
+                <dt id="prev-delta-label" data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Çıkış miktarı</dt>
+                <dd id="prev-delta" data-design-text-token="label-lg" class="text-label-lg text-info tabular-nums">-7 adet</dd>
+              </div>
+              <div class="flex items-center justify-between pt-md border-t border-light-outline">
+                <dt data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Tahmini kalan stok</dt>
+                <dd id="prev-after" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">13 adet</dd>
+              </div>
+            </dl>
+
+            <div id="prev-warning-note" class="p-md rounded bg-light-surface-subtle border border-light-outline text-light-on-surface-muted">
+              <p data-design-text-token="body-sm" class="text-body-sm">Bu işlem sonrasında ürün stoğu minimum eşik (15 adet) altında kalacaktır.</p>
+            </div>
+          </aside>
+        </section>
+
+        <!-- Alt Bölüm: Hareket Geçmişi Tablosu (Düzenlenemez ve Silinemez) -->
+        <section data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" aria-label="Stok hareket geçmişi" class="bg-light-surface border border-light-outline rounded-md shadow-sm overflow-hidden">
+          <header class="px-lg py-md border-b border-light-outline flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Hareket Geçmişi</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-muted">Denetim izi bütünlüğü için geçmiş hareketler düzenlenemez ve silinemez.</p>
+            </div>
+
+            <!-- Tarih, Ürün ve Hareket Türü Filtreleri -->
+            <div class="flex flex-wrap items-center gap-sm">
+              <input type="date" value="2026-12-15" aria-label="Tarih filtresi" class="rounded border border-light-outline bg-light-surface px-md py-xs text-body-sm text-light-on-surface">
+              <select aria-label="Ürün filtresi" class="rounded border border-light-outline bg-light-surface px-md py-xs text-body-sm text-light-on-surface">
+                <option>Tüm Ürünler</option>
+                <option>Kablosuz Mouse</option>
+                <option>Mekanik Klavye</option>
+                <option>USB-C Kablo</option>
+              </select>
+              <select aria-label="Hareket türü filtresi" class="rounded border border-light-outline bg-light-surface px-md py-xs text-body-sm text-light-on-surface">
+                <option>Tüm Türler</option>
+                <option>Açılış Stoğu</option>
+                <option>Stok Girişi</option>
+                <option>Stok Çıkışı</option>
+                <option>Düzeltme Girişi</option>
+                <option>Düzeltme Çıkışı</option>
+              </select>
+            </div>
+          </header>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-subtle border-b border-light-outline">
+                <tr>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-muted"><span data-design-text-token="label-sm" class="text-label-sm">Tarih ve Saat</span></th>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-muted"><span data-design-text-token="label-sm" class="text-label-sm">Ürün</span></th>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-muted"><span data-design-text-token="label-sm" class="text-label-sm">SKU</span></th>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-muted"><span data-design-text-token="label-sm" class="text-label-sm">Hareket Türü</span></th>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-muted text-right"><span data-design-text-token="label-sm" class="text-label-sm">Miktar</span></th>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-muted text-right"><span data-design-text-token="label-sm" class="text-label-sm">Önceki Stok</span></th>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-muted text-right"><span data-design-text-token="label-sm" class="text-label-sm">Sonraki Stok</span></th>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-muted"><span data-design-text-token="label-sm" class="text-label-sm">Açıklama</span></th>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-muted"><span data-design-text-token="label-sm" class="text-label-sm">Yönetici</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline">
+                <tr class="hover:bg-light-surface-subtle transition-colors duration-state-change">
+                  <td class="px-md py-md text-light-on-surface-muted tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm" class="text-body-sm">15 Ara 2026, 11:40</span></td>
+                  <td class="px-md py-md text-light-on-surface"><span data-design-text-token="body-md" class="text-body-md">Kablosuz Mouse</span></td>
+                  <td class="px-md py-md font-mono text-light-on-surface-muted"><span data-design-text-token="mono-md" class="text-mono-md">SM-1001</span></td>
+                  <td class="px-md py-md"><span data-design-text-token="label-sm" class="text-label-sm px-sm py-xs rounded-full bg-info-container text-on-info-container whitespace-nowrap">Stok Çıkışı</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface"><span data-design-text-token="body-md" class="text-body-md">-7 adet</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface-muted"><span data-design-text-token="body-md" class="text-body-md">20 adet</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface"><span data-design-text-token="body-md" class="text-body-md">13 adet</span></td>
+                  <td class="px-md py-md text-light-on-surface-muted"><span data-design-text-token="body-sm" class="text-body-sm">Demo çıkış kaydı</span></td>
+                  <td class="px-md py-md text-light-on-surface-muted whitespace-nowrap"><span data-design-text-token="body-sm" class="text-body-sm">Demo Yönetici</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-subtle transition-colors duration-state-change">
+                  <td class="px-md py-md text-light-on-surface-muted tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm" class="text-body-sm">15 Ara 2026, 10:15</span></td>
+                  <td class="px-md py-md text-light-on-surface"><span data-design-text-token="body-md" class="text-body-md">USB-C Kablo</span></td>
+                  <td class="px-md py-md font-mono text-light-on-surface-muted"><span data-design-text-token="mono-md" class="text-mono-md">SM-1003</span></td>
+                  <td class="px-md py-md"><span data-design-text-token="label-sm" class="text-label-sm px-sm py-xs rounded-full bg-success-container text-on-success-container whitespace-nowrap">Stok Girişi</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-success"><span data-design-text-token="body-md" class="text-body-md">+60 adet</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface-muted"><span data-design-text-token="body-md" class="text-body-md">125 adet</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface"><span data-design-text-token="body-md" class="text-body-md">185 adet</span></td>
+                  <td class="px-md py-md text-light-on-surface-muted"><span data-design-text-token="body-sm" class="text-body-sm">Demo giriş kaydı</span></td>
+                  <td class="px-md py-md text-light-on-surface-muted whitespace-nowrap"><span data-design-text-token="body-sm" class="text-body-sm">Demo Yönetici</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-subtle transition-colors duration-state-change">
+                  <td class="px-md py-md text-light-on-surface-muted tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm" class="text-body-sm">15 Ara 2026, 09:12</span></td>
+                  <td class="px-md py-md text-light-on-surface"><span data-design-text-token="body-md" class="text-body-md">Bluetooth Kulaklık</span></td>
+                  <td class="px-md py-md font-mono text-light-on-surface-muted"><span data-design-text-token="mono-md" class="text-mono-md">SM-1004</span></td>
+                  <td class="px-md py-md"><span data-design-text-token="label-sm" class="text-label-sm px-sm py-xs rounded-full bg-warning-container text-on-warning-container whitespace-nowrap">Düzeltme Çıkışı</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface"><span data-design-text-token="body-md" class="text-body-md">-2 adet</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface-muted"><span data-design-text-token="body-md" class="text-body-md">30 adet</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface"><span data-design-text-token="body-md" class="text-body-md">28 adet</span></td>
+                  <td class="px-md py-md text-light-on-surface-muted"><span data-design-text-token="body-sm" class="text-body-sm">Yıl sonu sayım farkı (hasar)</span></td>
+                  <td class="px-md py-md text-light-on-surface-muted whitespace-nowrap"><span data-design-text-token="body-sm" class="text-body-sm">Demo Yönetici</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-subtle transition-colors duration-state-change">
+                  <td class="px-md py-md text-light-on-surface-muted tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm" class="text-body-sm">14 Ara 2026, 16:30</span></td>
+                  <td class="px-md py-md text-light-on-surface"><span data-design-text-token="body-md" class="text-body-md">Laptop Standı</span></td>
+                  <td class="px-md py-md font-mono text-light-on-surface-muted"><span data-design-text-token="mono-md" class="text-mono-md">SM-1005</span></td>
+                  <td class="px-md py-md"><span data-design-text-token="label-sm" class="text-label-sm px-sm py-xs rounded-full bg-light-surface-subtle text-light-on-surface border border-light-outline whitespace-nowrap">Açılış Stoğu</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-success"><span data-design-text-token="body-md" class="text-body-md">+22 adet</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface-muted"><span data-design-text-token="body-md" class="text-body-md">0 adet</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface"><span data-design-text-token="body-md" class="text-body-md">22 adet</span></td>
+                  <td class="px-md py-md text-light-on-surface-muted"><span data-design-text-token="body-sm" class="text-body-sm">Yeni ürün açılış kaydı</span></td>
+                  <td class="px-md py-md text-light-on-surface-muted whitespace-nowrap"><span data-design-text-token="body-sm" class="text-body-sm">Demo Yönetici</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleAdjustmentReason() {
+      var type = document.getElementById('tx-type').value;
+      document.getElementById('adj-reason-wrap').hidden = !(type === 'adj_in' || type === 'adj_out');
+    }
+
+    function setFlowState(state) {
+      var states = ['preview', 'success', 'insufficient', 'loading', 'unknown'];
+      states.forEach(function(s) {
+        var btn = document.getElementById('flow-' + s);
+        btn.className = s === state
+          ? 'px-md py-xs rounded-sm bg-light-primary-container text-light-on-primary-container text-label-md'
+          : 'px-md py-xs rounded-sm text-light-on-surface-muted hover:text-light-on-surface text-label-md';
+      });
+
+      document.getElementById('banner-unknown').hidden = state !== 'unknown';
+      document.getElementById('banner-success').hidden = state !== 'success';
+      document.getElementById('banner-insufficient').hidden = state !== 'insufficient';
+
+      var submitBtn = document.getElementById('tx-submit-btn');
+      var spinner = document.getElementById('tx-spinner');
+      var submitLabel = document.getElementById('tx-submit-label');
+      var product = document.getElementById('tx-product');
+      product.value = state === 'insufficient' ? 'SM-1006' : 'SM-1001';
+      product.options[0].textContent = 'Kablosuz Mouse (SM-1001) — Mevcut: ' + (state === 'success' ? '13' : '20') + ' adet';
+      var qtyInput = document.getElementById('tx-qty');
+      var pill = document.getElementById('current-stock-pill');
+      var prevCurrent = document.getElementById('prev-current');
+      var prevDelta = document.getElementById('prev-delta');
+      var prevAfter = document.getElementById('prev-after');
+
+      if (state === 'loading') {
+        submitBtn.disabled = true;
+        spinner.hidden = false;
+        submitLabel.textContent = 'Kaydediliyor...';
+      } else {
+        submitBtn.disabled = false;
+        spinner.hidden = true;
+        submitLabel.textContent = 'İşlemi Kaydet';
+      }
+
+      if (state === 'insufficient') {
+        qtyInput.value = '8';
+        pill.textContent = 'Mevcut Stok: 5 adet';
+        prevCurrent.textContent = '5 adet';
+        prevDelta.textContent = '-8 adet';
+        prevAfter.textContent = 'İşlem Reddedildi';
+        prevAfter.className = 'font-headline text-headline-md text-error tabular-nums';
+      } else {
+        qtyInput.value = '7';
+        pill.textContent = state === 'success' ? 'Mevcut Stok: 13 adet' : 'Mevcut Stok: 20 adet';
+        prevCurrent.textContent = '20 adet';
+        prevDelta.textContent = '-7 adet';
+        prevAfter.textContent = '13 adet';
+        prevAfter.className = 'font-headline text-headline-md text-light-primary tabular-nums';
+      }
+    }
+  </script>
+
+
+<script src="inceleme.js"></script>
+</body></html>

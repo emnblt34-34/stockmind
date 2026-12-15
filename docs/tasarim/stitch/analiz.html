@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akıllı Stok Analizi ve Raporlama — StockMind</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#059669',
+        'accent-dark': '#047857',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#E7F4EA',
+        'on-success-container': '#003825',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-amber': '#D97706',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#6E3900',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#EEF0FF',
+        'on-info-container': '#002A78',
+        'light-background': '#F6F8FA',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F8FAFC',
+        'light-on-surface-subtle': '#64748B',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E7F4EA',
+        'light-on-primary-container': '#003825',
+        'light-secondary': '#2563EB',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEF0FF',
+        'light-on-secondary-container': '#002A78',
+        'light-outline': '#E2E8F0',
+        'light-outline-strong': '#CBD5E1',
+        'light-on-surface-muted': '#64748B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="inceleme.css">
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sol Sabit Navigasyon Menüsü (Ortak Kabuk) -->
+    <aside id="sidebar" class="hidden lg:flex lg:flex-col w-64 shrink-0 min-h-[1024px] bg-light-surface border-r border-light-outline justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-lg flex items-center justify-between border-b border-light-outline">
+          <a href="#" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#047857"></rect>
+              <path d="M8 11.5L16 7L24 11.5V20.5L16 25L8 20.5V11.5Z" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round"></path>
+              <path d="M12 19V15.5M16 19V13M20 19V14.5" stroke="#85F8C4" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-none">StockMind</span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted mt-xs">Stok &amp; Analiz</span>
+            </div>
+          </a>
+          <button type="button" aria-label="Menüyü daralt" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+          </button>
+        </div>
+
+        <nav aria-label="Ana navigasyon" class="p-md flex flex-col gap-xs">
+          <a href="#" class="flex items-center gap-sm px-md py-sm rounded text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md" class="text-label-md">Kontrol Paneli</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-md py-sm rounded text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-md" class="text-label-md">Ürünler</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-md py-sm rounded text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+            <span data-design-text-token="label-md" class="text-label-md">Kategoriler</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-md py-sm rounded text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_vert</span>
+            <span data-design-text-token="label-md" class="text-label-md">Stok Hareketleri</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-sm px-md py-sm rounded bg-light-primary-container text-light-on-primary-container">
+            <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">insights</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Analizler</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-md py-sm rounded text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+            <span data-design-text-token="label-md" class="text-label-md">Raporlar</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-md border-t border-light-outline flex flex-col gap-sm">
+        <div class="flex items-center gap-sm px-sm py-xs">
+          <div class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="text-label-md">DY</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-md" class="text-label-md text-light-on-surface truncate">Demo Yönetici</p>
+            <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted truncate">Yetkili Yönetici</p>
+          </div>
+        </div>
+        <button type="button" class="w-full flex items-center gap-sm px-md py-sm rounded text-light-on-surface-muted hover:text-error hover:bg-error-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="text-label-md">Oturumu Kapat</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Sağ Ana İçerik -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Üst Başlık Çubuğu -->
+      <header class="bg-light-surface border-b border-light-outline px-lg py-md flex flex-wrap items-center justify-between gap-md">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Akıllı Stok Analizi ve Raporlama</h1>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Son 30 tamamlanmış günün tüketim ortalamasına göre açıklanabilir sipariş önerileri</p>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <a href="#" class="inline-flex items-center gap-sm px-md py-sm rounded-full bg-error-container text-on-error-container hover:opacity-90 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">warning</span>
+            <span data-design-text-token="label-md" class="text-label-md tabular-nums">14 Kritik Stok</span>
+          </a>
+
+          <div class="hidden sm:flex items-center gap-sm pl-md border-l border-light-outline">
+            <div class="w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span data-design-text-token="label-sm" class="text-label-sm">DY</span>
+            </div>
+            <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Demo Yönetici</span>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-light-primary text-light-on-primary hover:bg-accent-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">CSV Dışa Aktar</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Ana İçerik -->
+      <main class="p-lg flex flex-col gap-lg">
+
+        <!-- Özet Kartları -->
+        <section aria-label="Analiz özeti" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="label-md" class="text-label-md text-light-on-surface-muted truncate">Kritik Stoktaki Ürünler</h2>
+              <span class="w-9 h-9 rounded bg-warning-container text-on-warning-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">warning</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-sm">
+              <p data-design-text-token="display-md" class="font-headline text-display-md text-light-on-surface tabular-nums">14</p>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-warning-container">Minimum eşikte veya altında</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-error rounded-md p-lg shadow-sm flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="label-md" class="text-label-md text-on-error-container truncate">Stoku Tükenen Ürünler</h2>
+              <span class="w-9 h-9 rounded bg-error-container text-on-error-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">error</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-sm">
+              <p data-design-text-token="display-md" class="font-headline text-display-md text-error tabular-nums">3</p>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-error-container">Acil tedarik gerekli</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="label-md" class="text-label-md text-light-on-surface-muted truncate">Sipariş Önerisi Bulunan</h2>
+              <span class="w-9 h-9 rounded bg-info-container text-on-info-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_cart_checkout</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-sm">
+              <p data-design-text-token="display-md" class="font-headline text-display-md text-light-on-surface tabular-nums">18</p>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-muted">Tedarik + güvenlik payı</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="label-md" class="text-label-md text-light-on-surface-muted truncate">En Fazla Normal Çıkış</h2>
+              <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">trending_up</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-sm">
+              <p data-design-text-token="display-md" class="font-headline text-display-md text-light-on-surface tabular-nums">210</p>
+              <span data-design-text-token="body-sm" class="text-body-sm text-success truncate">USB-C Kablo (30 gün)</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Metodoloji ve Kapsam Açıklaması -->
+        <aside class="p-md rounded-md bg-info-container text-on-info-container flex items-center gap-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">info</span>
+          <p data-design-text-token="body-sm" class="text-body-sm">
+            Hesaplamalar kesin tahmin veya yapay zekâ modeli değil, son 30 tamamlanmış günün normal stok çıkış ortalamasına dayanır. Bugün tamamlanmadığı için analiz dönemine dahil edilmez; işlem olmayan günler ortalamaya dahildir; açılış ve sayım düzeltmeleri tüketim hesabına katılmaz.
+          </p>
+        </aside>
+
+        <!-- Filtreler ve CSV Kapsam Bildirimi -->
+        <section aria-label="Rapor filtreleri" class="bg-light-surface border border-light-outline rounded-md p-md shadow-sm flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm">
+            <select aria-label="Kategori filtresi" class="rounded border border-light-outline bg-light-surface px-md py-sm text-body-md text-light-on-surface">
+              <option>Tüm Kategoriler</option>
+              <option>Çevre Birimleri</option>
+              <option>Kablo ve Bağlantı</option>
+              <option>Depolama</option>
+            </select>
+            <select aria-label="Durum filtresi" class="rounded border border-light-outline bg-light-surface px-md py-sm text-body-md text-light-on-surface">
+              <option>Tüm Analiz Sonuçları</option>
+              <option>Yalnızca Sipariş Önerisi Olanlar</option>
+              <option>Kritik Stoktaki Ürünler</option>
+            </select>
+          </div>
+          <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-muted tabular-nums">
+            CSV dışa aktarma işlemi seçilen filtrelere uyan tüm sonuçları (248 ürün) kapsar.
+          </p>
+        </section>
+
+        <!-- Açıklanabilir Analiz Tablosu -->
+        <section data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" aria-label="Stok analiz tablosu" class="bg-light-surface border border-light-outline rounded-md shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-subtle border-b border-light-outline">
+                <tr>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-muted"><span data-design-text-token="label-sm" class="text-label-sm">Ürün Adı</span></th>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-muted text-right"><span data-design-text-token="label-sm" class="text-label-sm">Mevcut Stok</span></th>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-muted text-right"><span data-design-text-token="label-sm" class="text-label-sm">Günlük Ort. Çıkış</span></th>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-muted text-right"><span data-design-text-token="label-sm" class="text-label-sm">Tahmini Yeterlilik</span></th>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-muted text-right"><span data-design-text-token="label-sm" class="text-label-sm">Tedarik + Güvenlik</span></th>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-muted text-right"><span data-design-text-token="label-sm" class="text-label-sm">Önerilen Sipariş</span></th>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-muted"><span data-design-text-token="label-sm" class="text-label-sm">Durum</span></th>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-muted text-right"><span data-design-text-token="label-sm" class="text-label-sm">Hesaplama Detayı</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline">
+                <!-- Örnek 1: Mekanik Klavye (Prompttaki birebir hesaplama örneği) -->
+                <tr class="hover:bg-light-surface-subtle transition-colors duration-state-change">
+                  <td class="px-md py-md text-light-on-surface">
+                    <p data-design-text-token="body-md" class="text-body-md">Mekanik Klavye</p>
+                    <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-muted">SM-1002</p>
+                  </td>
+                  <td class="px-md py-md text-right tabular-nums text-on-warning-container"><span data-design-text-token="body-md" class="text-body-md">15 adet</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface"><span data-design-text-token="body-md" class="text-body-md">3,0 adet/gün</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface"><span data-design-text-token="body-md" class="text-body-md">5 gün</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface-muted"><span data-design-text-token="body-md" class="text-body-md">7 + 3 gün</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-primary"><span data-design-text-token="label-lg" class="text-label-lg">15 adet</span></td>
+                  <td class="px-md py-md">
+                    <span role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container whitespace-nowrap">
+                      <span class="material-symbols-outlined text-label-md" aria-hidden="true">warning</span>
+                      <span data-design-text-token="label-sm" class="text-label-sm">Kritik Stok</span>
+                    </span>
+                  </td>
+                  <td class="px-md py-md text-right">
+                    <button type="button" onclick="toggleCalc(&#39;calc-1&#39;)" class="text-label-md text-light-primary hover:text-accent-dark">Nasıl hesaplandı?</button>
+                  </td>
+                </tr>
+                <!-- Açık Hesaplama Detayı Satırı -->
+                <tr id="calc-1" class="bg-light-surface-subtle">
+                  <td colspan="8" class="px-lg py-md">
+                    <div class="flex flex-wrap items-center justify-between gap-md">
+                      <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface tabular-nums">
+                        Son 30 tamamlanmış günde 90 adet normal çıkış (90 / 30 = 3 adet/gün) · Mevcut 15 adet / 3 = 5 gün yeterlilik · Hedef (7 + 3 = 10 gün) × 3 − 15 = 15 adet sipariş önerilir.
+                      </p>
+                      <span data-design-text-token="label-sm" class="text-label-sm text-on-warning-container">Mevcut stok minimum stok (20 adet) altında</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Örnek 2: HDMI Kablo -->
+                <tr class="hover:bg-light-surface-subtle transition-colors duration-state-change">
+                  <td class="px-md py-md text-light-on-surface">
+                    <p data-design-text-token="body-md" class="text-body-md">HDMI Kablo</p>
+                    <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-muted">SM-1006</p>
+                  </td>
+                  <td class="px-md py-md text-right tabular-nums text-on-warning-container"><span data-design-text-token="body-md" class="text-body-md">6 adet</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface"><span data-design-text-token="body-md" class="text-body-md">2,0 adet/gün</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface"><span data-design-text-token="body-md" class="text-body-md">3 gün</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface-muted"><span data-design-text-token="body-md" class="text-body-md">5 + 5 gün</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-primary"><span data-design-text-token="label-lg" class="text-label-lg">14 adet</span></td>
+                  <td class="px-md py-md">
+                    <span role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container whitespace-nowrap">
+                      <span class="material-symbols-outlined text-label-md" aria-hidden="true">warning</span>
+                      <span data-design-text-token="label-sm" class="text-label-sm">Kritik Stok</span>
+                    </span>
+                  </td>
+                  <td class="px-md py-md text-right">
+                    <button type="button" class="text-label-md text-light-primary hover:text-accent-dark">Nasıl hesaplandı?</button>
+                  </td>
+                </tr>
+
+                <!-- Örnek 3: Taşınabilir SSD -->
+                <tr class="hover:bg-light-surface-subtle transition-colors duration-state-change">
+                  <td class="px-md py-md text-light-on-surface">
+                    <p data-design-text-token="body-md" class="text-body-md">Taşınabilir SSD</p>
+                    <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-muted">SM-1007</p>
+                  </td>
+                  <td class="px-md py-md text-right tabular-nums text-error"><span data-design-text-token="body-md" class="text-body-md">0 adet</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface"><span data-design-text-token="body-md" class="text-body-md">1,5 adet/gün</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-error"><span data-design-text-token="body-md" class="text-body-md">0 gün</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface-muted"><span data-design-text-token="body-md" class="text-body-md">7 + 3 gün</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-primary"><span data-design-text-token="label-lg" class="text-label-lg">15 adet</span></td>
+                  <td class="px-md py-md">
+                    <span role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container whitespace-nowrap">
+                      <span class="material-symbols-outlined text-label-md" aria-hidden="true">error</span>
+                      <span data-design-text-token="label-sm" class="text-label-sm">Stok Tükendi</span>
+                    </span>
+                  </td>
+                  <td class="px-md py-md text-right">
+                    <button type="button" class="text-label-md text-light-primary hover:text-accent-dark">Nasıl hesaplandı?</button>
+                  </td>
+                </tr>
+
+                <!-- Örnek 4: Bu dönemde çıkış yok -->
+                <tr class="hover:bg-light-surface-subtle transition-colors duration-state-change">
+                  <td class="px-md py-md text-light-on-surface">
+                    <p data-design-text-token="body-md" class="text-body-md">Laptop Standı</p>
+                    <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-muted">SM-1005</p>
+                  </td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface"><span data-design-text-token="body-md" class="text-body-md">34 adet</span></td>
+                  <td class="px-md py-md text-right text-light-on-surface-muted"><span data-design-text-token="body-sm" class="text-body-sm">Bu dönemde çıkış yok</span></td>
+                  <td class="px-md py-md text-right text-light-on-surface-muted"><span data-design-text-token="body-md" class="text-body-md">—</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface-muted"><span data-design-text-token="body-md" class="text-body-md">5 + 2 gün</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface-muted"><span data-design-text-token="body-md" class="text-body-md">—</span></td>
+                  <td class="px-md py-md">
+                    <span role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container whitespace-nowrap">
+                      <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm" class="text-label-sm">Yeterli Stok</span>
+                    </span>
+                  </td>
+                  <td class="px-md py-md text-right">
+                    <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-muted">30 günlük çıkış 0</span>
+                  </td>
+                </tr>
+
+                <!-- Örnek 5: Yeterli veri yok (30 günlük geçmiş yoksa) -->
+                <tr class="hover:bg-light-surface-subtle transition-colors duration-state-change">
+                  <td class="px-md py-md text-light-on-surface">
+                    <p data-design-text-token="body-md" class="text-body-md">USB Çoklayıcı</p>
+                    <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-muted">SM-1008</p>
+                  </td>
+                  <td class="px-md py-md text-right tabular-nums text-on-warning-container"><span data-design-text-token="body-md" class="text-body-md">8 adet</span></td>
+                  <td class="px-md py-md text-right text-light-on-surface-muted"><span data-design-text-token="body-sm" class="text-body-sm">Yeterli veri yok</span></td>
+                  <td class="px-md py-md text-right text-light-on-surface-muted"><span data-design-text-token="body-md" class="text-body-md">—</span></td>
+                  <td class="px-md py-md text-right tabular-nums text-light-on-surface-muted"><span data-design-text-token="body-md" class="text-body-md">4 + 2 gün</span></td>
+                  <td class="px-md py-md text-right text-light-on-surface-muted"><span data-design-text-token="body-sm" class="text-body-sm">Hesaplanamadı</span></td>
+                  <td class="px-md py-md">
+                    <span role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container whitespace-nowrap">
+                      <span class="material-symbols-outlined text-label-md" aria-hidden="true">warning</span>
+                      <span data-design-text-token="label-sm" class="text-label-sm">Kritik Stok</span>
+                    </span>
+                  </td>
+                  <td class="px-md py-md text-right">
+                    <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-muted">12 günlük geçmiş mevcut</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleCalc(id) {
+      var el = document.getElementById(id);
+      el.hidden = !el.hidden;
+    }
+  </script>
+
+
+<script src="inceleme.js"></script>
+</body></html>

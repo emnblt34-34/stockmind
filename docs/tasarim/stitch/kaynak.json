@@ -1,0 +1,99 @@
+{
+  "project_url": "https://stitch.google.com/projects/1681369928393609046",
+  "archive_name": "stitch_stockmind_saas_stok_y_netimi_ui.zip",
+  "archive_sha256": "1b573445617f7be79171fed4fa2c018adae268f44cd79b8167cb77957d40cf15",
+  "files": [
+    {
+      "archive_path": "stitch_stockmind_saas_stok_y_netimi_ui/stockmind_tasar_m_sistemi.md",
+      "file": "DESIGN.md",
+      "source_sha256": "99b0e30916e7908031f70d088c396fde466b5989c4d83eb2c182ee8891c6a910",
+      "reviewed_sha256": "99b0e30916e7908031f70d088c396fde466b5989c4d83eb2c182ee8891c6a910",
+      "modified_from_export": false
+    },
+    {
+      "archive_path": "stitch_stockmind_saas_stok_y_netimi_ui/kontrol_paneli_masa_st/code.html",
+      "file": "panel.html",
+      "source_sha256": "2ade7c76dc6a5234cad3b149f03e055cfa77e81e15d620e043f6f7af21e5547a",
+      "reviewed_sha256": "93e03503fac0eff3a7480baa2724d17dcd1cb262ea59bf0769d0854d24104248",
+      "modified_from_export": true
+    },
+    {
+      "archive_path": "stitch_stockmind_saas_stok_y_netimi_ui/r_n_y_netimi_masa_st/code.html",
+      "file": "urunler.html",
+      "source_sha256": "6d5a5459e7642f3cd5fe8f76687f61c244dfd2edb3bffc862e921bd34b19896c",
+      "reviewed_sha256": "3f4f58ea48bf96d272efaa6732176b494a1641d53e8801cb19f5af4bfb377d15",
+      "modified_from_export": true
+    },
+    {
+      "archive_path": "stitch_stockmind_saas_stok_y_netimi_ui/r_n_ekleme_ve_d_zenleme_masa_st/code.html",
+      "file": "urun-formu.html",
+      "source_sha256": "34f6bff68d77f584547e54ffca82157fa15cee10e1db8fb8b9dfdf5180b072dc",
+      "reviewed_sha256": "7e549b9310ba905e560a6252cba540d5eb0fa2fd715c788f9c5de27caa552aa9",
+      "modified_from_export": true
+    },
+    {
+      "archive_path": "stitch_stockmind_saas_stok_y_netimi_ui/y_netici_giri_i_masa_st/code.html",
+      "file": "giris.html",
+      "source_sha256": "660349f30537a0fd7d772afcb490873e9ec7fbc301ba775c86e6259688807191",
+      "reviewed_sha256": "ae77197b96e2d1f669ecab6a71976fa802b9516be0a5cda594202290980f8839",
+      "modified_from_export": true
+    },
+    {
+      "archive_path": "stitch_stockmind_saas_stok_y_netimi_ui/stok_hareketleri_masa_st/code.html",
+      "file": "hareketler.html",
+      "source_sha256": "ce40bf458c9bb27b74e47430474f4603294df16bfc00084942cc4c1bd5704850",
+      "reviewed_sha256": "2cf618f1764275c3db7ff7f1341a1b81e36d1ed6a3c08f51f84ad555c2272799",
+      "modified_from_export": true
+    },
+    {
+      "archive_path": "stitch_stockmind_saas_stok_y_netimi_ui/ak_ll_stok_analizi_ve_raporlama_masa_st/code.html",
+      "file": "analiz.html",
+      "source_sha256": "87e031fc6777f4bcfc29700cfb35e15ec30b16960a3ccbc15e57af6f39cb3290",
+      "reviewed_sha256": "bec51c108ed8258f199a556c1ca129108fc77d91990872722ab4f274d209f456",
+      "modified_from_export": true
+    },
+    {
+      "archive_path": "stitch_stockmind_saas_stok_y_netimi_ui/kullan_c_deneyimi_durumlar_masa_st/code.html",
+      "file": "durumlar.html",
+      "source_sha256": "9c8639d7eec50300fa99fe65bad7e34b986b8e1bc4aedd8c8596063ca2b65b73",
+      "reviewed_sha256": "adfd5b76525342e50b295dc34b0e55786c4cb38fbf8112eae25499c57108b812",
+      "modified_from_export": true
+    },
+    {
+      "archive_path": "stitch_stockmind_saas_stok_y_netimi_ui/kontrol_paneli_tablet_768px/code.html",
+      "file": "panel-tablet.html",
+      "source_sha256": "de3e6e5989b9f7949824b4d22a99474749a4741cc108036fedaeba8e298d539d",
+      "reviewed_sha256": "8285db6ddc9625aa25080d7648dff2717cbb9cb18aeba76e0e0c0ec3a04f9774",
+      "modified_from_export": true
+    },
+    {
+      "archive_path": "stitch_stockmind_saas_stok_y_netimi_ui/kontrol_paneli_mobil_390px/code.html",
+      "file": "panel-mobil.html",
+      "source_sha256": "7acb92f5c6a21fae5443a57b77a241447f9fe2c36bdc43f4af1be890df7bd01e",
+      "reviewed_sha256": "e2cf1428344f8409edda888bb1c961bbad607971179f4f99e92363b89b3729f7",
+      "modified_from_export": true
+    },
+    {
+      "archive_path": "stitch_stockmind_saas_stok_y_netimi_ui/r_n_y_netimi_mobil_390px/code.html",
+      "file": "urunler-mobil.html",
+      "source_sha256": "076acfafb7594e6a23fb273e0dfdb4aa9fe56e16d11e359cd246f121aacc82c5",
+      "reviewed_sha256": "b35d4846cda30953cff5ee94b9094ea2bd0b8399406dea391a73aef2a6b9f83c",
+      "modified_from_export": true
+    },
+    {
+      "archive_path": "stitch_stockmind_saas_stok_y_netimi_ui/stok_hareketleri_mobil_390px/code.html",
+      "file": "hareketler-mobil.html",
+      "source_sha256": "188965d6eb201990c08da09780c85ce71367c16b86058620f059e6b2ccfa3851",
+      "reviewed_sha256": "542803cb230682d23a13c15045dd508a22b2299e36b2a8886db961a29c95c52b",
+      "modified_from_export": true
+    },
+    {
+      "archive_path": "stitch_stockmind_saas_stok_y_netimi_ui/ak_ll_stok_analizi_mobil_390px/code.html",
+      "file": "analiz-mobil.html",
+      "source_sha256": "4eb07427be60417c665503cb923668e537a3b3d1f8d209cc620f82de1e7c9b9e",
+      "reviewed_sha256": "f44304180fa21a8846179f724e11446735f471fe712b0e30ba548b307ba127ff",
+      "modified_from_export": true
+    }
+  ],
+  "review_note": "HTML files are reviewed derivatives; original ZIP unchanged in Downloads. DESIGN.md preserves exported bytes. inceleme.css/js are local design-review additions, not Stitch exports."
+}
