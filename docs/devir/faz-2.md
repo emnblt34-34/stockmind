@@ -64,7 +64,7 @@ Stitch renkleri, 10/12 px köşeler, 8 px aralık düzeni, görünür 2 px odak 
 | Sır kontrolü | 18 kaynak dosyası + 12 üretim tarayıcı JS dosyasında denetlenen özel anahtar/token/JWT/parolalı bağlantı örüntüleri yok; .env.example değerleri boş |
 | Git dışlama | .env.local, .env.production, .next, node_modules, next-env.d.ts, test-results dışlanıyor; .env.example dışlanmıyor |
 | Kaynakları koruma | AGENTS.md, CLAUDE.md, .nvmrc, C sürüm kaydı, Faz 1 devri, tasarım/prompts/asamalar dahil 72 önceki dosya korunmuş |
-| Git biçimi | `git diff --check` geçti; son stage/bağlantı kontrolü Git kapanışında kayıtlanır |
+| Belge/Git biçimi | 7 Markdown dosyasında 85 yerel bağlantı hedefi mevcut; 11 TODO/kabul maddesi tamamlandı. `git diff --check` ve `git diff --cached --check` geçti |
 
 İlk lint denemesinde simgenin alternatif başlığı ve desteklenmeyen span aria-label kullanımı hata verdi; düzeltildi. Biome'un yeni preset alanına geçildi ve CSS seçici uyarısı giderildi. İlk menü kontrolünde Tab odağı dialog dışına çıktı; ileri/geri dolaşımı sınırlayan davranış eklendi, yeniden test geçti. Font yükleme ölçümünde Inter'in uygulanmadığı görüldü; gövde font değişkeni düzeltildi ve sonuç artık true. Başarısız ara denemeler başarı sayılmadı.
 
@@ -80,7 +80,9 @@ Vitest, DB/RLS, giriş/çıkış, gerçek ürün/stok, atomiklik/eş zamanlılı
 
 - Depo: https://github.com/emnblt34-34/stockmind; dal `main`.
 - Başlangıç: `88992e53a0f91d67d25f421a6c2e02396575b384`.
-- Bu kayıt hazırlanırken içerik commit/push henüz yapılmadı. Gerçek kimlik ve uzak doğrulama, işlemden sonra ayrı kapanış commit'inde kaydedilecek; kimlik tahmin edilmedi.
+- İçerik commit'i: `4f57296c5e7147916f4ee8241e0be120dadf48f9` — `feat: D Faz 2 yerel uygulama iskeletini kur`; 44 dosya.
+- Push başarılı: `origin/main` dalına gönderildi. `git ls-remote origin refs/heads/main` aynı tam kimliği döndürdü; gönderim sonrası çalışma ağacı temizdi.
+- Bu gerçek gönderim bilgisi ayrı kapanış commit'inde tutulur; kendi commit kimliği tahmin edilmez.
 
 ## Öğrenme kontrolü ve sonraki iş
 
