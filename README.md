@@ -23,9 +23,9 @@ Kişisel ve ders künye alanlarını kullanıcı kendisi dolduracaktır. Eksik a
 
 ## Şu anki durum
 
-A/B/C teknik hazırlıkları ve D Faz 1–2 tamamlandı. Stitch tasarımına dayalı uygulama iskeleti yerelde açılıyor; dört sayfa, ortak gezinme, mobil menü ve boş durumlar mevcut. Lint, tip kontrolü, build ve sınırlı tarayıcı kontrolleri gerçek uygulamada çalıştırıldı. Ürün/stok işlemleri, oturum, veritabanı bağlantısı ve canlı yayın henüz uygulanmadı. Öğrencinin kendi anlatımı ve danışman değerlendirmesi bekliyor. Künye alanlarını kullanıcı dolduracak. Güncel durum: [DURUM.md](DURUM.md); kapsam ve kanıt: [Faz 2 devir kaydı](docs/devir/faz-2.md).
+A/B/C teknik hazırlıkları ve D Faz 1–3 tamamlandı. Stitch tasarımına dayalı uygulama iskeleti yerelde açılıyor; dört sayfa, ortak gezinme, mobil menü ve boş durumlar mevcut. Yerel PostgreSQL 17.12 üzerinde migration ve 270 SQL kontrolü geçti. Ürün/stok işlemleri, oturum ve uygulamanın DB ile iş akışları henüz uygulanmadı. Öğrenci anlatımı ve danışman değerlendirmesi bekliyor. Güncel durum: [DURUM.md](DURUM.md).
 
-D Faz 3'ün [veri modeli/migration ve kontrol dosyaları](docs/VERITABANI_MODELI.md) hazırdır. Kullanıcı Supabase çalışmasını şimdilik erteledi; sunucuya migration uygulanmadı ve Faz 3 **BLOKE**. [Gerçek sonuç ve devam kaydı](docs/devir/faz-3.md). Kullanıcı yeniden istediğinde aynı faz sürdürülür.
+Kullanıcı önce yerelde çalışma kararı verdi; bulut bağlantısı sonraya bırakıldı. **Faz 3 yerel DB kapsamında TAMAMLANDI.** [Yerel uygulama ve veritabanını başlatma](docs/LOCAL_GELISTIRME.md), [veri modeli](docs/VERITABANI_MODELI.md), [gerçek Faz 3 sonuçları](docs/devir/faz-3.md). Supabase Auth/HTTP ve bulut doğrulaması ayrıca yapılacaktır.
 
 ## Ürün kapsamı
 

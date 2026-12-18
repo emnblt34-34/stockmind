@@ -10,6 +10,8 @@ Bu seçim bir mühendislik önerisidir. Web uygulaması; arayüz, veri modeli ve
 
 ## Çalışma ortamı
 
+18 Aralık 2026 yerel geliştirme kararı: Kullanıcı bulut sunucusunu sonraya bıraktı. Aynı **PostgreSQL 17.12 / 170012**, EDB Windows ZIP paket revizyonu 4 ile kullanıcı klasöründe çalıştırıldı; global kurulum/Windows servisi eklenmedi. Resmî SHA-256 doğrulandı. Port 54329/loopback, UTF-8 ve ICU tr-TR. Uygulamanın 16 npm paketi değişmedi. [Yerel ortam](LOCAL_GELISTIRME.md), [gerçek DB kanıtı](dogrulama/faz-3/local-database.json). Supabase Auth/HTTP hizmeti bu yerel DB kurulumuna dahil değildir.
+
 | Bileşen | Gözlenen / seçilen değer | Karar ve kanıt |
 |---|---|---|
 | Başlangıçtaki yerel Node / npm | 24.20.0 / 11.19.0 | Komutlarla gözlendi; sistem geneli değiştirilmedi. |

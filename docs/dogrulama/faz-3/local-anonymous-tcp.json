@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-12-18T13:10:18.8643637Z",
+  "target": "127.0.0.1:54329/stockmind_dev",
+  "role": "anon",
+  "exitCode": 2,
+  "result": "PASS",
+  "reason": "fe_sendauth: no password supplied",
+  "scope": "Unauthenticated PostgreSQL TCP connection; not an HTTP/Supabase Auth test"
+}

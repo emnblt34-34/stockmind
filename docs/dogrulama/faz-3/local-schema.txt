@@ -1,0 +1,288 @@
+BEGIN
+SET
+SET
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+DO
+                      test_name                       | result
+------------------------------------------------------+--------
+ allowed_users anon DELETE yetkisi yok                | PASS
+ allowed_users anon ekleme reddi                      | PASS
+ allowed_users anon güncelleme reddi                  | PASS
+ allowed_users anon INSERT yetkisi yok                | PASS
+ allowed_users anon okuma reddi                       | PASS
+ allowed_users anon REFERENCES yetkisi yok            | PASS
+ allowed_users anon RLS sıfır satır                   | PASS
+ allowed_users anon SELECT yetkisi yok                | PASS
+ allowed_users anon silme reddi                       | PASS
+ allowed_users anon sütun INSERT yok                  | PASS
+ allowed_users anon sütun REFERENCES yok              | PASS
+ allowed_users anon sütun SELECT yok                  | PASS
+ allowed_users anon sütun UPDATE yok                  | PASS
+ allowed_users anon TRIGGER yetkisi yok               | PASS
+ allowed_users anon truncate reddi                    | PASS
+ allowed_users anon TRUNCATE yetkisi yok              | PASS
+ allowed_users anon UPDATE yetkisi yok                | PASS
+ allowed_users authenticated DELETE yetkisi yok       | PASS
+ allowed_users authenticated ekleme reddi             | PASS
+ allowed_users authenticated güncelleme reddi         | PASS
+ allowed_users authenticated INSERT yetkisi yok       | PASS
+ allowed_users authenticated okuma reddi              | PASS
+ allowed_users authenticated REFERENCES yetkisi yok   | PASS
+ allowed_users authenticated RLS sıfır satır          | PASS
+ allowed_users authenticated SELECT yetkisi yok       | PASS
+ allowed_users authenticated silme reddi              | PASS
+ allowed_users authenticated sütun INSERT yok         | PASS
+ allowed_users authenticated sütun REFERENCES yok     | PASS
+ allowed_users authenticated sütun SELECT yok         | PASS
+ allowed_users authenticated sütun UPDATE yok         | PASS
+ allowed_users authenticated TRIGGER yetkisi yok      | PASS
+ allowed_users authenticated truncate reddi           | PASS
+ allowed_users authenticated TRUNCATE yetkisi yok     | PASS
+ allowed_users authenticated UPDATE yetkisi yok       | PASS
+ allowed_users politika yok                           | PASS
+ allowed_users RLS açık                               | PASS
+ allowed_users service_role DELETE yetkisi yok        | PASS
+ allowed_users service_role ekleme reddi              | PASS
+ allowed_users service_role güncelleme reddi          | PASS
+ allowed_users service_role INSERT yetkisi yok        | PASS
+ allowed_users service_role okuma reddi               | PASS
+ allowed_users service_role REFERENCES yetkisi yok    | PASS
+ allowed_users service_role SELECT yetkisi yok        | PASS
+ allowed_users service_role silme reddi               | PASS
+ allowed_users service_role sütun INSERT yok          | PASS
+ allowed_users service_role sütun REFERENCES yok      | PASS
+ allowed_users service_role sütun SELECT yok          | PASS
+ allowed_users service_role sütun UPDATE yok          | PASS
+ allowed_users service_role TRIGGER yetkisi yok       | PASS
+ allowed_users service_role truncate reddi            | PASS
+ allowed_users service_role TRUNCATE yetkisi yok      | PASS
+ allowed_users service_role UPDATE yetkisi yok        | PASS
+ anon işlev çağrı izni yok                            | PASS
+ authenticated işlev çağrı izni yok                   | PASS
+ bağlı kategori silme                                 | PASS
+ başlangıç bakiyesi sıfır                             | PASS
+ boş kategori                                         | PASS
+ boş ürün adı                                         | PASS
+ categories anon DELETE yetkisi yok                   | PASS
+ categories anon ekleme reddi                         | PASS
+ categories anon güncelleme reddi                     | PASS
+ categories anon INSERT yetkisi yok                   | PASS
+ categories anon okuma reddi                          | PASS
+ categories anon REFERENCES yetkisi yok               | PASS
+ categories anon RLS sıfır satır                      | PASS
+ categories anon SELECT yetkisi yok                   | PASS
+ categories anon silme reddi                          | PASS
+ categories anon sütun INSERT yok                     | PASS
+ categories anon sütun REFERENCES yok                 | PASS
+ categories anon sütun SELECT yok                     | PASS
+ categories anon sütun UPDATE yok                     | PASS
+ categories anon TRIGGER yetkisi yok                  | PASS
+ categories anon truncate reddi                       | PASS
+ categories anon TRUNCATE yetkisi yok                 | PASS
+ categories anon UPDATE yetkisi yok                   | PASS
+ categories authenticated DELETE yetkisi yok          | PASS
+ categories authenticated ekleme reddi                | PASS
+ categories authenticated güncelleme reddi            | PASS
+ categories authenticated INSERT yetkisi yok          | PASS
+ categories authenticated okuma reddi                 | PASS
+ categories authenticated REFERENCES yetkisi yok      | PASS
+ categories authenticated RLS sıfır satır             | PASS
+ categories authenticated SELECT yetkisi yok          | PASS
+ categories authenticated silme reddi                 | PASS
+ categories authenticated sütun INSERT yok            | PASS
+ categories authenticated sütun REFERENCES yok        | PASS
+ categories authenticated sütun SELECT yok            | PASS
+ categories authenticated sütun UPDATE yok            | PASS
+ categories authenticated TRIGGER yetkisi yok         | PASS
+ categories authenticated truncate reddi              | PASS
+ categories authenticated TRUNCATE yetkisi yok        | PASS
+ categories authenticated UPDATE yetkisi yok          | PASS
+ categories politika yok                              | PASS
+ categories RLS açık                                  | PASS
+ categories service_role DELETE yetkisi yok           | PASS
+ categories service_role ekleme reddi                 | PASS
+ categories service_role güncelleme reddi             | PASS
+ categories service_role INSERT yetkisi yok           | PASS
+ categories service_role okuma reddi                  | PASS
+ categories service_role REFERENCES yetkisi yok       | PASS
+ categories service_role SELECT yetkisi yok           | PASS
+ categories service_role silme reddi                  | PASS
+ categories service_role sütun INSERT yok             | PASS
+ categories service_role sütun REFERENCES yok         | PASS
+ categories service_role sütun SELECT yok             | PASS
+ categories service_role sütun UPDATE yok             | PASS
+ categories service_role TRIGGER yetkisi yok          | PASS
+ categories service_role truncate reddi               | PASS
+ categories service_role TRUNCATE yetkisi yok         | PASS
+ categories service_role UPDATE yetkisi yok           | PASS
+ current_stock reddi -1                               | PASS
+ current_stock reddi -Infinity                        | PASS
+ current_stock reddi 1.5                              | PASS
+ current_stock reddi 2147483648                       | PASS
+ current_stock reddi Infinity                         | PASS
+ current_stock reddi NaN                              | PASS
+ fixture bakiye ve geçmiş uyumu                       | PASS
+ geçersiz arşiv tarihi                                | PASS
+ geçersiz hareket türü                                | PASS
+ geçmiş güncelleme                                    | PASS
+ geçmiş silme                                         | PASS
+ geçmiş truncate                                      | PASS
+ gelecek izleme başlangıcı                            | PASS
+ gerekçesiz adjustment_in                             | PASS
+ gerekçesiz adjustment_out                            | PASS
+ hareket miktarı reddi -1                             | PASS
+ hareket miktarı reddi -Infinity                      | PASS
+ hareket miktarı reddi 0                              | PASS
+ hareket miktarı reddi 1.5                            | PASS
+ hareket miktarı reddi 2147483648                     | PASS
+ hareket miktarı reddi Infinity                       | PASS
+ hareket miktarı reddi NaN                            | PASS
+ hareketli kullanıcı silme                            | PASS
+ hareketli ürün silme                                 | PASS
+ ikinci açılış                                        | PASS
+ ikinci etkin yönetici                                | PASS
+ izin listesinde olmayan aktör                        | PASS
+ kanonik SKU ' FAZ3-TEST '                            | PASS
+ kanonik SKU ''                                       | PASS
+ kanonik SKU 'faz3-test'                              | PASS
+ kanonik SKU 'ÜRÜN'                                   | PASS
+ lead_time_days reddi -1                              | PASS
+ lead_time_days reddi -Infinity                       | PASS
+ lead_time_days reddi 1.5                             | PASS
+ lead_time_days reddi 2147483648                      | PASS
+ lead_time_days reddi Infinity                        | PASS
+ lead_time_days reddi NaN                             | PASS
+ minimum_stock reddi -1                               | PASS
+ minimum_stock reddi -Infinity                        | PASS
+ minimum_stock reddi 1.5                              | PASS
+ minimum_stock reddi 2147483648                       | PASS
+ minimum_stock reddi Infinity                         | PASS
+ minimum_stock reddi NaN                              | PASS
+ olmayan auth kullanıcısı                             | PASS
+ olmayan kategori                                     | PASS
+ olmayan ürün                                         | PASS
+ products anon DELETE yetkisi yok                     | PASS
+ products anon ekleme reddi                           | PASS
+ products anon güncelleme reddi                       | PASS
+ products anon INSERT yetkisi yok                     | PASS
+ products anon okuma reddi                            | PASS
+ products anon REFERENCES yetkisi yok                 | PASS
+ products anon RLS sıfır satır                        | PASS
+ products anon SELECT yetkisi yok                     | PASS
+ products anon silme reddi                            | PASS
+ products anon sütun INSERT yok                       | PASS
+ products anon sütun REFERENCES yok                   | PASS
+ products anon sütun SELECT yok                       | PASS
+ products anon sütun UPDATE yok                       | PASS
+ products anon TRIGGER yetkisi yok                    | PASS
+ products anon truncate reddi                         | PASS
+ products anon TRUNCATE yetkisi yok                   | PASS
+ products anon UPDATE yetkisi yok                     | PASS
+ products authenticated DELETE yetkisi yok            | PASS
+ products authenticated ekleme reddi                  | PASS
+ products authenticated güncelleme reddi              | PASS
+ products authenticated INSERT yetkisi yok            | PASS
+ products authenticated okuma reddi                   | PASS
+ products authenticated REFERENCES yetkisi yok        | PASS
+ products authenticated RLS sıfır satır               | PASS
+ products authenticated SELECT yetkisi yok            | PASS
+ products authenticated silme reddi                   | PASS
+ products authenticated sütun INSERT yok              | PASS
+ products authenticated sütun REFERENCES yok          | PASS
+ products authenticated sütun SELECT yok              | PASS
+ products authenticated sütun UPDATE yok              | PASS
+ products authenticated TRIGGER yetkisi yok           | PASS
+ products authenticated truncate reddi                | PASS
+ products authenticated TRUNCATE yetkisi yok          | PASS
+ products authenticated UPDATE yetkisi yok            | PASS
+ products politika yok                                | PASS
+ products RLS açık                                    | PASS
+ products service_role DELETE yetkisi yok             | PASS
+ products service_role ekleme reddi                   | PASS
+ products service_role güncelleme reddi               | PASS
+ products service_role INSERT yetkisi yok             | PASS
+ products service_role okuma reddi                    | PASS
+ products service_role REFERENCES yetkisi yok         | PASS
+ products service_role SELECT yetkisi yok             | PASS
+ products service_role silme reddi                    | PASS
+ products service_role sütun INSERT yok               | PASS
+ products service_role sütun REFERENCES yok           | PASS
+ products service_role sütun SELECT yok               | PASS
+ products service_role sütun UPDATE yok               | PASS
+ products service_role TRIGGER yetkisi yok            | PASS
+ products service_role truncate reddi                 | PASS
+ products service_role TRUNCATE yetkisi yok           | PASS
+ products service_role UPDATE yetkisi yok             | PASS
+ safety_days reddi -1                                 | PASS
+ safety_days reddi -Infinity                          | PASS
+ safety_days reddi 1.5                                | PASS
+ safety_days reddi 2147483648                         | PASS
+ safety_days reddi Infinity                           | PASS
+ safety_days reddi NaN                                | PASS
+ service_role işlev çağrı izni yok                    | PASS
+ stock_movements anon DELETE yetkisi yok              | PASS
+ stock_movements anon ekleme reddi                    | PASS
+ stock_movements anon güncelleme reddi                | PASS
+ stock_movements anon INSERT yetkisi yok              | PASS
+ stock_movements anon okuma reddi                     | PASS
+ stock_movements anon REFERENCES yetkisi yok          | PASS
+ stock_movements anon RLS sıfır satır                 | PASS
+ stock_movements anon SELECT yetkisi yok              | PASS
+ stock_movements anon silme reddi                     | PASS
+ stock_movements anon sütun INSERT yok                | PASS
+ stock_movements anon sütun REFERENCES yok            | PASS
+ stock_movements anon sütun SELECT yok                | PASS
+ stock_movements anon sütun UPDATE yok                | PASS
+ stock_movements anon TRIGGER yetkisi yok             | PASS
+ stock_movements anon truncate reddi                  | PASS
+ stock_movements anon TRUNCATE yetkisi yok            | PASS
+ stock_movements anon UPDATE yetkisi yok              | PASS
+ stock_movements authenticated DELETE yetkisi yok     | PASS
+ stock_movements authenticated ekleme reddi           | PASS
+ stock_movements authenticated güncelleme reddi       | PASS
+ stock_movements authenticated INSERT yetkisi yok     | PASS
+ stock_movements authenticated okuma reddi            | PASS
+ stock_movements authenticated REFERENCES yetkisi yok | PASS
+ stock_movements authenticated RLS sıfır satır        | PASS
+ stock_movements authenticated SELECT yetkisi yok     | PASS
+ stock_movements authenticated silme reddi            | PASS
+ stock_movements authenticated sütun INSERT yok       | PASS
+ stock_movements authenticated sütun REFERENCES yok   | PASS
+ stock_movements authenticated sütun SELECT yok       | PASS
+ stock_movements authenticated sütun UPDATE yok       | PASS
+ stock_movements authenticated TRIGGER yetkisi yok    | PASS
+ stock_movements authenticated truncate reddi         | PASS
+ stock_movements authenticated TRUNCATE yetkisi yok   | PASS
+ stock_movements authenticated UPDATE yetkisi yok     | PASS
+ stock_movements politika yok                         | PASS
+ stock_movements RLS açık                             | PASS
+ stock_movements service_role DELETE yetkisi yok      | PASS
+ stock_movements service_role ekleme reddi            | PASS
+ stock_movements service_role güncelleme reddi        | PASS
+ stock_movements service_role INSERT yetkisi yok      | PASS
+ stock_movements service_role okuma reddi             | PASS
+ stock_movements service_role REFERENCES yetkisi yok  | PASS
+ stock_movements service_role SELECT yetkisi yok      | PASS
+ stock_movements service_role silme reddi             | PASS
+ stock_movements service_role sütun INSERT yok        | PASS
+ stock_movements service_role sütun REFERENCES yok    | PASS
+ stock_movements service_role sütun SELECT yok        | PASS
+ stock_movements service_role sütun UPDATE yok        | PASS
+ stock_movements service_role TRIGGER yetkisi yok     | PASS
+ stock_movements service_role truncate reddi          | PASS
+ stock_movements service_role TRUNCATE yetkisi yok    | PASS
+ stock_movements service_role UPDATE yetkisi yok      | PASS
+ tekrar istek kimliği                                 | PASS
+ tekrar kategori                                      | PASS
+ tekrar SKU                                           | PASS
+(270 rows)
+
+ passed_checks
+---------------
+           270
+(1 row)
+
+ROLLBACK

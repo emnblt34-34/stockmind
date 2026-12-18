@@ -2,6 +2,8 @@
 
 Bu belge [iş kurallarının](IS_KURALLARI.md) veritabanı karşılığını tanımlar. Yerel SQL dosyaları hazırdır; gerçek uygulama/test durumu [Faz 3 devrinde](devir/faz-3.md) tutulur. Dosyanın varlığı migration'ın sunucuda çalıştığı anlamına gelmez.
 
+**Güncel yerel sonuç:** Kullanıcının önce yerelde çalışma isteğiyle PostgreSQL 17.12 kuruldu, migration temiz `stockmind_dev` veritabanına uygulandı ve 270 gerçek SQL kontrolü geçti. Yeniden başlatma ve migration geçmişi doğrulandı. [Yerel çalıştırma komutları](LOCAL_GELISTIRME.md), [gerçek metaveri](dogrulama/faz-3/local-database.json). Bulut bağlantısı ve Supabase Auth/HTTP doğrulaması ayrı olarak bekliyor.
+
 ## İlişkiler
 
 ```mermaid
@@ -24,7 +26,7 @@ Tüm FK'ler `ON DELETE RESTRICT` kullanır. Ürünü olan kategori, hareketi ola
 ## Alan kararları
 
 - **SKU:** DB kanonik değer bekler: 1–64 ASCII karakter; ilk karakter büyük harf/rakam, kalanlar büyük harf/rakam/`.`/`_`/`-`. D6 sunucusu önce dış boşlukları kaldırıp ASCII büyük harfe dönüştürür. DB ham küçük harf/boşluklu değeri reddeder; kanonik tekrar unique kısıtına takılır. SKU arşivlemeden sonra da yeniden kullanılamaz.
-- **Kategori adı:** dış boşluk içermez; 1–100 karakter. `lower(name)` benzersizdir. Ürün adı 1–200 karakterdir. Türkçe adlara izin verilir. Kategori harf karşılaştırması DB collation'ına bağlıdır; gerçek locale ve Türkçe I/İ davranışı D3 bağlantı kontrolünde kaydedilmeli, D5 sunucu normalleştirmesi bununla eşleşmelidir. Henüz locale gözlenmedi.
+- **Kategori adı:** dış boşluk içermez; 1–100 karakter. `lower(name)` benzersizdir. Ürün adı 1–200 karakterdir. Türkçe adlara izin verilir. Yerel DB'de ICU `tr-TR` ve Türkçe I/İ/Ö/Ü/Ç/Ğ/Ş dönüşümü doğrulandı. D5 sunucu normalleştirmesi buna uymalı; bulutun gerçek locale davranışı geçişte ayrıca karşılaştırılmalıdır.
 - **Adet ve gün:** `numeric` + tamlık/aralık CHECK kullanılır. Ölçek tanımlanmaması 1.5'in sütun dönüşümüyle yuvarlanıp kabul edilmesini önler. Bakiye/eşik/günler 0–2.147.483.647; hareket miktarı 1–2.147.483.647. `NaN` ve sonsuz değerler de aralık dışında kalır. Uygulamada sınırlar doğrulandıktan sonra güvenli JS tamsayısı olarak kullanılabilir.
 - **Para:** Bu fazda zorunlu olmayan maliyet/para alanı eklenmedi. Stok adedi para veya gelir anlamına gelmez.
 - **Zaman:** `timestamptz` gerçek zaman noktasını saklar; görüntüleme ve iş günü hesabı `Europe/Istanbul` kullanır. Oluşturulma/izleme/hareket zamanları sonlu olmalıdır. İzleme başlangıcı oluşturulmadan sonra, hareket zamanı kaydedilmeden sonra olamaz. İzleme başlangıcı açık alan olarak tutulur; ilk çıkıştan hesaplanmaz.
@@ -41,9 +43,15 @@ Postgres/sahip/BYPASSRLS yetkili yönetim bağlantısı son kullanıcı yetki ka
 
 PK/unique indekslere ek olarak ürün kategori FK'si; etkin ürün ad/id sırası; hareket ürün/tarih/id, genel tarih/id ve aktör FK indeksleri vardır. Aynı zamanlı kayıtların sıralaması UUID ile kararlı olur. Tek açılış ve tek etkin yönetici kısmi unique indekslerle korunur. Gereksiz servis, ORM veya uygulama bağımlılığı eklenmez.
 
-## Tekrar kurulabilir migration
+## Tekrar kurulabilir yerel migration
+
+[local-db.ps1](../scripts/local-db.ps1) ile Start, Migrate, Test, TestAnonymous ve Inspect adımları gerçek yerel DB'de çalıştırıldı. Migration ve SHA-256 kaydı aynı transaction'da `stockmind_local.migrations` içine yazılır. Tekrar çağrı aynı kaydı atlar; değiştirilmiş uygulanmış dosyada durur. Yerel bootstrap yalnız FK/test için minimal Auth tablosu oluşturur; Supabase giriş/oturum hizmeti sağlamaz. [Ayrıntılı kurulum ve sınırlar](LOCAL_GELISTIRME.md).
 
 Kaynak: [initial_inventory.sql](../supabase/migrations/20261218000000_initial_inventory.sql). Dosya mevcut olmayan iş tablolarına tek transaction içinde uygulanır. `IF NOT EXISTS` ile farklı bir eski şema gizlenmez. Tekrar kurulabilirlik, temiz geliştirme ortamını aynı migration geçmişinden kurmak demektir; aynı `CREATE TABLE` dosyasını kurulu ortama tekrar çalıştırmak değildir.
+
+## Buluta geçişte ayrıca yapılacaklar
+
+Kullanıcı bulut işini sonraya bıraktı. Aşağıdaki adımlar yerel Faz 3'ün tamamlanmasını engellemez; gerçek bulut bağlantısı kurulmuş sayılmaz.
 
 1. Supabase eklentisini bağla veya kullanıcı terminalinde C'deki **CLI 3.5.0** ile giriş yap. Sürüm yükseltilmez. Token/şifre/kod Git'e veya sohbete yazılmaz.
 2. Proje listesinde **ulebuqbhambulpkmewkg** referansını, görünen adı/bölgeyi ve geliştirme amacını doğrula. Yeni proje/ücretli dal oluşturma. C'deki **17.12 / 170012** sürümüyle gerçek sorguyu karşılaştır; fark varsa kaydet ve sessizce kabul etme.

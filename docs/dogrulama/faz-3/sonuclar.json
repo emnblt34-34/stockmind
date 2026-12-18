@@ -1,97 +1,80 @@
 {
-  "recordedAt": "2026-12-18T12:21:19.043156+00:00",
+  "recordedAt": "2026-12-18T13:11:35.016421+00:00",
   "phase": 3,
-  "technicalStatus": "BLOKE",
-  "projectRefFromPreviousUserEvidence": "ulebuqbhambulpkmewkg",
-  "observedProjectName": null,
-  "observedRegion": null,
-  "observedServerVersion": null,
-  "previousPanelServerVersion": "17.12",
-  "previousPanelServerVersionNum": "170012",
-  "cli": {
-    "version": "3.5.0",
+  "technicalStatus": "TAMAMLANDI",
+  "acceptanceScope": "Real local PostgreSQL; hosted deployment deferred by user request",
+  "runtime": {
     "node": "24.23.0",
     "npm": "11.21.3",
-    "command": "npx --yes supabase@3.5.0 projects list --output json",
-    "exitCode": 1,
-    "error": "Access token not provided. Supply an access token by running supabase login or setting the SUPABASE_ACCESS_TOKEN environment variable."
+    "postgres": "17.12",
+    "postgresVersionNum": "170012",
+    "host": "127.0.0.1",
+    "port": 54329,
+    "database": "stockmind_dev",
+    "localeProvider": "icu",
+    "locale": "tr-TR"
   },
-  "browserLaunch": {
-    "requestedByUser": true,
-    "directLaunchOutcome": "REJECTED",
-    "directLaunchReason": "blocked by policy",
-    "cliLoginLaunchOutcome": "Supabase-titled Chrome window observed",
-    "observedChromeWindows": 1,
-    "interactiveLoginTerminalOpened": true
+  "postgresArchive": {
+    "source": "https://get.enterprisedb.com/postgresql/postgresql-17.12-4-windows-x64-binaries.zip",
+    "sha256": "a8cc32b7b87f849fe02f53a07a08f5f3fea1941bd607d347f1454e0502806a08",
+    "officialChecksumVerified": true,
+    "globalInstallation": false
   },
-  "userPause": {
-    "date": "2026-12-18",
-    "instruction": "supabase şimdlik iptal ediyoruz.",
-    "loginProcessStopped": true,
-    "helperTerminalStopped": true,
-    "successfulCliAuthenticationVerified": false,
-    "resumeRequiresUserRequest": true,
-    "databaseOrSourceDeleted": false
+  "acceptance": {
+    "cleanLocalDatabaseMigration": "PASS",
+    "invalidDataAndRelationsRejected": "PASS",
+    "anonymousAndApiDatabaseRolesDenied": "PASS"
   },
-  "sqlSyntaxTool": {
-    "name": "pglast",
-    "version": "v7.25",
-    "parserVersion": [
-      17,
-      7
-    ],
-    "installation": "Isolated temporary directory; not an application dependency",
-    "scope": "Syntax only; no database, relation binding or RLS execution"
+  "checks": {
+    "sqlAssertions": 270,
+    "fixtureRollback": "PASS: five tables empty",
+    "postRollbackGrants": "PASS: API roles have no table privileges",
+    "noPasswordTcpConnection": "PASS: exit 2, no password supplied",
+    "stopStartPersistence": "PASS",
+    "reapplyMigration": "PASS: matching hash, skipped",
+    "turkishCase": "PASS",
+    "localWebShell": "PASS: 16 route/viewport checks plus navigation/keyboard/menu/404",
+    "temporaryPasswordFileRemoved": true
   },
-  "sqlFiles": [
+  "sourceHashes": [
+    {
+      "path": "scripts/use-postgres.ps1",
+      "sha256": "35e141fce874a4db4674955777b037bca8fdac66b192291d1b68588c92269455"
+    },
+    {
+      "path": "scripts/local-db.ps1",
+      "sha256": "a6eda9e9d330dc3cc017eb2151ed7144cc8af557d2831876416a2d5eab60d1a0"
+    },
+    {
+      "path": "supabase/local/bootstrap.sql",
+      "sha256": "6049c6323fc2b7fa208b4362b32108f21f498e7e4301912a464e711d5a91e327"
+    },
     {
       "path": "supabase/migrations/20261218000000_initial_inventory.sql",
-      "sha256": "6b03f0c1a77b57ba0c70be6d298237e8bc579032be6f11fbf7f12c2d379417c6",
-      "statementCount": 25,
-      "sqlSyntax": "PASS",
-      "plpgsqlSyntax": "PASS",
-      "databaseExecution": "NOT_RUN"
+      "sha256": "6b03f0c1a77b57ba0c70be6d298237e8bc579032be6f11fbf7f12c2d379417c6"
     },
     {
       "path": "supabase/tests/phase3-schema.sql",
-      "sha256": "07bfdfc777e0b07a395d7e05a43b127280751a863fb418a9fe31b291d76846a0",
-      "statementCount": 11,
-      "sqlSyntax": "PASS",
-      "plpgsqlSyntax": "PASS",
-      "databaseExecution": "NOT_RUN"
+      "sha256": "07bfdfc777e0b07a395d7e05a43b127280751a863fb418a9fe31b291d76846a0"
     },
     {
       "path": "supabase/verification/phase3-preflight.sql",
-      "sha256": "1ec6f25fa950e05c4c6feaa61c20572a1d99346610fe343346669ce6965e9529",
-      "statementCount": 11,
-      "sqlSyntax": "PASS",
-      "plpgsqlSyntax": "PASS",
-      "databaseExecution": "NOT_RUN"
+      "sha256": "7c4816609f871beb02ca17036c52a7edb15fb929ac899a42d8bb166f539527b8"
+    },
+    {
+      "path": "supabase/verification/phase3-local-inspect.sql",
+      "sha256": "cacd1475739fe448e1b652f2080ced96ca9343718c4586cd5d864008a1eefd0e"
     }
   ],
-  "tomlSyntax": "PASS",
-  "anonApi": {
-    "command": "node --env-file-if-exists=.env.local scripts/check-db-anon.mjs",
-    "exitCode": 1,
-    "outcome": "BLOCKED_BEFORE_NETWORK",
-    "error": "Doğrulanmış geliştirme projesinin Supabase URL ayarı gerekli.",
-    "envLocalPresent": false
+  "initialRuntimeFailure": {
+    "step": "preflight",
+    "error": "unrecognized configuration parameter \"lc_collate\"",
+    "fix": "Read locale from pg_database; corrected preflight and actual migration/test passed"
   },
-  "acceptance": {
-    "cleanDevelopmentMigration": "NOT_RUN",
-    "constraintsRejectInvalidData": "NOT_RUN",
-    "anonymousDatabaseAndHttpDenial": "NOT_RUN"
-  },
-  "localChecks": {
-    "biomeLint": { "status": "PASS", "processedFiles": 26 },
-    "nodeSyntax": "PASS",
-    "markdownLinks": { "status": "PASS", "checkedTargets": 96 },
-    "statusConsistency": "PASS: BLOKE; three acceptance items open",
-    "sqlHashConsistency": "PASS",
-    "secretPatternScan": { "status": "PASS", "reviewedFiles": 15, "scope": "Specified patterns only" },
-    "existingApplicationAndVersionFiles": "UNCHANGED",
-    "gitDiffCheck": "PASS"
-  },
-  "typecheckBuildBrowserTests": "NOT_RUN: application, TypeScript and dependencies unchanged",
-  "laterPhaseTestsT01ToT27": "NOT_RUN"
+  "notVerified": [
+    "Hosted Supabase project name/region/current version/ACL",
+    "Supabase Auth, JWT, PostgREST and anonymous HTTP API",
+    "T01-T27 full application flows, stock RPC atomicity/concurrency"
+  ],
+  "limits": "Local auth.users is only a minimal FK/test contract. UI is still the Phase 2 preview. Typecheck/build/lint were not rerun for unchanged application code."
 }

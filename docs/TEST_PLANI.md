@@ -2,7 +2,7 @@
 
 **Durum:** Aşağıdaki T01–T27 işlev kontrolleri henüz çalıştırılmadı. D Faz 2 iskelet kontrolleri ayrı kapsamda tamamlandı; [Faz 2 kaydı](devir/faz-2.md). Sonuçlar ilgili fazın devir kaydına gerçek gözlemle yazılacak.
 
-D Faz 3: [SQL kısıt/rol kontrolü](../supabase/tests/phase3-schema.sql) ve [anonim HTTP kontrolü](../scripts/check-db-anon.mjs) hazırlandı. Yetkili Supabase bağlantısı olmadığı için SQL çalıştırılmadı; HTTP betiği eksik URL ayarında ağ isteği yapmadan durdu. SQL/PL/pgSQL sözdizimi incelemesi DB kabulü veya T02/T03/T25 başarı kanıtı değildir. [Faz 3 gerçek kayıt](devir/faz-3.md). Uygulama uçtan uca testlerinin durumu değişmedi.
+D Faz 3, kullanıcının yerel öncelik kararıyla gerçek PostgreSQL 17.12 üzerinde tamamlandı: [SQL kısıt/rol kontrolündeki](../supabase/tests/phase3-schema.sql) **270 assertion** geçti; fixture ve geçici izinler geri alındı. Parolasız gerçek TCP isteği de reddedildi. [Yerel komutlar](LOCAL_GELISTIRME.md), [Faz 3 gerçek kayıt](devir/faz-3.md). Supabase Auth/JWT/PostgREST ve [anonim HTTP kontrolü](../scripts/check-db-anon.mjs) çalıştırılmadı. DB katmanındaki örtüşen kontroller, T02/T03/T25'in tam uygulama/sunucu akışlarını tamamlandı yapmaz. Mevcut iskeletin 16 ekran/boyut ve gezinme/klavye kontrolü ayrıca tekrar geçti.
 
 | Kimlik | Senaryo | Beklenen sonuç | Aşama / D fazı |
 |---|---|---|---|
@@ -40,4 +40,4 @@ Kritik iş kuralları otomatik testle desteklenir. Görsel/etkileşim kontroller
 
 Demo verisinde bir kaç ürün ve elle hesaplanabilir küçük hareket seti kullanılır. Analiz için 30 günlük sentetik geçmiş varsa sentetik olduğu açıkça belirtilir. Güvenlik ve stok kontrolleri geçmiyorsa faz tamamlandı sayılmaz.
 
-C'de yalnız test planı ve araç sürümleri doğrulandı. D2'de gerçek lint, tip kontrolü, build ve yerel açılış kontrolü; D3'te temiz geliştirme şemasına migration/kısıt kontrolü ayrıca yapılacaktır. Vitest ve Playwright tam sürümleri docs/TEKNOLOJILER.md içindedir. T07 gerçek eş zamanlı iki istekle, T02/T11/T25 doğrudan sunucu/DB sınırından denenir; yalnız form veya mock testi bu ölçütleri karşılamaz.
+C'de yalnız test planı ve araç sürümleri doğrulandı. D2'de gerçek lint, tip kontrolü, build ve yerel açılış kontrolü; D3'te gerçek yerel PostgreSQL üzerinde migration/kısıt/rol kontrolleri yapıldı. Vitest ve Playwright tam sürümleri docs/TEKNOLOJILER.md içindedir. T07 gerçek eş zamanlı iki istekle, T02/T11/T25 tam uygulama akışlarında doğrudan sunucu/DB sınırından ayrıca denenir; yalnız form veya mock testi bu ölçütleri karşılamaz.

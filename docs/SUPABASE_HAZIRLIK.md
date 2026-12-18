@@ -1,8 +1,12 @@
 # Supabase geliştirme ortamı hazırlığı
 
-Güncelleme: 18 Aralık 2026. C'nin 8 Aralık panel kanıtı aşağıda korunur. D Faz 3 migration dosyaları yerelde hazır; sunucuya uygulanmış değildir.
+Güncelleme: 18 Aralık 2026. Kullanıcı önce yerelde çalışmayı istedi. D Faz 3 migration'ı **yerel PostgreSQL 17.12** üzerinde uygulandı ve 270 SQL kontrolü geçti. Bulut Supabase projesine uygulanmadı. C'nin 8 Aralık panel kanıtı aşağıda korunur.
 
-## D Faz 3 araç bağlantısı — BLOKE
+## Güncel yerel geliştirme kararı
+
+Yerel adres `127.0.0.1:54329/stockmind_dev`; gerçek sürüm 17.12 / 170012, ICU tr-TR, SCRAM kimlik doğrulaması. Şema, izinler, RLS ve geri alınan fixture'lar gerçek DB'de doğrulandı. [Kurulum/çalıştırma](LOCAL_GELISTIRME.md), [kanıt](dogrulama/faz-3/local-database.json). Yerel `auth.users` yalnız FK/test sözleşmesidir; Supabase Auth hizmeti/JWT/HTTP API kurulmuş sayılmaz. Kullanıcının bulut ertelemesi yerel Faz 3'ü artık bloke etmez. Uzak proje adı/bölge/güncel sürüm/izin ve HTTP denetimi buluta geçişte yapılacaktır.
+
+## Önceki bulut bağlantısı denemeleri — tarihsel kayıt
 
 **Son karar (18 Aralık 2026): Kullanıcı “supabase şimdlik iptal ediyoruz” diyerek çalışmayı erteledi.** Supabase CLI'nin kendi akışıyla Chrome açıldı ve görünür giriş terminali de başlatıldı; başarılı CLI bağlantısı doğrulanmadan kullanıcı durdurdu. Açılan giriş süreci ve yardımcı terminal kapatıldı. Aşağıdaki ilk deneme kayıtları tarihsel olarak korunur. Kullanıcı yeniden istemedikçe yeni giriş/migration işlemi yapılmaz; proje veya yerel dosyalar silinmedi, teknoloji kararı değiştirilmedi.
 

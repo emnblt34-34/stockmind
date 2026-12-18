@@ -1,0 +1,167 @@
+{
+  "checkedAt": "2026-12-18T13:01:47.404Z",
+  "baseURL": "http://127.0.0.1:3000",
+  "browser": "159.0.4402.55",
+  "channel": "msedge",
+  "measurements": [
+    {
+      "path": "/",
+      "width": 1440,
+      "status": 200,
+      "viewport": 1440,
+      "contentWidth": 1440,
+      "language": "tr",
+      "interLoaded": true
+    },
+    {
+      "path": "/urunler",
+      "width": 1440,
+      "status": 200,
+      "viewport": 1440,
+      "contentWidth": 1440,
+      "language": "tr",
+      "interLoaded": true
+    },
+    {
+      "path": "/hareketler",
+      "width": 1440,
+      "status": 200,
+      "viewport": 1440,
+      "contentWidth": 1440,
+      "language": "tr",
+      "interLoaded": true
+    },
+    {
+      "path": "/analiz",
+      "width": 1440,
+      "status": 200,
+      "viewport": 1440,
+      "contentWidth": 1440,
+      "language": "tr",
+      "interLoaded": true
+    },
+    {
+      "path": "/",
+      "width": 768,
+      "status": 200,
+      "viewport": 768,
+      "contentWidth": 768,
+      "language": "tr",
+      "interLoaded": true
+    },
+    {
+      "path": "/urunler",
+      "width": 768,
+      "status": 200,
+      "viewport": 768,
+      "contentWidth": 768,
+      "language": "tr",
+      "interLoaded": true
+    },
+    {
+      "path": "/hareketler",
+      "width": 768,
+      "status": 200,
+      "viewport": 768,
+      "contentWidth": 768,
+      "language": "tr",
+      "interLoaded": true
+    },
+    {
+      "path": "/analiz",
+      "width": 768,
+      "status": 200,
+      "viewport": 768,
+      "contentWidth": 768,
+      "language": "tr",
+      "interLoaded": true
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "status": 200,
+      "viewport": 390,
+      "contentWidth": 390,
+      "language": "tr",
+      "interLoaded": true
+    },
+    {
+      "path": "/urunler",
+      "width": 390,
+      "status": 200,
+      "viewport": 390,
+      "contentWidth": 390,
+      "language": "tr",
+      "interLoaded": true
+    },
+    {
+      "path": "/hareketler",
+      "width": 390,
+      "status": 200,
+      "viewport": 390,
+      "contentWidth": 390,
+      "language": "tr",
+      "interLoaded": true
+    },
+    {
+      "path": "/analiz",
+      "width": 390,
+      "status": 200,
+      "viewport": 390,
+      "contentWidth": 390,
+      "language": "tr",
+      "interLoaded": true
+    },
+    {
+      "path": "/",
+      "width": 320,
+      "status": 200,
+      "viewport": 320,
+      "contentWidth": 320,
+      "language": "tr",
+      "interLoaded": true
+    },
+    {
+      "path": "/urunler",
+      "width": 320,
+      "status": 200,
+      "viewport": 320,
+      "contentWidth": 320,
+      "language": "tr",
+      "interLoaded": true
+    },
+    {
+      "path": "/hareketler",
+      "width": 320,
+      "status": 200,
+      "viewport": 320,
+      "contentWidth": 320,
+      "language": "tr",
+      "interLoaded": true
+    },
+    {
+      "path": "/analiz",
+      "width": 320,
+      "status": 200,
+      "viewport": 320,
+      "contentWidth": 320,
+      "language": "tr",
+      "interLoaded": true
+    }
+  ],
+  "checks": {
+    "desktopNavigation": true,
+    "currentPageMarker": true,
+    "keyboardSkipLink": true,
+    "visibleFocus": true,
+    "mobileKeyboardOpen": true,
+    "modalFocusContainment": true,
+    "escapeAndFocusReturn": true,
+    "mobileNavigationAndClose": true,
+    "resizeClosesModal": true,
+    "notFoundAndReturn": true
+  },
+  "errors": [],
+  "externalRequests": [],
+  "limits": "Shell only. No auth, database, stock, analysis, CSV, screen-reader or full accessibility tests. Loading/error boundaries were not forced."
+}

@@ -4,8 +4,10 @@ begin read only;
 select current_database() as database_name, current_user as database_role,
   current_setting('server_version') as postgres_version,
   current_setting('server_version_num') as postgres_version_num,
-  current_setting('lc_collate') as lc_collate,
-  current_setting('lc_ctype') as lc_ctype;
+  d.datcollate as lc_collate, d.datctype as lc_ctype,
+  d.datlocprovider as locale_provider,
+  coalesce(to_jsonb(d)->>'datlocale', to_jsonb(d)->>'daticulocale') as provider_locale
+from pg_database d where d.datname = current_database();
 
 select n.nspname as schema_name, c.relname as table_name,
   pg_get_userbyid(c.relowner) as owner, c.relrowsecurity as rls_enabled,

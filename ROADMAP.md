@@ -9,7 +9,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 | A | [Proje dosyası, künye ve GitHub](asamalar/A.md) | Hazırlık; faz değil | TAMAMLANDI |
 | B | [Proje makalesi ve kapsam](asamalar/B.md) | Hazırlık; faz değil | TAMAMLANDI (belge); öğrenci anlatımı bekliyor |
 | C | [Yol haritası, sürümler ve AI kuralları](asamalar/C.md) | Hazırlık; faz değil | TAMAMLANDI |
-| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | DEVAM_EDIYOR; Faz 1–2 TAMAMLANDI, Faz 3 BLOKE |
+| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | DEVAM_EDIYOR; Faz 1–3 TAMAMLANDI |
 | E | [Üretim ortamına hazırlık](asamalar/E.md) | D sonrasında; faz değil | PLANLANDI |
 | F | [Canlı yayın ve final teslim](asamalar/F.md) | E sonrasında; faz değil | PLANLANDI |
 
@@ -19,7 +19,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 |---|---|---|---|
 | 1 | [Stitch tasarımı ve kullanıcı akışları](roadmap/faz-1.md) | D | TAMAMLANDI |
 | 2 | [Yerelde çalışan uygulama iskeleti](roadmap/faz-2.md) | D | TAMAMLANDI |
-| 3 | [Veritabanı modeli ve migration](roadmap/faz-3.md) | D | BLOKE — Supabase kullanıcı isteğiyle ertelendi; gerçek DB kabulü eksik |
+| 3 | [Veritabanı modeli ve migration](roadmap/faz-3.md) | D | TAMAMLANDI — gerçek yerel PostgreSQL 17.12 |
 | 4 | [Giriş ve erişim denetimi](roadmap/faz-4.md) | D | PLANLANDI |
 | 5 | [Kategori yönetimi](roadmap/faz-5.md) | D | PLANLANDI |
 | 6 | [Ürün yönetimi](roadmap/faz-6.md) | D | PLANLANDI |
@@ -35,7 +35,9 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 
 ## Çalışma sırası
 
-Son karar (18 Aralık 2026): Kullanıcı Supabase çalışmasını şimdilik erteledi. CLI giriş akışıyla Chrome ve kullanıcı terminali açıldı, fakat başarılı bağlantı doğrulanmadan giriş süreci kullanıcı talebiyle kapatıldı. Hazır Faz 3 dosyaları korunur; kullanıcı yeniden devam etmek istediğinde aynı faz sürdürülür. Faz 4 başlatılmaz. Aşağıdaki ilk hazırlık kayıtları bu karardan önceki durumu anlatır.
+Güncel karar / sonuç (18 Aralık 2026): Önce yerel geliştirme, bulut daha sonra. Yerel PostgreSQL 17.12 üzerinde migration, 270 gerçek SQL assertion, geri alma, erişim reddi ve yeniden başlatma doğrulandı; Faz 3 yerel kapsamda TAMAMLANDI. Arayüzün 16 ekran/boyut kontrolü de geçti. [Yerel ortam](docs/LOCAL_GELISTIRME.md), [Faz 3 devir](docs/devir/faz-3.md). Sonraki iş yeni sohbette Faz 4; aşağıdaki ilk engel/erteleme kayıtları tarihseldir.
+
+Önceki karar (18 Aralık 2026): Kullanıcı Supabase çalışmasını şimdilik erteledi. CLI giriş akışıyla Chrome ve kullanıcı terminali açıldı, fakat başarılı bağlantı doğrulanmadan giriş süreci kullanıcı talebiyle kapatıldı. Hazır Faz 3 dosyaları korunur; kullanıcı yeniden devam etmek istediğinde aynı faz sürdürülür. Faz 4 başlatılmaz. Aşağıdaki ilk hazırlık kayıtları bu karardan önceki durumu anlatır.
 
 15 Aralık 2026 Faz 1 tamamlandı: A/B/C ön koşulları doğrulandı. İlk Stitch erişim engeli kullanıcı ZIP'iyle giderildi; 12 HTML, gerçek tasarım sistemi belgesi, altı temel ekran/akış, 19 PNG ve masaüstü/dar ekran incelemesi kaydedildi. [Devir](docs/devir/faz-1.md), [tasarım kayıtları](docs/tasarim/README.md). O kapanışta Faz 2–15 başlatılmamıştı.
 
@@ -64,7 +66,7 @@ Ayrıntılar: [Kalite ilkeleri](docs/KALITE_ILKELERI.md). Güvenlik ve temel iş
 |---|---|
 | 1 | Altı ekran/akış, masaüstü/dar ekran, ortak tasarım ve gerçek Stitch çıktıları |
 | 2 | Tam sürüm/gerçek kilit, Biome lint, TypeScript typecheck, Next build ve yerel açılış |
-| 3 | Doğru geliştirme projesi; migration, kısıt ve başlangıç erişim reddi |
+| 3 | Doğru yerel geliştirme DB'si; migration, kısıt ve DB rol/bağlantı reddi. Bulut proje/HTTP doğrulaması geçişte ayrıca. |
 | 4 | T01–T02: yönetici giriş/çıkış ve doğrudan yetkisiz isteklerin reddi |
 | 5 | T24: kategori doğrulaması ve ürün ilişkisini koruyan silme |
 | 6 | T03–T04 ve arşivleme/geçmiş koruma |

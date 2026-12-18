@@ -1,0 +1,61 @@
+# Yerelde geliştirme
+
+18 Aralık 2026 kullanıcı kararı: önce uygulama yerelde çalışacak; bulut sunucusu ve Supabase hesap bağlantısı sonraya bırakıldı. D Faz 3, gerçek yerel PostgreSQL üzerinde tamamlandı. İnternete yayın yapılmadı.
+
+## Çalışan ortam
+
+| Bileşen | Adres / gerçek durum |
+|---|---|
+| Next.js | http://127.0.0.1:3000 — dört önizleme sayfası açık; 16 ekran/boyut kontrolü geçti |
+| PostgreSQL | `127.0.0.1:54329`, DB `stockmind_dev`, sürüm **17.12 / 170012** |
+| Dil / zaman | UTF-8, ICU `tr-TR`, Europe/Istanbul; Türkçe büyük/küçük harf kontrolü geçti |
+| Migration | `20261218000000_initial_inventory.sql` uygulandı; tekrar çağrıda aynı SHA-256 ile atlandı |
+| DB kontrolleri | **270** SQL kontrolü geçti; beş veri tablosu rollback sonrasında boş |
+| Erişim | İş tablolarında RLS açık, politika yok; anon/authenticated/service_role tablo/işlev yetkileri kapalı. Parolasız TCP bağlantısı reddedildi. |
+
+Arayüz henüz ürün kaydetme, stok işlemi veya giriş sağlamaz. Bu işlevler sıradaki ilgili D fazlarında yerelde geliştirilecek. Yerel DB'nin çalışması uygulamanın bütün iş akışlarının tamamlandığı anlamına gelmez.
+
+## Başlatma ve kontrol
+
+Proje kökünde PowerShell:
+
+```powershell
+. .\scripts\use-node.ps1
+.\scripts\local-db.ps1 -Action Start
+.\scripts\local-db.ps1 -Action Migrate
+npm run dev
+```
+
+3000 portundaki mevcut StockMind sunucusu açıksa yeniden `npm run dev` başlatmak gerekmez. Uygulama [yerel adresten](http://127.0.0.1:3000) açılır. Yeni bilgisayarda Node bağımlılıkları için mevcut kilitle `npm ci` gerekir. İlk PostgreSQL arşiv indirmesi internet gerektirir; kurulumdan sonra DB çalışması Supabase hesabı gerektirmez.
+
+```powershell
+.\scripts\local-db.ps1 -Action Test
+.\scripts\local-db.ps1 -Action TestAnonymous
+.\scripts\local-db.ps1 -Action Inspect
+.\scripts\local-db.ps1 -Action Status
+.\scripts\local-db.ps1 -Action Stop
+```
+
+`Test` yalnız boş iş tablolarında çalışır, sentetik kullanıcı/kategori/ürün/hareket ve geçici grant'leri geri alır. Dolu DB'yi sıfırlamaz. `TestAnonymous`, parola ve pgpass dosyası kullanmadan gerçek yerel TCP bağlantısının reddini dener. `Inspect`, sır ve kullanıcı verisi içermeyen metaveriyi kaydeder. Çıktılar Git dışında `test-results/faz-3/` altındadır; incelenmiş bu çalışmanın kanıtları [Faz 3 doğrulama dizinindedir](dogrulama/faz-3/sonuclar.json).
+
+DB durdurulup yeniden başlatıldı; migration geçmişi korundu ve yeniden `Migrate` çağrısı uygulanmış dosyayı doğru biçimde atladı. Var olan migration'ın içeriği değişirse SHA-256 uyuşmazlığıyla durur; yeni değişiklik yeni migration olmalıdır. Bootstrap/iş şeması ve migration kaydı transaction'larla kurulur.
+
+`.gitattributes` SQL dosyalarında LF satır sonunu sabitler; Windows Git'in CRLF dönüşümü migration hash'ini değiştirmez.
+
+## Dosyalar ve kimlik bilgileri
+
+- [use-postgres.ps1](../scripts/use-postgres.ps1): resmî EDB ZIP'inin SHA-256 değerini doğrular; yalnız `bin`, `lib`, `share` dosyalarını kullanıcı araç klasörüne çıkarır. Sürüm 17.12; EDB Windows paket revizyonu 4'tür. Windows servisi veya sistem PATH değişikliği yoktur.
+- [local-db.ps1](../scripts/local-db.ps1): yalnız loopback adresinde 54329 portu, işaretlenmiş `stockmind_dev` ortamı ve beklenen 17.12 sürümüyle çalışır. Var olan işaretsiz DB'ye migration uygulamaz; veri silme/reset komutu içermez.
+- Araçlar `%LOCALAPPDATA%\StockMind\tools\postgresql-17.12-4`; veriler `%LOCALAPPDATA%\StockMind\postgresql-17.12\data` içindedir. Git deposunun dışındadır.
+- Yönetim parolası rastgele üretilir; kullanıcıya özel dizin izinleri ve Windows DPAPI ile korunmuş `admin.clixml` kullanılır. Parola sohbete, Git'e, komut argümanına veya uygulama ortamına yazılmaz. initdb için kısa süreli parola dosyası işlem sonunda kaldırıldı. Sunucu `scram-sha-256` kullanır; `trust` kapalıdır.
+- Bu yönetim hesabı uygulama kullanıcısı değildir. D4 ve sonraki veri erişimi bu admin parolası veya bypass rolüyle kullanıcıya açılmamalıdır.
+
+## Yerel Auth sınırı ve buluta geçiş
+
+[local/bootstrap.sql](../supabase/local/bootstrap.sql), gerçek PostgreSQL rollerini ve migration'ın FK'si için minimal `auth.users(id, aud, role, email)` sözleşmesini oluşturur. **Bu bir Supabase Auth hizmeti değildir:** parola girişi, JWT üretimi, oturum veya PostgREST sağlamaz. Gerçek kullanıcı hesabı/öğrenci bilgisi eklenmedi. D4 erişim akışı ayrıca uygulanıp doğrulanmalıdır.
+
+Yerel bootstrap migration dizininin dışında tutulur; buluta uygulanmaz. İş tablolarını oluşturan migration değişmeden korundu. Yerel migration geçmişi `stockmind_local.migrations` içindedir; Supabase'in uzak migration kaydı gibi sunulmaz. Uygulamaya Docker, ORM veya yeni npm paketi eklenmedi.
+
+Buluta geçerken gerçek Supabase proje referansı/adı/bölgesi/sürümü, mevcut şema, gerçek Auth yapısı, tablo/işlev izinleri, locale davranışı ve anonim HTTP erişimi ayrıca doğrulanacak. Yereldeki 270 kontrol buluttaki sonucu garanti etmez. Özellikle kategori `lower(name)` karşılaştırmasının Türkçe locale davranışı hedefte karşılaştırılmalıdır. [Supabase hazırlık kaydı](SUPABASE_HAZIRLIK.md).
+
+Kaynaklar: [PostgreSQL Windows dağıtımı](https://www.postgresql.org/download/windows/), [EDB ZIP ve checksum](https://www.enterprisedb.com/download-postgresql-binaries), [initdb/ICU ve kimlik doğrulama](https://www.postgresql.org/docs/17/app-initdb.html). 18 Aralık 2026'da incelendi.
