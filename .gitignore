@@ -12,6 +12,7 @@ test-results/
 .vercel/
 .turbo/
 *.tsbuildinfo
+next-env.d.ts
 *.pem
 *.key
 supabase/.temp/

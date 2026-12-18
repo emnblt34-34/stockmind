@@ -1,6 +1,6 @@
 # Anlamlı doğrulama planı
 
-**Durum:** Yalnız plan. Aşağıdaki kontroller henüz çalıştırılmadı. Sonuçlar ilgili fazın devir kaydına gerçek gözlemle yazılacak.
+**Durum:** Aşağıdaki T01–T27 işlev kontrolleri henüz çalıştırılmadı. D Faz 2 iskelet kontrolleri ayrı kapsamda tamamlandı; [Faz 2 kaydı](devir/faz-2.md). Sonuçlar ilgili fazın devir kaydına gerçek gözlemle yazılacak.
 
 | Kimlik | Senaryo | Beklenen sonuç | Aşama / D fazı |
 |---|---|---|---|

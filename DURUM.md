@@ -1,18 +1,18 @@
 # Güncel proje durumu
 
-- Güncelleme: 15 Aralık 2026.
-- Son yapılan iş: D Faz 1 tamamlandı. Kullanıcının Stitch ZIP'indeki 12 HTML ve tasarım sistemi belgesi incelendi; altı temel ekran/akış seçildi, tasarım düzeltmeleri yapıldı, 19 PNG ve tarayıcı kontrol sonuçları kaydedildi. Ayrıntılar docs/devir/faz-1.md içindedir.
-- Aktif ana aşama: D — DEVAM_EDIYOR; Faz 1 teknik olarak TAMAMLANDI.
-- Aktif D faz numarası: 1 — TAMAMLANDI; Faz 2 henüz başlamadı.
-- Teknik olarak tamamlanan D fazı: 1.
-- Sonraki iş: Yeni sohbette D Faz 2 — Yerelde çalışan uygulama iskeleti; prompts/faz-2-baslat.txt.
+- Güncelleme: 18 Aralık 2026.
+- Son yapılan iş: D Faz 2 tamamlandı. C ile aynı 16 tam paket sürümüyle Next.js iskeleti, gerçek npm kilidi, ortak bileşenler ve dört önizleme sayfası kuruldu. Lint, typecheck, build, temiz npm ci ve 16 sayfa/boyut tarayıcı kontrolü geçti. Ayrıntılar docs/devir/faz-2.md içindedir.
+- Aktif ana aşama: D — DEVAM_EDIYOR; Faz 2 teknik olarak TAMAMLANDI.
+- Aktif D faz numarası: 2 — TAMAMLANDI; Faz 3 henüz başlamadı.
+- Teknik olarak tamamlanan D fazları: 1, 2.
+- Sonraki iş: Yeni sohbette D Faz 3 — Veritabanı modeli ve migration; prompts/faz-3-baslat.txt.
 - GitHub hesabı: Kullanıcının verdiği emnblt34-34.
 - GitHub görünürlüğü: emnblt34-34/stockmind herkese açık (public). Başlangıçtaki private tercih, kullanıcının 8 Aralık 2026 tarihli açık talebiyle değiştirildi.
 - Gerçek depo URL'si / ilk commit: https://github.com/emnblt34-34/stockmind — 883a6f93369d6a33da4149fdec9c0a5da2d1c705; main dalına push ve uzak dosya ağacı doğrulandı. Kapanış kaydı sonraki dokümantasyon commit'inde tutulur.
 - B içerik commit'i: cb1246b6fed7f5591c7135bd5f6b80de50864498; makale ve mimari kaynak kaydı main dalına gönderildi, uzak commit doğrulandı. B kapanış kayıtları ayrı dokümantasyon commit'inde tutulur.
 - C hazırlık commit'i: bb96839322fee4fe4be303aad446961ee2f372af; 26 dosyadaki sürüm/yol haritası/kalite hazırlığı main dalına gönderildi, yerel ve uzak commit eşleşti. Daha sonra alınan Supabase sorgu kanıtı ve kapanış kaydı ayrı dokümantasyon commit'inde tutulur.
 - D Faz 1 içerik commit'i: 4d531dbc8e77c72ce7b37d196accc63daddcaa1b; 44 dosyalık tasarım/kanıt kaydı main dalına gönderildi, uzak kimlik doğrulandı. Bu gönderim bilgisi ayrı kapanış commit'inde tutulur.
-- Yerel uygulama / canlı demo: Henüz oluşturulmadı.
+- Yerel uygulama: http://127.0.0.1:3000 üzerinde açılışı doğrulandı; yeniden başlatma README.md içinde. Canlı demo henüz oluşturulmadı.
 - Kesin teknoloji sürümleri: Node 24.23.0 / npm 11.21.3, Next 16.5.1, React 19.3.1, TypeScript 6.0.3, Tailwind 4.3.5, PostgreSQL 17.12; tam liste docs/TEKNOLOJILER.md.
 - Takvim: D'nin 15 fazı aynı derste ayrı sohbetlerle sırayla yürütülmek isteniyor; ders süresi ve final tarihi bilinmiyor.
 
@@ -21,7 +21,7 @@
 | A | TAMAMLANDI | INCELENMEDI |
 | B | TAMAMLANDI (belge); öğrenci anlatımı bekliyor | INCELENMEDI |
 | C | TAMAMLANDI | INCELENMEDI |
-| D (Faz 1-15) | DEVAM_EDIYOR; Faz 1 TAMAMLANDI, Faz 2–15 PLANLANDI | INCELENMEDI |
+| D (Faz 1-15) | DEVAM_EDIYOR; Faz 1–2 TAMAMLANDI, Faz 3–15 PLANLANDI | INCELENMEDI |
 | E | PLANLANDI | INCELENMEDI |
 | F | PLANLANDI | INCELENMEDI |
 
@@ -50,4 +50,4 @@ C teslim kaydı (11 Aralık 2026): StockMind_C_Bolumu_Teslim.zip, İndirilenler 
 
 Depo görünürlük kaydı (8 Aralık 2026): Codex, Git/GitHub CLI ve Python kullanıldı. Uzak depo emnblt34-34/stockmind, başlangıç görünürlüğü PRIVATE ve yetki ADMIN olarak doğrulandı. Git geçmişindeki 121 dosya nesnesinde denetlenen token, özel anahtar, parolalı bağlantı, oturum bağlantısı ve JWT örüntüleri bulunmadı; GitHub Actions çalışması yoktu. Kullanıcının talebiyle görünürlük PUBLIC yapıldı. GitHub CLI PUBLIC, kimlik doğrulamasız API isteği HTTP 200 / private=false döndürdü. README.md, 00_BASLA.md, docs/DAGITIM.md ve bu dosya güncellendi; görünürlük değişikliği GitHub ayarıdır, belge değişiklikleri ayrı Git commit'iyle kaydedilir. Önceki aşama devirlerindeki private ifadeleri o tarihteki durumu anlatır.
 
-D Faz 1 teknik olarak tamamlandı; [Faz 1 devir kaydı](docs/devir/faz-1.md) gerçek kontrolleri ve sınırları içerir. prompts/faz-2-baslat.txt dosyasının tam içeriğiyle D Faz 2 yalnız yeni sohbette başlatılır. Önceki C teslim kaydı tarihsel olarak korunur.
+D Faz 2 teknik olarak tamamlandı; [Faz 2 devir kaydı](docs/devir/faz-2.md) gerçek kontrolleri ve sınırları içerir. prompts/faz-3-baslat.txt dosyasının tam içeriğiyle D Faz 3 yalnız yeni sohbette başlatılır. Önceki C/Faz 1 kayıtları tarihsel olarak korunur. Faz 2'yi engelleyen teknik konu yok; Supabase araç bağlantısı, DB/RLS, oturum ve stok işlemleri ilgili sonraki fazlarda yapılacak. T01–T27 başarılı işaretlenmedi.

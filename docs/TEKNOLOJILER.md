@@ -14,8 +14,8 @@ Bu seçim bir mühendislik önerisidir. Web uygulaması; arayüz, veri modeli ve
 |---|---|---|
 | Başlangıçtaki yerel Node / npm | 24.20.0 / 11.19.0 | Komutlarla gözlendi; sistem geneli değiştirilmedi. |
 | Seçilen geliştirme Node / npm | **24.23.0 / 11.21.3** | Resmî Node dağıtımından geçici taşınabilir Windows paketi indirildi; SHA-256 doğrulandı ve iki sürüm çalıştırılarak gözlendi. |
-| Hedef Vercel Node | **24.x** | Desteklenen ana sürüm. D Faz 2'de engines.node ve E'de Vercel ayarı 24.x olacak; platform küçük/yama sürümlerini yönetir. |
-| Paket yöneticisi | **npm 11.21.3** | D Faz 2'de packageManager npm@11.21.3 ve tek gerçek package-lock.json kullanılacak. |
+| Hedef Vercel Node | **24.x** | D Faz 2'de engines.node 24.x yapıldı. E'de Vercel ayarı doğrulanacak; platform küçük/yama sürümlerini yönetir. |
+| Paket yöneticisi | **npm 11.21.3** | D Faz 2'de packageManager npm@11.21.3 ve tek gerçek package-lock.json oluşturuldu. |
 | Supabase CLI | **3.5.0** | npx ile tam sürüm seçilerek yardım ve giriş komutları çalıştırıldı; aynı sürümle proje/migration işlemleri yapılacak. |
 
 Node 24 LTS ve Vercel 24.x desteği resmî belgelerde doğrulandı. Önceki Node 26 adayı yerine, yerel ortamla aynı ana sürümdeki güncel Node 24 yaması seçildi. [Node sürümleri](https://nodejs.org/en/about/previous-releases), [Node dağıtım kaydı](https://nodejs.org/dist/index.json), [Vercel Node desteği](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions).
@@ -24,7 +24,7 @@ Node 24 LTS ve Vercel 24.x desteği resmî belgelerde doğrulandı. Önceki Node
 
 ## Uygulama ve geliştirme paketleri
 
-Tüm satırlar 8 Aralık 2026'da doğrulanan tam kararlı sürümlerdir; latest, ^, ~, canary veya beta seçimi kullanılmaz. Bunlar **kurulum için seçilen sürümlerdir**; uygulamanın kurulmuş bağımlılıkları değildir. Kaynaklar yayımlayan ekibin npm kayıtlarıdır.
+Tüm satırlar 8 Aralık 2026'da doğrulanan tam kararlı sürümlerdir; latest, ^, ~, canary veya beta seçimi kullanılmaz. C'de kurulum için seçilen bu 16 sürüm, D Faz 2'de gerçek uygulamaya kuruldu. Kaynaklar yayımlayan ekibin npm kayıtlarıdır.
 
 | Paket | Tam sürüm | Kullanım / gerekçe | Kaynak |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Tüm satırlar 8 Aralık 2026'da doğrulanan tam kararlı sürümlerdir; latest,
 
 İlk aday eslint-config-next 16.5.1, TypeScript için <6.1.0 ister; güncel TypeScript 7.0.2 bu aralıkta değildir. ESLint 10.16.0 ile denenen aynı yapı, alt bağımlılık eslint-plugin-import 2.32.0 en fazla ESLint 9 kabul ettiği için sıkı npm çözümlemesinde reddedildi. Uyumlu ESLint 9.39.5 ise resmî olarak destek sonundadır. Bu nedenle **Biome 2.6.10** seçildi; eski ESLint zinciri pakete alınmayacak.
 
-Next.js kurulum belgesi Biome seçeneğini destekler. Tip kontrolü ayrıca TypeScript ile yapılır. next build lint çalıştırmış sayılmaz; D Faz 2'de lint (Biome), typecheck (tsc) ve build ayrı komutlar olacaktır. [Next.js lint kurulumu](https://nextjs.org/docs/app/getting-started/installation), [ESLint destek durumu](https://eslint.org/version-support/), [Biome kurulumu](https://biomejs.dev/installation/quick-start/).
+Next.js kurulum belgesi Biome seçeneğini destekler. Tip kontrolü ayrıca TypeScript ile yapılır. next build lint çalıştırmış sayılmaz; D Faz 2'de lint (Biome), typecheck (Next tip üretimi + tsc) ve build ayrı komutlarla geçti. [Next.js lint kurulumu](https://nextjs.org/docs/app/getting-started/installation), [ESLint destek durumu](https://eslint.org/version-support/), [Biome kurulumu](https://biomejs.dev/installation/quick-start/).
 
 ## Gerçek uyumluluk kontrolü ve sınırı
 
@@ -64,7 +64,7 @@ npm audit --json
 
 İlk komut bağımlılık ve engine aralıklarını çözümledi; yaşam döngüsü betikleri veya uygulama kurulumu çalıştırılmadı. İkinci komut geçici ağacın 183 bağımlılık kaydı için 0 bilinen açık bildirdi. Bu sonuç güvenlik garantisi veya çalışma zamanı testi değildir. Tam sürüm, bağımlılık aralığı, Node dosya özeti ve denetim özeti [C sürüm kanıtındadır](dogrulama/asama-C-surumler.json).
 
-Geçici çözümleme kilidi **projenin kilit dosyası değildir** ve depoya taşınmadı. Proje kökünde henüz package.json, package-lock.json veya node_modules yok. Gerçek kilit D Faz 2'de kurulumla üretilip Git'e eklenir; sonrasında npm ci kullanılır. Yeni bulgu veya uyumsuzluk çıkarsa karar ve kilit birlikte güncellenir. --force veya --legacy-peer-deps ile uyumsuzluk gizlenmez.
+Geçici çözümleme kilidi **projenin kilit dosyası değildir** ve depoya taşınmadı. C kapanışında kökte package.json, package-lock.json veya node_modules yoktu. D Faz 2'de gerçek kurulumla yeni kilit üretildi; temiz tekrar kurulum npm ci ile doğrulandı. Sonraki kurulumlarda npm ci kullanılır. Yeni bulgu veya uyumsuzluk çıkarsa karar ve kilit birlikte güncellenir. --force veya --legacy-peer-deps ile uyumsuzluk gizlenmez.
 
 ## Supabase ve PostgreSQL
 
@@ -90,3 +90,11 @@ Codex kodlama desteği, Stitch D Faz 1 tasarımı için kullanılacak. Claude Op
 - Analiz modülü: saf ve örnek verilerle test edilebilir hesaplamalar.
 
 Karmaşıklık gerektirmeyen yerde sınıf üretmek OOP kalitesi sayılmaz. Tek sorumluluk, açık veri tipleri ve sınırları belli modüller esas alınır.
+
+## D Faz 2 gerçek kurulum sonucu — 18 Aralık 2026
+
+C sürümleri değiştirilmedi. Node 24.23.0 / npm 11.21.3 etkin süreçte; .nvmrc, engines.node 24.x ve packageManager npm@11.21.3 eşleşti. Windows x64 Node arşivi C'deki SHA-256 ile yeniden doğrulandı. Sistem varsayılanı 24.20.0 / 11.19.0 kaldı; kullanıcıya ait taşınabilir ortam ve oturum etkinleştirme betiği README'de.
+
+16 doğrudan paketin C kaydı, manifest, yeni kilit ve node_modules sürümleri birebir aynı: [karşılaştırma](dogrulama/faz-2-surumler.json). npm install ve npm ci, engine-strict/strict-peer-deps açıkken geçti; --force/--legacy-peer-deps kullanılmadı. Kurulum denetimi 0 bilinen açık bildirdi; bu sonuç güvenlik garantisi değildir. Biome lint, bağımsız TypeScript kontrolü ve Next build geçti; uygulama, tarayıcı ve sınırlar [Faz 2 devrinde](devir/faz-2.md).
+
+Bu oturumda [Next kurulum belgesi](https://nextjs.org/docs/app/getting-started/installation), [Biome yapılandırması](https://biomejs.dev/reference/configuration/) ve [Vercel Node desteği](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions) incelendi. Vercel 24.x desteği sürüyor; platform yama sürümünü yönetir. Yayın/hesap ayarı bu fazda yapılmadı. Biome 2.6.10'da önerilen kurallar `preset: recommended` ile seçildi. Next'in AGENTS.md üretimi ve yükseltme yönlendirmesi proje kurallarını/sabit sürümleri korumak için kapatıldı.

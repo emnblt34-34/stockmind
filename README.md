@@ -23,7 +23,7 @@ Kişisel ve ders künye alanlarını kullanıcı kendisi dolduracaktır. Eksik a
 
 ## Şu anki durum
 
-A/B/C teknik hazırlıkları tamamlandı. C'nin 15 faz/prompt denetimi, tam paket kararları ve kalite kuralları hazır; Supabase geliştirme projesi ve PostgreSQL 17.12 kullanıcının yetkili panelindeki sorgu çıktısıyla doğrulandı. Gerçek Git kayıtları devir dosyalarındadır. Öğrencinin kendi anlatımı ve danışman değerlendirmesi bekliyor. Künye alanlarını kullanıcı dolduracak; öğretmen herkese açık depo bağlantısından dosyaları görüntüleyebilir. D geliştirmesi, uygulama kurulumu/testi ve canlı yayın henüz yapılmadı. Güncel durum: [DURUM.md](DURUM.md).
+A/B/C teknik hazırlıkları ve D Faz 1–2 tamamlandı. Stitch tasarımına dayalı uygulama iskeleti yerelde açılıyor; dört sayfa, ortak gezinme, mobil menü ve boş durumlar mevcut. Lint, tip kontrolü, build ve sınırlı tarayıcı kontrolleri gerçek uygulamada çalıştırıldı. Ürün/stok işlemleri, oturum, veritabanı bağlantısı ve canlı yayın henüz uygulanmadı. Öğrencinin kendi anlatımı ve danışman değerlendirmesi bekliyor. Künye alanlarını kullanıcı dolduracak. Güncel durum: [DURUM.md](DURUM.md); kapsam ve kanıt: [Faz 2 devir kaydı](docs/devir/faz-2.md).
 
 ## Ürün kapsamı
 
@@ -49,9 +49,46 @@ A/B/C hazırlık, E üretim hazırlığı ve F canlı teslim aşamasıdır; bunl
 
 ## Kurulum ve doğrulama
 
-Uygulama iskeleti D'nin 2. fazında oluşturulacağı için henüz çalıştırılabilir kurulum veya test komutu yoktur. O fazda gerçekten denenmiş komutlar, ortam değişkeni adları ve kilit dosyası buraya eklenecektir.
+18 Aralık 2026'da Windows PowerShell üzerinde Node **24.23.0 / npm 11.21.3** ile doğrulandı. Sistem varsayılanı 24.20.0 / 11.19.0 değiştirilmedi. Her yeni PowerShell oturumunda proje kökünden:
 
-C'de bağımlılıklar depo dışındaki geçici dizinde Node 24.23.0 / npm 11.21.3 ile çözümlendi; npm audit 0 bilinen açık bildirdi. Bu kontrol uygulama kurulumu değildir. [.nvmrc](.nvmrc) hedef sürümü, [.npmrc](.npmrc) tam sürüm/engine politikasını kaydeder. Makinenin varsayılan Node/npm sürümü henüz 24.20.0 / 11.19.0; D Faz 2'de hedef sürüm etkinleştirilecektir.
+```powershell
+. .\scripts\use-node.ps1
+node --version
+npm --version
+npm ci
+npm run dev
+```
+
+[use-node.ps1](scripts/use-node.ps1), resmî Node Windows x64 arşivini kullanıcıya ait `%LOCALAPPDATA%\StockMind\tools` dizinine indirir, C kaydındaki SHA-256 ile doğrular ve yalnız açık PowerShell oturumunun PATH değerini değiştirir. İlk indirme ağ erişimi gerektirir. `.nvmrc` tek başına etkin Node sürümünü değiştirmez.
+
+Yerel adres: **http://127.0.0.1:3000**. Durdurma: `Ctrl+C`. `/`, `/urunler`, `/hareketler`, `/analiz` önizleme sayfalarıdır. Gösterilen `—` değerleri gerçek stok sayısı değildir.
+
+İlk gerçek kilit `npm install --no-fund` ile bu fazda üretildi; temiz tekrar kurulum `npm ci --no-fund` ile geçti. Sonraki kurulumlarda `npm ci` kullanılır. Tüm 16 doğrudan paket C ile aynı tam sürümdedir; [gerçek sürüm karşılaştırması](docs/dogrulama/faz-2-surumler.json). `engines.node` Vercel kararıyla **24.x**, `packageManager` **npm@11.21.3**. Dağıtım yapılmadı.
+
+Ayrı ayrı çalıştırılıp geçen kontroller:
+
+```powershell
+npm run lint
+npm run typecheck
+npm run build
+npm run check:versions
+```
+
+`lint` Biome kod/biçim kontrolüdür; `typecheck` temiz kurulumda Next rota tiplerini üretir ve `tsc --noEmit` çalıştırır. Build bu kontrollerin yerine geçmez. `npm run format` uygulama kodunu ve yapılandırmasını düzenler; tarihsel Stitch HTML'leri lint/format kapsamına alınmaz. `next-env.d.ts`, `.next` ve `node_modules` üretilen yerel dosyalardır, Git'e eklenmez.
+
+Geliştirme sunucusu açıkken, ikinci PowerShell oturumunda mevcut Edge ile gerçekten çalıştırılan kontrol:
+
+```powershell
+. .\scripts\use-node.ps1
+$env:PLAYWRIGHT_CHANNEL = 'msedge'
+npm run check:shell
+```
+
+Bu kontrol 16 sayfa/boyut birleşimini, gezinmeyi, Inter yüklemesini, klavye odağını, mobil menüyü ve 404 dönüşünü dener. Sonuç ve PNG'ler Git dışında `test-results/faz-2/` içine yazılır; bu fazın incelenmiş kanıtları [doğrulama dizininde](docs/dogrulama/faz-2/sonuclar.json) saklanır. İş kuralı, DB/RLS, oturum veya tam erişilebilirlik testi değildir. Vitest kurulu; henüz saf hesap/iş kuralı testi yok.
+
+İskelet `.env.local` olmadan çalışır. [.env.example](.env.example) yalnız boş `NEXT_PUBLIC_SUPABASE_URL` ve `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` alanlarını içerir; bağlantı ilgili fazda kurulacak. Gerçek değerler yalnız Git dışında `.env.local` içine yazılır. Service-role/secret anahtarı `NEXT_PUBLIC_` değişkenlerine konmaz. Faz 2 Supabase'e istek göndermez.
+
+Sayfa/rota kodları `src/app`, ortak çerçeve `src/components/layout`, temel görünüm bileşenleri `src/components/ui` içindedir. İş kuralları, veri erişimi ve analiz henüz uygulanmadı; sonraki fazlarda sayfa bileşenlerine gömülmeden ayrı modüllere eklenecek. Inter ve Source Code Pro `next/font` ile derleme sırasında alınır ve uygulama tarafından sunulur; tarayıcıda font/CDN isteği gözlenmedi. İlk derlemede font kaynağına ağ erişimi gerekebilir.
 
 ## Yapay zekâ kullanımı
 
