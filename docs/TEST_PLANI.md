@@ -34,6 +34,10 @@ D Faz 3, kullanıcının yerel öncelik kararıyla gerçek PostgreSQL 17.12 üze
 | T26 | 30 günde 90 normal çıkış, stok 40, tedarik7/güvenlik3 | max(0, ceil(30−40)) = 0; negatif sipariş önerilmez | D12 |
 | T27 | Bugünkü çıkış, işlemsiz gün ve izleme başlangıcı sınırı | Bugün hariç son 30 tamamlanmış Europe/Istanbul günü kullanılır; payda 30, kısa geçmişte veri yetersiz | D12 |
 
+D4–D15 boyunca uygulama yerel PostgreSQL ile çalışır. T01–T02'yi Supabase anahtarları ve hizmeti olmadan uygula. Yanlış giriş, süresi dolmuş oturum, çıkış sonrası erişim ve etkin izni kaldırılmış kullanıcıyı dene. Gerçek DB yetkilerini ve uygulama sonuçlarını ayrı kaydet. D15'te T20'yi yerel uygulama ve DB yeniden başlatıldıktan sonra tekrarla.
+
+E aşamasında T22'ye ek olarak Supabase Auth ile T01–T02'yi, anonim HTTP erişimini ve T07–T08 dahil kritik stok kontrollerini uzak geliştirme ortamında yeniden çalıştır. Yerel sonuçları uzak ortam kanıtı olarak kullanma.
+
 D4 gibi ifadeler D aşamasının ilgili fazını gösterir. E ve F numaralı faz değildir.
 
 Kritik iş kuralları otomatik testle desteklenir. Görsel/etkileşim kontrolleri gerçek ekran incelemesiyle yapılır. Doküman düzenlemeleri için anlamsız uygulama testleri yazılmaz.

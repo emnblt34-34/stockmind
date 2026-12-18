@@ -30,7 +30,7 @@ Kategori/ürün, stok girişi-çıkışı, gerekçeli düzeltme, hareket geçmi�
 | 1 | Stitch tasarımı ve kullanıcı akışları |
 | 2 | Yerelde çalışan uygulama iskeleti |
 | 3 | Veritabanı modeli ve migration |
-| 4 | Giriş ve erişim denetimi |
+| 4 | Yerel PostgreSQL bağlantısı ve yönetici girişi |
 | 5 | Kategori yönetimi |
 | 6 | Ürün yönetimi |
 | 7 | Açılış stoğu ve stok girişi |
@@ -44,6 +44,8 @@ Kategori/ürün, stok girişi-çıkışı, gerekçeli düzeltme, hareket geçmi�
 | 15 | Yerel bütünleşik test ve uç durum kontrolü |
 
 Bu ayrım mevcut işleri küçük parçalara böler; yeni özellik kapsamı eklemez. Güvenlik ve stok kontrolleri ilgili fazda yapılır; hepsi 15. faza bırakılmaz.
+
+D boyunca uygulama yerel Next.js ve PostgreSQL ile çalışır. Supabase hesabı veya anahtarı gerekmez. E aşamasında Supabase bağlantısı, Auth ve uzak veritabanı doğrulanır. F aşamasında canlı yayın yapılır.
 
 ## 4. Sohbetler arası çalışma
 

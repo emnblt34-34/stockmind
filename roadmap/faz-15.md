@@ -19,15 +19,16 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 
 ## Yapılacaklar
 
+- [ ] Yerel PostgreSQL ve uygulamayı belgelenen adımlarla yeniden başlat. Supabase hizmeti, anahtarı veya uzak bağlantı olmadan oturum açmayı ve kayıtların kalıcılığını test et.
 - [ ] Giriş -> kategori/ürün -> giriş/çıkış -> düzeltme -> panel/öneri -> CSV akışını yerelde uçtan uca dene.
 - [ ] Önceki fazlardaki stok eş zamanlılığı, tekrar gönderim, yetkisiz erişim ve analiz kontrollerini kalan entegrasyon risklerine göre doğrula.
 - [ ] Gerçek tür denetimi, lint ve anlamlı testleri çalıştır; kritik hataları gider.
 - [ ] 15 D fazının gerçek durum/devir kayıtlarını ve Git geçmişini kontrol et; eksikleri saklama.
-- [ ] D için yerel çalışırlık ve fonksiyonel/uç durum sonuçlarını raporla; E'ye devir kaydı oluştur.
+- [ ] D için yerel çalışırlık ve fonksiyonel/uç durum sonuçlarını raporla; E'ye yerel kimlik eşlemesini, yalnız yerelde kullanılan SQL dosyalarını ve hedefte tekrarlanacak kontrolleri devret.
 
 ## Kabul ölçütleri
 
-- [ ] Yerel temel kullanıcı akışı başarılı.
+- [ ] Temel kullanıcı akışı yalnız yerel uygulama ve PostgreSQL ile başarılı. Uzak ortamın sonuçları ayrıca bekliyor.
 - [ ] Kritik stok, erişim ve analiz kontrolleri geçiyor; çalıştırılmayanlar açık.
 - [ ] 15 D fazının gerçek kayıtları tutarlı.
 - [ ] Başarıda E başlangıç komutu veriliyor; canlı yayın veya final tamamlandı denmiyor.

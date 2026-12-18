@@ -1,12 +1,7 @@
-StockMind projesinde yalnız D aşamasının Faz 4: Giriş ve erişim denetimi işini yürüt.
+StockMind projesinde yalnız D Faz 4’e devam et. Next.js uygulamasını yerel PostgreSQL’e bağla ve tek yetkili yönetici için güvenli giriş, çıkış ve erişim denetimini uygula.
 
-Önce AGENTS.md, DURUM.md ve roadmap/faz-4.md dosyalarını oku. Önceki çalışma noktasını docs/devir/faz-3.md dosyasından doğrula. Önceki faz teknik olarak tamamlanmadıysa yeni fazı başlatma.
-İhtiyaç duyulan ek dosyaları seçerek oku; 15 fazın tamamını veya eski sohbetleri bağlama doldurma. Depoya erişimin yoksa varmış gibi davranma.
+AGENTS.md, DURUM.md, roadmap/faz-4.md ve docs/devir/faz-3.md dosyalarını oku. Faz 3’ün yerel kabulünü doğrula. Git durumunu incele, mevcut taslağı ve kullanıcı değişikliklerini koru. Kısa planını açıkla.
 
-Hedef: Yalnız izinli yöneticinin uygulama verilerine erişmesini sağlamak.
-Kısa planını açıkla ve yalnız bu fazı uygula. Mevcut kullanıcı değişikliklerini koru. Güvenlik, performans/hız, UX ve ön yüz kalitesi kurallarını izle. Temel kararları Türkçe açıkla.
+Supabase Auth ve uzak veritabanı geçişi E aşamasına kaldı. Yerelde Supabase hizmeti veya anahtarı isteme. Oturum ve veritabanı yetkilerini atlama. T01–T02’yi gerçek yerel uygulama ve PostgreSQL üzerinde doğrula. Yapılmayan testleri başarılı gösterme.
 
-Kabul ölçütlerini gerçekten doğrula. Çalıştırmadığın testi başarılı yazma; öğretmen onayı veya öğrenci cevabı üretme. docs/devir/faz-4.md kaydını, DURUM.md içindeki aktif aşama/D fazı alanlarını, bu fazın Teknik durum ve TODO alanlarını ve ROADMAP.md durumunu gerçek sonuçla güncelle. Gerçek Git kaydını belirt.
-
-Kapanışta yapılanlar, değişen dosyalar, doğrulama, açık konu, Git kaydı ve bir anlama sorusu ver. Başarıda prompts/faz-5-baslat.txt dosyasının TAM içeriğini yeni sohbet için kod bloğunda ver ve dur.
-Sonraki işi aynı sohbette çalıştırma. Engel varsa tamamlandı işaretlemek yerine aynı faz için gerçek hatayı içeren devam promptunu ver.
+docs/devir/faz-4.md, DURUM.md, ROADMAP.md ve roadmap/faz-4.md dosyalarını gerçek sonuçlarla güncelle. Değişiklikleri, kontrolleri, açık konuları, Git kaydını ve bir anlama sorusunu paylaş. Başarıda prompts/faz-5-baslat.txt dosyasının tam içeriğini kod bloğunda ver ve dur. Engel varsa aynı faz için devam komutu ver. Faz 5’i başlatma.

@@ -23,9 +23,9 @@ Kişisel ve ders künye alanlarını kullanıcı kendisi dolduracaktır. Eksik a
 
 ## Şu anki durum
 
-A/B/C teknik hazırlıkları ve D Faz 1–3 tamamlandı. Stitch tasarımına dayalı uygulama iskeleti yerelde açılıyor; dört sayfa, ortak gezinme, mobil menü ve boş durumlar mevcut. Yerel PostgreSQL 17.12 üzerinde migration ve 270 SQL kontrolü geçti. Ürün/stok işlemleri, oturum ve uygulamanın DB ile iş akışları henüz uygulanmadı. Öğrenci anlatımı ve danışman değerlendirmesi bekliyor. Güncel durum: [DURUM.md](DURUM.md).
+A/B/C teknik hazırlıkları ve D Faz 1–3 tamamlandı. Stitch tasarımına dayalı uygulama iskeleti yerelde açılıyor; dört sayfa, ortak gezinme, mobil menü ve boş durumlar mevcut. Yerel PostgreSQL 17.12 üzerinde migration ve 270 SQL kontrolü geçti. Faz 4 kapsamında yerel bağlantı ve oturum çalışması sürüyor. Giriş ve stok akışlarının uygulama üzerinden doğrulaması bekliyor. Öğrenci anlatımı ve danışman değerlendirmesi bekliyor. Güncel durum: [DURUM.md](DURUM.md).
 
-Kullanıcı önce yerelde çalışma kararı verdi; bulut bağlantısı sonraya bırakıldı. **Faz 3 yerel DB kapsamında TAMAMLANDI.** [Yerel uygulama ve veritabanını başlatma](docs/LOCAL_GELISTIRME.md), [veri modeli](docs/VERITABANI_MODELI.md), [gerçek Faz 3 sonuçları](docs/devir/faz-3.md). Supabase Auth/HTTP ve bulut doğrulaması ayrıca yapılacaktır.
+Kullanıcı önce yerelde çalışma kararı verdi; bulut bağlantısı sonraya bırakıldı. **Faz 3 yerel DB kapsamında TAMAMLANDI.** [Yerel uygulama ve veritabanını başlatma](docs/LOCAL_GELISTIRME.md), [veri modeli](docs/VERITABANI_MODELI.md), [gerçek Faz 3 sonuçları](docs/devir/faz-3.md). D boyunca Supabase hizmeti gerekmeden yerel geliştirme hedeflenir. [Faz 4](roadmap/faz-4.md) yerel giriş ve yetkiyi, [E](asamalar/E.md) Supabase Auth ve uzak veritabanı kontrollerini kapsar.
 
 ## Ürün kapsamı
 
@@ -88,7 +88,7 @@ npm run check:shell
 
 Bu kontrol 16 sayfa/boyut birleşimini, gezinmeyi, Inter yüklemesini, klavye odağını, mobil menüyü ve 404 dönüşünü dener. Sonuç ve PNG'ler Git dışında `test-results/faz-2/` içine yazılır; bu fazın incelenmiş kanıtları [doğrulama dizininde](docs/dogrulama/faz-2/sonuclar.json) saklanır. İş kuralı, DB/RLS, oturum veya tam erişilebilirlik testi değildir. Vitest kurulu; henüz saf hesap/iş kuralı testi yok.
 
-İskelet `.env.local` olmadan çalışır. [.env.example](.env.example) yalnız boş `NEXT_PUBLIC_SUPABASE_URL` ve `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` alanlarını içerir; bağlantı ilgili fazda kurulacak. Gerçek değerler yalnız Git dışında `.env.local` içine yazılır. Service-role/secret anahtarı `NEXT_PUBLIC_` değişkenlerine konmaz. Faz 2 Supabase'e istek göndermez.
+Faz 2 iskeleti Supabase ayarı olmadan doğrulandı. Faz 4'te yerel oturum ve PostgreSQL bağlantısının gerektirdiği ayarlar [yerel geliştirme belgesine](docs/LOCAL_GELISTIRME.md) kaydedilecek. Gerçek değerleri Git dışında tut. Sunucu sırları ve veritabanı parolaları `NEXT_PUBLIC_` değişkenlerine yazılmaz.
 
 Sayfa/rota kodları `src/app`, ortak çerçeve `src/components/layout`, temel görünüm bileşenleri `src/components/ui` içindedir. İş kuralları, veri erişimi ve analiz henüz uygulanmadı; sonraki fazlarda sayfa bileşenlerine gömülmeden ayrı modüllere eklenecek. Inter ve Source Code Pro `next/font` ile derleme sırasında alınır ve uygulama tarafından sunulur; tarayıcıda font/CDN isteği gözlenmedi. İlk derlemede font kaynağına ağ erişimi gerekebilir.
 

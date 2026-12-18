@@ -8,6 +8,10 @@ Kullanıcı 7 Aralık 2026'da öğretmenin dil/framework zorunluluğu olmadığ�
 
 Bu seçim bir mühendislik önerisidir. Web uygulaması; arayüz, veri modeli ve yetkilendirme öğrenmeyi yine gerektirir. İlk sürümde ORM, Redis, mikroservis, ücretli LLM API ve mobil istemci eklenmez.
 
+## Yerel geliştirme ve bulut geçişi
+
+D Faz 4–15 boyunca Next.js ve yerel PostgreSQL kullanılır. Faz 4'te gerçek yerel oturum ve sunucu bağlantısı için gereken paketler seçilir. Gerekçe, kesin sürüm, npm kilidi ve doğrulama sonucu o fazda kaydedilir. C'nin sürüm kanıtı korunur. Supabase bağlantısı ve Auth geçişi E aşamasında yapılır.
+
 ## Çalışma ortamı
 
 18 Aralık 2026 yerel geliştirme kararı: Kullanıcı bulut sunucusunu sonraya bıraktı. Aynı **PostgreSQL 17.12 / 170012**, EDB Windows ZIP paket revizyonu 4 ile kullanıcı klasöründe çalıştırıldı; global kurulum/Windows servisi eklenmedi. Resmî SHA-256 doğrulandı. Port 54329/loopback, UTF-8 ve ICU tr-TR. Uygulamanın 16 npm paketi değişmedi. [Yerel ortam](LOCAL_GELISTIRME.md), [gerçek DB kanıtı](dogrulama/faz-3/local-database.json). Supabase Auth/HTTP hizmeti bu yerel DB kurulumuna dahil değildir.
@@ -76,9 +80,9 @@ Geçici çözümleme kilidi **projenin kilit dosyası değildir** ve depoya taş
 | Geliştirme projesi | **ulebuqbhambulpkmewkg**, StockMind / Free organizasyonu. Görünen proje adı ve gerçek bölge henüz ayrıca okunmadı. |
 | PostgreSQL tam sürümü | **17.12**, server_version_num **170012**, veritabanı **postgres**; kullanıcı sorgu sonuç ekranını paylaştı. |
 | Auth servis sürümü | Yönetilen hizmet; SDK sürümleri sabit, hizmet yaması sabitlenmiş değil. |
-| İş tabloları / migration | Henüz yok; D Faz 3 kapsamı. |
+| İş tabloları / migration | D Faz 3 yerel migration tamamlandı. Uzak hedef E aşamasında doğrulanacak. |
 
-C'nin hesap/proje erişimi ve PostgreSQL sürümü kabulü tamamlandı. Kanıt kullanıcı panelinden geldi; asistanın sorguyu çalıştırdığı veya CLI oturumu açtığı iddia edilmez. D Faz 3'te migration öncesi araç bağlantısı hazırlanır. Kanıt ve sınırlar [Supabase hazırlığındadır](SUPABASE_HAZIRLIK.md).
+C'nin hesap/proje erişimi ve PostgreSQL sürümü kabulü tamamlandı. Kanıt kullanıcı panelinden geldi; asistanın sorguyu çalıştırdığı veya CLI oturumu açtığı iddia edilmez. E aşamasında uzak migration öncesi araç bağlantısı hazırlanır. Kanıt ve sınırlar [Supabase hazırlığındadır](SUPABASE_HAZIRLIK.md).
 
 ## AI araçları
 

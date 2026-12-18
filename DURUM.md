@@ -1,11 +1,12 @@
 # Güncel proje durumu
 
 - Güncelleme: 18 Aralık 2026.
-- Son yapılan iş: Kullanıcının önce yerelde çalışma kararıyla PostgreSQL 17.12 kuruldu. Migration, 270 gerçek SQL kontrolü, parolasız TCP reddi, yeniden başlatma ve migration geçmişi doğrulandı. D Faz 3 yerel kapsamda TAMAMLANDI.
+- Son yapılan iş: D için yerel geliştirme planı güncellendi. Supabase bağlantısı ve Auth geçişi E aşamasında, canlı yayın F aşamasında yapılacak.
 - Aktif ana aşama: D — DEVAM_EDIYOR; Faz 3 yerel PostgreSQL kapsamında TAMAMLANDI.
-- Aktif D faz numarası: 3 — TAMAMLANDI; Faz 4 henüz başlatılmadı.
+- Aktif D faz numarası: 4 — DEVAM_EDIYOR. Çalışma klasöründe Supabase kullanan taslak var. Yerel giriş ve yetki kabulü henüz yapılmadı.
 - Teknik olarak tamamlanan D fazları: 1, 2, 3.
-- Sonraki iş: Yeni sohbette D Faz 4 — Giriş ve erişim denetimi; prompts/faz-4-baslat.txt. Önce yerel geliştirme; bulut bağlantısı/dağıtım daha sonra.
+- Sonraki iş: [Faz 4 komutuyla](prompts/faz-4-baslat.txt) yalnız yerel PostgreSQL bağlantısı ve yönetici girişine devam et. Mevcut taslağı koru. Supabase oturumu açma.
+- Plan revizyonu: Codex (GPT-6), Python ve Git ile D4, D15 ve E kapsamları, ilgili komutlar ve teknik belgeler güncellendi. 14 belgede 106 yerel bağlantı, 15 fazın sırası ve durumları, D4/D15/E geçiş komutları ve Git biçim kontrolü geçti. Bu düzenleme sırasında uygulama kodu değiştirilmedi, DB veya oturum testi çalıştırılmadı.
 - GitHub hesabı: Kullanıcının verdiği emnblt34-34.
 - GitHub görünürlüğü: emnblt34-34/stockmind herkese açık (public). Başlangıçtaki private tercih, kullanıcının 8 Aralık 2026 tarihli açık talebiyle değiştirildi.
 - Gerçek depo URL'si / ilk commit: https://github.com/emnblt34-34/stockmind — 883a6f93369d6a33da4149fdec9c0a5da2d1c705; main dalına push ve uzak dosya ağacı doğrulandı. Kapanış kaydı sonraki dokümantasyon commit'inde tutulur.
@@ -24,7 +25,7 @@
 | A | TAMAMLANDI | INCELENMEDI |
 | B | TAMAMLANDI (belge); öğrenci anlatımı bekliyor | INCELENMEDI |
 | C | TAMAMLANDI | INCELENMEDI |
-| D (Faz 1-15) | DEVAM_EDIYOR; Faz 1–3 TAMAMLANDI, Faz 4–15 PLANLANDI | INCELENMEDI |
+| D (Faz 1-15) | DEVAM_EDIYOR; Faz 1–3 TAMAMLANDI, Faz 4 DEVAM_EDIYOR, Faz 5–15 PLANLANDI | INCELENMEDI |
 | E | PLANLANDI | INCELENMEDI |
 | F | PLANLANDI | INCELENMEDI |
 
@@ -37,13 +38,13 @@ Teknik tamamlanma gerçek çıktı ve doğrulama gerektirir; danışman imzası 
 
 ## Açık bilgiler
 
-Güncel karar — 18 Aralık 2026: Kullanıcı sunucu işini sonraya bırakıp önce yerelde çalışmayı istedi. Yerel uygulama http://127.0.0.1:3000 ve gerçek PostgreSQL 127.0.0.1:54329/stockmind_dev çalışıyor. 270 SQL kontrolü ve 16 ekran/boyut kontrolü geçti. [Yerel çalıştırma](docs/LOCAL_GELISTIRME.md), [Faz 3 devir](docs/devir/faz-3.md). Bulut Supabase bağlantısı yerel geliştirmeye ön koşul değildir. Yerel Auth tablosu yalnız FK/test sözleşmesidir; giriş/oturum D4 işidir.
+Güncel karar — 18 Aralık 2026: Kullanıcı sunucu işini sonraya bırakıp önce yerelde çalışmayı istedi. Faz 3 kapanışında yerel uygulama http://127.0.0.1:3000 ve gerçek PostgreSQL 127.0.0.1:54329/stockmind_dev üzerinde doğrulandı. 270 SQL kontrolü ve 16 ekran/boyut kontrolü geçti. [Yerel çalıştırma](docs/LOCAL_GELISTIRME.md), [Faz 3 devir](docs/devir/faz-3.md). Bulut Supabase bağlantısı yerel geliştirmeye ön koşul değildir. Yerel Auth tablosu yalnız FK/test sözleşmesidir; giriş/oturum D4 işidir.
 
 Önceki bulut erteleme kararı — 18 Aralık 2026: Kullanıcı “supabase şimdlik iptal ediyoruz” dedi. Doğrudan Chrome açma engelinden sonra CLI'nin kendi akışı Chrome'u açtı; kullanıcı için görünür giriş terminali de açıldı. Son proje listeleme sonucu yine `Access token not provided` idi. Başarılı giriş doğrulanmadan kullanıcı erteledi; açılan giriş süreci ve yardımcı terminal kapatıldı. Proje/dosyalar silinmedi, teknoloji kararı değiştirilmedi. Aşağıdaki ilk hazırlık/engel kayıtları tarihsel olarak korunur; güncel karar kullanıcı yeniden istemedikçe Supabase işini durdurmaktır.
 
 Faz 1'in ilk Stitch erişim engeli, kullanıcının İndirilenler'deki gerçek dışa aktarım ZIP'ini sağlamasıyla giderildi. [Tasarım galerisi](docs/tasarim/index.html), [seçim/kanıt kaydı](docs/tasarim/README.md), DESIGN.md ve masaüstü/dar ekran görüntüleri depoda. Kaynak/inceleme özetleri kayıtlı; doğrudan Stitch oturumu açıldığı iddia edilmez. Tasarım prototipi gerçek stok/yetki işlemi değildir. Danışman değerlendirmesi ve öğrenci cevabı bekliyor.
 
-Öğrenci adı/numarası, ders adı/kodu, teslim tarihi ve F'deki alan adı şartının kabul biçimi bilinmiyor; tahmin edilmeyecek. A/B/C teknik hazırlıkları tamamlandı. Supabase ulebuqbhambulpkmewkg projesi, yetkili kullanıcı paneli ve PostgreSQL 17.12 / 170012 sorgu çıktısıyla doğrulandı. Asistan CLI/MCP bağlantısı henüz yok; D Faz 3'te migration öncesinde hazırlanacak. Projenin görünen adı/bölgesi ayrıca okunacak; bu alanlar tahmin edilmedi. Öğrenci anlatımı ve danışman değerlendirmesi bekliyor. Künye teslim öncesinde tamamlanmalı; öğretmenin kaynak dosyalara erişimi public bağlantıyla mümkün.
+Öğrenci adı/numarası, ders adı/kodu, teslim tarihi ve F'deki alan adı şartının kabul biçimi bilinmiyor; tahmin edilmeyecek. A/B/C teknik hazırlıkları tamamlandı. Supabase ulebuqbhambulpkmewkg projesi, yetkili kullanıcı paneli ve PostgreSQL 17.12 / 170012 sorgu çıktısıyla doğrulandı. Asistan CLI/MCP bağlantısı henüz yok; E aşamasında uzak migration öncesinde hazırlanacak. Projenin görünen adı/bölgesi ayrıca okunacak; bu alanlar tahmin edilmedi. Öğrenci anlatımı ve danışman değerlendirmesi bekliyor. Künye teslim öncesinde tamamlanmalı; öğretmenin kaynak dosyalara erişimi public bağlantıyla mümkün.
 
 Kullanıcı künye alanlarını kendisi dolduracağını belirtti; bu alanlar için tekrar bilgi talep edilmeyecek. GitHub CLI oturumu emnblt34-34 hesabıyla doğrulandı. Git yazarlığı bu depoya özel hesap adı ve GitHub noreply adresiyle ayarlandı. Öğretmen herkese açık depo bağlantısından dosyaları görüntüleyebilir.
 
@@ -57,4 +58,4 @@ C teslim kaydı (11 Aralık 2026): StockMind_C_Bolumu_Teslim.zip, İndirilenler 
 
 Depo görünürlük kaydı (8 Aralık 2026): Codex, Git/GitHub CLI ve Python kullanıldı. Uzak depo emnblt34-34/stockmind, başlangıç görünürlüğü PRIVATE ve yetki ADMIN olarak doğrulandı. Git geçmişindeki 121 dosya nesnesinde denetlenen token, özel anahtar, parolalı bağlantı, oturum bağlantısı ve JWT örüntüleri bulunmadı; GitHub Actions çalışması yoktu. Kullanıcının talebiyle görünürlük PUBLIC yapıldı. GitHub CLI PUBLIC, kimlik doğrulamasız API isteği HTTP 200 / private=false döndürdü. README.md, 00_BASLA.md, docs/DAGITIM.md ve bu dosya güncellendi; görünürlük değişikliği GitHub ayarıdır, belge değişiklikleri ayrı Git commit'iyle kaydedilir. Önceki aşama devirlerindeki private ifadeleri o tarihteki durumu anlatır.
 
-D Faz 3 yerel kapsamda tamamlandı. [Gerçek devir](docs/devir/faz-3.md), [kanıt](docs/dogrulama/faz-3/sonuclar.json), [yerel çalıştırma](docs/LOCAL_GELISTIRME.md). Sonraki iş yalnız yeni sohbette prompts/faz-4-baslat.txt ile D Faz 4'tür. Ürün/stok/giriş işlevleri henüz uygulanmadı; T01–T27 tam uygulama testleri tamamlandı sayılmaz. Uzak Supabase/HTTP ve bulut dağıtımı sonraya bırakıldı.
+D Faz 3 yerel kapsamda tamamlandı. [Gerçek devir](docs/devir/faz-3.md), [kanıt](docs/dogrulama/faz-3/sonuclar.json), [yerel çalıştırma](docs/LOCAL_GELISTIRME.md). Faz 4 için [güncel kapsam](roadmap/faz-4.md) geçerlidir. T01–T27 uygulama testleri tamamlanmış sayılmaz.

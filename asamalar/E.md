@@ -14,9 +14,17 @@ DURUM.md ve docs/devir/faz-15.md içindeki D tamamlanma/yerel doğrulama sonucun
 
 - docs/TEKNOLOJILER.md
 - docs/TEST_PLANI.md
+- docs/LOCAL_GELISTIRME.md
+- docs/SUPABASE_HAZIRLIK.md
+- docs/VERITABANI_MODELI.md
+- docs/DAGITIM.md
 
 ## Yapılacaklar
 
+- [ ] D Faz 15 devrini esas al. Gerçek Supabase geliştirme hedefini, sürümü, bölgeyi, izinleri ve migration geçmişini doğrula. Yereldeki test kimliklerini, parolaları veya `supabase/local/` dosyalarını buluta taşıma.
+- [ ] Ortak migration planını incele ve uzak geliştirme ortamında doğrula. Türkçe kategori karşılaştırmasını, RLS'yi, tablo ve işlev izinlerini kontrol et.
+- [ ] Supabase Auth ile giriş, çıkış ve tek yönetici iznini bağla. Uzak yapılandırma eksikse yerel oturuma otomatik geçme. Mevcut hareketlerin kullanıcı bağlantılarını koru.
+- [ ] Uzak geliştirme ortamında T01–T02, anonim HTTP, eş zamanlı çıkış, tekrar gönderim ve geri alma kontrollerini sentetik verilerle tekrarla. Sonuçları yerel kanıtlardan ayrı kaydet.
 - [ ] Production build, tür denetimi ve gerekli testleri çalıştır; görülen hataları gider.
 - [ ] Geliştirme/demo ortamlarını ayır; canlıda kullanılacak ortam değişkeni adlarını ve sorumlu hizmetleri belgeye yaz, sırları yazma.
 - [ ] Migration sırası ve sentetik demo verisi yükleme planını doğrula; üretim verisini otomatik sıfırlayan işlem ekleme.
@@ -25,6 +33,7 @@ DURUM.md ve docs/devir/faz-15.md içindeki D tamamlanma/yerel doğrulama sonucun
 
 ## Kabul ölçütleri
 
+- [ ] Supabase Auth ve uzak veritabanı ile izinli yönetici akışı çalışıyor. Yetkisiz erişim reddediliyor ve kritik stok kontrolleri geçiyor.
 - [ ] Production build gerçekten başarılı.
 - [ ] Ortam değişkeni ve migration planı eksiksiz; sır taraması bulguları giderilmiş.
 - [ ] Sentetik demo akışı hazır; gerçek işletme/öğrenci verisi yayımlanmıyor.

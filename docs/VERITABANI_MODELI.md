@@ -51,14 +51,14 @@ Kaynak: [initial_inventory.sql](../supabase/migrations/20261218000000_initial_in
 
 ## Buluta geçişte ayrıca yapılacaklar
 
-Kullanıcı bulut işini sonraya bıraktı. Aşağıdaki adımlar yerel Faz 3'ün tamamlanmasını engellemez; gerçek bulut bağlantısı kurulmuş sayılmaz.
+Bu adımlar E aşamasına aittir. D Faz 3 yerelde tamamlandı. Aşağıdaki komutlar Faz 3 hazırlığındaki örneklerdir. E'de hedef ile güncel migration ve test dosyalarının uyumunu yeniden kontrol et. Yerel kimlik ve test kurulumu hedefe taşınmaz.
 
 1. Supabase eklentisini bağla veya kullanıcı terminalinde C'deki **CLI 3.5.0** ile giriş yap. Sürüm yükseltilmez. Token/şifre/kod Git'e veya sohbete yazılmaz.
 2. Proje listesinde **ulebuqbhambulpkmewkg** referansını, görünen adı/bölgeyi ve geliştirme amacını doğrula. Yeni proje/ücretli dal oluşturma. C'deki **17.12 / 170012** sürümüyle gerçek sorguyu karşılaştır; fark varsa kaydet ve sessizce kabul etme.
 3. [phase3-preflight.sql](../supabase/verification/phase3-preflight.sql) salt okunur sorgularını çalıştır. Mevcut tabloları, RLS/politika/grant'leri, fonksiyon izinlerini, default ACL'leri ve Auth trigger'larını incele. Migration geçmişini araçtan ayrıca listele. İş nesnesi zaten varsa dur; `db reset`, `DROP`, geçmiş onarma veya veri silme ile aşma.
-4. Migration aracında yalnız bu dosyanın planlandığını gör; sonra uygula ve uzak migration kaydını/dosya içeriğini karşılaştır. MCP kullanılırsa `apply_migration`, CLI kullanılırsa `db push` migration geçmişini yönetir. Sıradan `execute_sql` ile dosyayı çalıştırıp geçmiş kaydı varmış gibi davranma.
-5. Boş geliştirme iş tablolarında [phase3-schema.sql](../supabase/tests/phase3-schema.sql) dosyasını çalıştır. Sonuçları kaydet; transaction'ın geri alındığını ve iş tablolarının hâlâ boş olduğunu doğrula. Hata olursa bağlantıda açık transaction bırakma.
-6. Gerçek yayımlanabilir anahtarla [anonim API kontrolünü](../scripts/check-db-anon.mjs) çalıştır. Sonucu ve gizli bilgi içermeyen SQL kanıtını `docs/dogrulama/faz-3/` içine kaydet; D3 kabul maddelerini ancak bu gözlemlerden sonra kapat.
+4. Uzak geçmişe göre bekleyen ortak migration dosyalarını ve sıralarını incele. Yalnız doğrulanmış planı uygula ve uzak kayıtları dosyalarla karşılaştır. MCP kullanılırsa `apply_migration`, CLI kullanılırsa `db push` migration geçmişini yönetir. Sıradan `execute_sql` ile dosyayı çalıştırıp geçmiş kaydı varmış gibi davranma.
+5. Boş geliştirme iş tablolarında [phase3-schema.sql](../supabase/tests/phase3-schema.sql) kontrollerini ilgili şema sürümüyle eşleştir. Sonraki fazlarda değişen izin ve politikaları güncel testlerle doğrula. Sonuçları kaydet; transaction'ın geri alındığını ve iş tablolarının hâlâ boş olduğunu doğrula. Hata olursa bağlantıda açık transaction bırakma.
+6. Gerçek yayımlanabilir anahtarla [anonim API kontrolünü](../scripts/check-db-anon.mjs) çalıştır. Sonucu ve gizli bilgi içermeyen SQL kanıtını E aşamasının devir kaydına bağla. D3 yerel kabul kayıtlarını koru.
 
 CLI 3.5.0 yerel `--help` çıktısında `db query` ve `db push` için uzak hedef bayrağı **`--remote`** olarak doğrulandı. Aşağıdaki komutlar erişim sağlandıktan ve hedef incelendikten sonra kullanılır; henüz çalışmış sayılmaz:
 
@@ -69,7 +69,6 @@ npx --yes supabase@3.5.0 db query --remote=ulebuqbhambulpkmewkg --read-only --fi
 npx --yes supabase@3.5.0 db push --remote=ulebuqbhambulpkmewkg --skip-vault --dry-run
 # Yalnız incelenen planın uygulanması:
 npx --yes supabase@3.5.0 db push --remote=ulebuqbhambulpkmewkg --skip-vault
-npx --yes supabase@3.5.0 db query --remote=ulebuqbhambulpkmewkg --file supabase/tests/phase3-schema.sql
 node --env-file-if-exists=.env.local scripts/check-db-anon.mjs
 ```
 
