@@ -18,8 +18,20 @@
   },
   "browserLaunch": {
     "requestedByUser": true,
-    "outcome": "REJECTED",
-    "reason": "blocked by policy"
+    "directLaunchOutcome": "REJECTED",
+    "directLaunchReason": "blocked by policy",
+    "cliLoginLaunchOutcome": "Supabase-titled Chrome window observed",
+    "observedChromeWindows": 1,
+    "interactiveLoginTerminalOpened": true
+  },
+  "userPause": {
+    "date": "2026-12-18",
+    "instruction": "supabase şimdlik iptal ediyoruz.",
+    "loginProcessStopped": true,
+    "helperTerminalStopped": true,
+    "successfulCliAuthenticationVerified": false,
+    "resumeRequiresUserRequest": true,
+    "databaseOrSourceDeleted": false
   },
   "sqlSyntaxTool": {
     "name": "pglast",

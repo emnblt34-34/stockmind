@@ -4,8 +4,18 @@
 - D faz numarası: 3 — Veritabanı modeli ve migration.
 - Tarih: 18 Aralık 2026, Europe/Istanbul.
 - Araç/model: Codex (GPT-6 tabanlı; kesin alt sürüm görünmüyor), PowerShell, Python, Node/npm, Supabase CLI 3.5.0, Git/GitHub CLI, Biome ve resmî web belgeleri. Geçici, uygulamadan ayrı pglast 7.25 kullanıldı. Eklenti keşfi için `plugin-management` becerisi kullanıldı; alt ajan kullanılmadı.
-- Teknik durum: **BLOKE** — kaynak dosyaları hazır, gerçek geliştirme DB kabulü eksik.
+- Teknik durum: **BLOKE** — kullanıcı Supabase çalışmasını şimdilik erteledi; kaynak dosyaları hazır, gerçek geliştirme DB kabulü eksik.
 - Danışman değerlendirmesi: **INCELENMEDI**.
+
+## Son kullanıcı kararı ve giriş denemesi
+
+18 Aralık 2026'da kullanıcı yeniden denemeyi istedi. Doğrudan Chrome başlatma yine `blocked by policy` ile reddedildi; Supabase CLI 3.5.0'ın kendi giriş akışı tarayıcıyı açtı ve Supabase başlıklı bir Chrome penceresi gözlendi. Kullanıcının “tamam” yanıtı sonrası proje listelemesi yine `Access token not provided` döndürdü; CLI doğrulama kodu bekliyordu. Kodu sohbete almadan girebilmesi için görünür PowerShell açıldı; giriş süreci ve terminal penceresi gözlendi.
+
+Kullanıcı ardından **“supabase şimdlik iptal ediyoruz”** dedi. Yalnız bu iş için açılan Supabase giriş süreci ve yardımcı PowerShell kapatıldı. Token/kod/parola alınmadı veya kaydedilmedi. Başarılı giriş, migration veya DB testi iddia edilmez. Kullanıcı yeniden istediğini belirtmedikçe yeni Supabase işlemi başlatılmaz. Bu karar teknoloji değişikliği veya projenin silinmesi olarak yorumlanmadı.
+
+Bu devam çalışmasında yalnız DURUM.md, ROADMAP.md, roadmap/faz-3.md, README.md, docs/SUPABASE_HAZIRLIK.md, bu devir, docs/dogrulama/faz-3/sonuclar.json ve prompts/faz-3-devam.txt güncellendi. SQL/uygulama kaynakları değişmedi; sözdizimi ve uygulama kontrolleri tekrar çalıştırılmadı. Önceki hazırlık/engel kayıtları aşağıda tarihsel olarak korunur. Sonraki iş ancak kullanıcının yeniden başlatma talebiyle aynı Faz 3'tür.
+
+Erteleme kaydı doğrulaması: 8 dosyada 86 yerel Markdown hedefi mevcut; JSON/erteleme alanları ve dört durum kaydı tutarlı; SQL SHA-256 değerleri önceki kanıtla eşleşiyor. Üç DB kabulü NOT_RUN olarak korundu; `git diff --check` geçti. Uygulama veya DB testi bu dokümantasyon değişikliği için tekrar çalıştırılmadı.
 
 ## Ön koşul ve kapsam
 
@@ -75,6 +85,7 @@ Typecheck/build ve tarayıcı kontrolleri bu fazda çalıştırılmadı; uygulam
 - İçerik commit'i: `bab46cbd79777c9d03cd5f81c695aed63b79cf48` — `feat: D Faz 3 veritabani modelini ve migration kontrollerini hazirla`; 15 dosya.
 - `git diff --cached --check` geçti. İçerik commit'i `origin/main` dalına başarıyla gönderildi; `git ls-remote origin refs/heads/main` aynı tam kimliği döndürdü. Gönderim sonrası çalışma ağacı temizdi.
 - Bu gerçek gönderim bilgisi ayrı kapanış commit'inde tutulur; kaydın kendi commit kimliği tahmin edilmez. Commit/push başarısı Faz 3 DB kabulünün tamamlandığı anlamına gelmez.
+- İlk kapanış commit'i `62dd313d38877cf3d2228dc75ffc8502675f3519` de origin/main üzerinde aynı kimlikle doğrulandı. Sonraki kullanıcı ertelemesi ayrı dokümantasyon kaydıdır; bu kaydın kendi commit kimliği Git geçmişinden okunur.
 
 ## Öğrenme kontrolü ve devam
 

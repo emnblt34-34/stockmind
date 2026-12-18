@@ -19,7 +19,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 |---|---|---|---|
 | 1 | [Stitch tasarımı ve kullanıcı akışları](roadmap/faz-1.md) | D | TAMAMLANDI |
 | 2 | [Yerelde çalışan uygulama iskeleti](roadmap/faz-2.md) | D | TAMAMLANDI |
-| 3 | [Veritabanı modeli ve migration](roadmap/faz-3.md) | D | BLOKE — araç bağlantısı ve gerçek DB kabulü eksik |
+| 3 | [Veritabanı modeli ve migration](roadmap/faz-3.md) | D | BLOKE — Supabase kullanıcı isteğiyle ertelendi; gerçek DB kabulü eksik |
 | 4 | [Giriş ve erişim denetimi](roadmap/faz-4.md) | D | PLANLANDI |
 | 5 | [Kategori yönetimi](roadmap/faz-5.md) | D | PLANLANDI |
 | 6 | [Ürün yönetimi](roadmap/faz-6.md) | D | PLANLANDI |
@@ -34,6 +34,8 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 | 15 | [Yerel bütünleşik test ve uç durum kontrolü](roadmap/faz-15.md) | D | PLANLANDI |
 
 ## Çalışma sırası
+
+Son karar (18 Aralık 2026): Kullanıcı Supabase çalışmasını şimdilik erteledi. CLI giriş akışıyla Chrome ve kullanıcı terminali açıldı, fakat başarılı bağlantı doğrulanmadan giriş süreci kullanıcı talebiyle kapatıldı. Hazır Faz 3 dosyaları korunur; kullanıcı yeniden devam etmek istediğinde aynı faz sürdürülür. Faz 4 başlatılmaz. Aşağıdaki ilk hazırlık kayıtları bu karardan önceki durumu anlatır.
 
 15 Aralık 2026 Faz 1 tamamlandı: A/B/C ön koşulları doğrulandı. İlk Stitch erişim engeli kullanıcı ZIP'iyle giderildi; 12 HTML, gerçek tasarım sistemi belgesi, altı temel ekran/akış, 19 PNG ve masaüstü/dar ekran incelemesi kaydedildi. [Devir](docs/devir/faz-1.md), [tasarım kayıtları](docs/tasarim/README.md). O kapanışta Faz 2–15 başlatılmamıştı.
 

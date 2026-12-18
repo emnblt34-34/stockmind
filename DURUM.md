@@ -1,11 +1,11 @@
 # Güncel proje durumu
 
 - Güncelleme: 18 Aralık 2026.
-- Son yapılan iş: D Faz 3 veri modeli, migration ve doğrulama dosyaları hazırlandı. Yetkili Supabase bağlantısı kurulamadığı için gerçek migration/kısıt/RLS kabulü yapılamadı; Faz 3 BLOKE. Ayrıntılar docs/devir/faz-3.md içindedir.
-- Aktif ana aşama: D — DEVAM_EDIYOR; Faz 3 bağlantı nedeniyle BLOKE.
-- Aktif D faz numarası: 3 — BLOKE; Faz 4 başlatılmadı.
+- Son yapılan iş: Kullanıcı Supabase çalışmasını şimdilik erteledi. Açılan giriş süreci ve yardımcı terminal kapatıldı; hazır model/migration/kontrol dosyaları korundu. Gerçek DB kabulü yapılmadı; Faz 3 BLOKE.
+- Aktif ana aşama: D — DEVAM_EDIYOR; Faz 3 kullanıcı ertelemesi nedeniyle BLOKE.
+- Aktif D faz numarası: 3 — BLOKE; Supabase çalışması ertelendi, Faz 4 başlatılmadı.
 - Teknik olarak tamamlanan D fazları: 1, 2.
-- Sonraki iş: Aynı D Faz 3'te yetkili bağlantı, gerçek migration ve DB kontrollerini tamamla; prompts/faz-3-devam.txt. Faz 4'e geçme.
+- Sonraki iş: Kullanıcı yeniden istediğinde aynı D Faz 3'te bağlantı/migration/DB kontrolleri; prompts/faz-3-devam.txt. Şimdilik yeni Supabase işlemi veya Faz 4 başlatma.
 - GitHub hesabı: Kullanıcının verdiği emnblt34-34.
 - GitHub görünürlüğü: emnblt34-34/stockmind herkese açık (public). Başlangıçtaki private tercih, kullanıcının 8 Aralık 2026 tarihli açık talebiyle değiştirildi.
 - Gerçek depo URL'si / ilk commit: https://github.com/emnblt34-34/stockmind — 883a6f93369d6a33da4149fdec9c0a5da2d1c705; main dalına push ve uzak dosya ağacı doğrulandı. Kapanış kaydı sonraki dokümantasyon commit'inde tutulur.
@@ -35,6 +35,8 @@ Danışman değerlendirmesi: INCELENMEDI / ONAY_BEKLIYOR / ONAYLANDI.
 Teknik tamamlanma gerçek çıktı ve doğrulama gerektirir; danışman imzası ayrıca kaydedilir. İmza beklenmesi tek başına ek izin akışı oluşturmaz; öğretmenin gerçek ders yönergesi izlenir.
 
 ## Açık bilgiler
+
+Son karar — 18 Aralık 2026: Kullanıcı “supabase şimdlik iptal ediyoruz” dedi. Doğrudan Chrome açma engelinden sonra CLI'nin kendi akışı Chrome'u açtı; kullanıcı için görünür giriş terminali de açıldı. Son proje listeleme sonucu yine `Access token not provided` idi. Başarılı giriş doğrulanmadan kullanıcı erteledi; açılan giriş süreci ve yardımcı terminal kapatıldı. Proje/dosyalar silinmedi, teknoloji kararı değiştirilmedi. Aşağıdaki ilk hazırlık/engel kayıtları tarihsel olarak korunur; güncel karar kullanıcı yeniden istemedikçe Supabase işini durdurmaktır.
 
 Faz 1'in ilk Stitch erişim engeli, kullanıcının İndirilenler'deki gerçek dışa aktarım ZIP'ini sağlamasıyla giderildi. [Tasarım galerisi](docs/tasarim/index.html), [seçim/kanıt kaydı](docs/tasarim/README.md), DESIGN.md ve masaüstü/dar ekran görüntüleri depoda. Kaynak/inceleme özetleri kayıtlı; doğrudan Stitch oturumu açıldığı iddia edilmez. Tasarım prototipi gerçek stok/yetki işlemi değildir. Danışman değerlendirmesi ve öğrenci cevabı bekliyor.
 

@@ -1,13 +1,9 @@
-StockMind projesinde yalnız D Faz 3: Veritabanı modeli ve migration işine devam et. Faz 4'ü başlatma.
+StockMind D Faz 3'te ertelenen Supabase çalışmasına yeniden devam et. Faz 4'ü başlatma.
 
-Önce AGENTS.md, DURUM.md, roadmap/faz-3.md ve docs/devir/faz-3.md dosyalarını oku. Önceki fazın teknik tamamlanmasını docs/devir/faz-2.md üzerinden doğrula. Ardından yalnız gerekli docs/VERITABANI_MODELI.md, docs/SUPABASE_HAZIRLIK.md, docs/IS_KURALLARI.md, docs/TEST_PLANI.md ve Faz 3 doğrulama kaydını incele.
+AGENTS.md, DURUM.md, roadmap/faz-3.md, docs/devir/faz-3.md ve önceki tamamlanmış docs/devir/faz-2.md kaydını oku. Gerektikçe docs/VERITABANI_MODELI.md, docs/SUPABASE_HAZIRLIK.md ve docs/TEST_PLANI.md dosyalarını incele.
 
-Gerçek engel: Supabase CLI 3.5.0 projects list, “Access token not provided” hatası verdi. Supabase eklentisi bağlı değildi. Chrome/etkileşimli giriş penceresi açma işlemleri otomatik onay incelemesince “blocked by policy” ile reddedildi; kullanıcıya kendi terminalinde CLI giriş komutu verildi. .env.local bulunmadığından anonim API betiği “Doğrulanmış geliştirme projesinin Supabase URL ayarı gerekli.” hatasıyla ağ isteği yapmadan durdu. Bağlantının son durumunu yeniden kontrol et; tamamlandıysa eski engeli tekrarlama. Token/parola/kodu sohbete veya Git'e yazma.
+Kullanıcı Supabase işini ertelemiş, açılan giriş süreci kapatılmıştı. Son CLI hatası “Access token not provided”; .env.local eksik. Migration ve gerçek DB kısıt/RLS/anonim HTTP kontrolleri çalıştırılmadı. Bu devam isteğiyle yetkili bağlantıyı yeniden kontrol et; token, parola veya kodu sohbete/Git'e yazma.
 
-Yerelde hazır dosyalar: supabase/config.toml, supabase/migrations/20261218000000_initial_inventory.sql, supabase/verification/phase3-preflight.sql, supabase/tests/phase3-schema.sql ve scripts/check-db-anon.mjs. SQL/PL/pgSQL sözdizimi kontrolü gerçek migration veya kısıt/RLS testi sayılmaz.
+Hazır dosyalar: supabase/migrations/20261218000000_initial_inventory.sql, supabase/verification/phase3-preflight.sql, supabase/tests/phase3-schema.sql, supabase/config.toml ve scripts/check-db-anon.mjs. ulebuqbhambulpkmewkg geliştirme projesinin adı/bölgesi, sürümü (C kaydı 17.12 / 170012), mevcut şema/izin ve migration geçmişini doğrula. Veriyi sıfırlamadan migration'ı uygula ve gerçek kontrolleri çalıştır.
 
-Yetkili erişim sağlandıktan sonra ulebuqbhambulpkmewkg geliştirme projesinin gerçek adını/bölgesini, PostgreSQL sürümünü (C kaydı 17.12 / 170012), mevcut şema/izinleri ve migration geçmişini doğrula. Var olan kullanıcı/üretim verisini sıfırlama. Yalnız hazırlanan migration'ı inceleyip migration aracıyla uygula; gerçek SQL kısıt/rol kontrollerini ve anonim HTTP kontrolünü çalıştır. Sentetik fixture/grant'lerin geri alındığını doğrula. Stok RPC'si, giriş ekranı veya sonraki fazın işini ekleme.
-
-Gerçek sonuçlarla docs/devir/faz-3.md, DURUM.md, ROADMAP.md, roadmap/faz-3.md, docs/SUPABASE_HAZIRLIK.md ve doğrulama kaydını güncelle. Çalıştırılmayan testi başarılı işaretleme. Mevcut kullanıcı değişikliklerini koru; gerçek değişiklikleri commit et ve yetkili erişim varsa gönder. Git kimliklerini tahmin etme.
-
-Kapanışta yapılanlar, değişen dosyalar, teknik durum, doğrulama, açık konu, Git kaydı ve bir anlama sorusu ver. Yalnız bütün kabul ölçütleri gerçekten geçerse prompts/faz-4-baslat.txt dosyasının TAM içeriğini yeni sohbet için kod bloğunda ver ve dur. Engel sürerse aynı Faz 3 için güncel devam promptunu ver.
+Sonuçları Faz 3 devir/durum/roadmap/doğrulama kayıtlarına işle; değişiklikleri gerçek commit/push ile kaydet. Bütün kabul ölçütleri geçerse prompts/faz-4-baslat.txt dosyasının tam içeriğini yeni sohbet için ver. Engel sürerse Faz 3'ü BLOKE bırak ve aynı fazın devam promptunu ver. Sonraki fazı bu sohbette çalıştırma.

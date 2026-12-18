@@ -4,6 +4,8 @@ Güncelleme: 18 Aralık 2026. C'nin 8 Aralık panel kanıtı aşağıda korunur.
 
 ## D Faz 3 araç bağlantısı — BLOKE
 
+**Son karar (18 Aralık 2026): Kullanıcı “supabase şimdlik iptal ediyoruz” diyerek çalışmayı erteledi.** Supabase CLI'nin kendi akışıyla Chrome açıldı ve görünür giriş terminali de başlatıldı; başarılı CLI bağlantısı doğrulanmadan kullanıcı durdurdu. Açılan giriş süreci ve yardımcı terminal kapatıldı. Aşağıdaki ilk deneme kayıtları tarihsel olarak korunur. Kullanıcı yeniden istemedikçe yeni giriş/migration işlemi yapılmaz; proje veya yerel dosyalar silinmedi, teknoloji kararı değiştirilmedi.
+
 - `npx --yes supabase@3.5.0 projects list --output json` çalıştırıldı; çıkış kodu 1: `Access token not provided. Supply an access token by running supabase login or setting the SUPABASE_ACCESS_TOKEN environment variable.` Kullanıcının giriş talebi sonrasındaki kontrol de aynı sonucu verdi.
 - Eklenti aramasında Supabase bulundu; bağlı değildi. Bağlantı önerildi, tamamlandığı doğrulanmadı.
 - Kullanıcı Chrome'da bağlantının açılmasını istedi. CLI otomatik giriş oturumu doğrulama kodu aşamasına ulaştı ama tamamlanmadan iptal edildi. Kod/bağlantı/token kaydedilmedi. Chrome ve etkileşimli giriş penceresi açma işlemleri otomatik onay incelemesinde `blocked by policy` ile reddedildi; ayrıntılı gerekçe verilmedi. Kullanıcının kendi terminalinde çalıştıracağı CLI giriş komutu paylaşıldı.

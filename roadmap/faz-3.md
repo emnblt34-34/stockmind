@@ -1,7 +1,7 @@
 # Faz 3 - Veritabanı modeli ve migration
 
 - Resmî değerlendirme: D
-- Teknik durum: BLOKE — SQL dosyaları hazır; yetkili Supabase bağlantısı ve gerçek DB kontrolleri eksik.
+- Teknik durum: BLOKE — kullanıcı Supabase çalışmasını şimdilik erteledi; SQL dosyaları hazır, gerçek DB kabulü eksik.
 - Danışman değerlendirmesi: INCELENMEDI
 
 ## Hedef
@@ -37,6 +37,8 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 - [ ] Anonim istemci stok verisine erişemiyor; geliştirme bağlantısı doğrulandı.
 
 ## Gerçek sonuç ve kalan TODO — 18 Aralık 2026
+
+**Son karar:** Kullanıcı Supabase işini şimdilik iptal etti; açılan giriş süreci ve yardımcı terminal kapatıldı. Kullanıcı yeniden devam etmek istediğini belirtmedikçe yeni Supabase işlemi başlatılmaz. Son denemede CLI'nin kendi akışı Chrome'u ve kullanıcı terminalini açabildi; başarılı CLI bağlantısı doğrulanmadı. Aşağıdaki ilk deneme/engel kaydı tarihsel olarak korunur.
 
 [Model/kurulum](../docs/VERITABANI_MODELI.md), migration, salt okunur ön kontrol, geri alınan SQL kontrol seti ve anonim API kontrolü hazır. SQL/PL/pgSQL sözdizimi kontrolü gerçek DB uygulaması sayılmaz. Sonuçlar [Faz 3 devrinde](../docs/devir/faz-3.md) tutulur.
 
