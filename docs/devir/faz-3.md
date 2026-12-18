@@ -20,7 +20,6 @@ Faz 3'ün migration/kısıt/izin kabulü gerçek yerel PostgreSQL'e taşındı. 
 | [Migration](../../supabase/migrations/20261218000000_initial_inventory.sql) | İlk hazırlıktaki dosya değiştirilmeden yerel DB'ye uygulandı: dört tablo, FK/unique/CHECK, indeks, geçmiş koruma trigger'ı, RLS/REVOKE. |
 | [use-postgres.ps1](../../scripts/use-postgres.ps1) | Resmî 17.12-4 Windows ZIP'i SHA-256 ile doğrular; yalnız bin/lib/share çıkarılır, global kurulum yapılmaz. |
 | [local-db.ps1](../../scripts/local-db.ps1) | Start/Stop/Status/Migrate/Test/TestAnonymous/Inspect; DPAPI parolası, loopback/SCRAM, hedef/sürüm kontrolü, migration SHA-256 geçmişi, geri alınan gerçek testler. |
-| .gitattributes | SQL dosyalarında LF; Windows/Linux checkout'larında migration hash tutarlılığı. |
 | [Yerel bootstrap](../../supabase/local/bootstrap.sql) | Yerel roller, minimal Auth FK/test tablosu, özel ortam işareti ve migration geçmişi. Buluta uygulanmaz. |
 | [Ön kontrol](../../supabase/verification/phase3-preflight.sql), [yerel inceleme](../../supabase/verification/phase3-local-inspect.sql) | Gerçek sürüm/locale/izin/metadata; ilk ön kontrolün lc_collate sorgusu pg_database kullanılarak düzeltildi. |
 | [SQL kontrolleri](../../supabase/tests/phase3-schema.sql) | Hazırlanan kontrol seti değişmeden gerçek DB'de çalıştı; 270 PASS. |
@@ -30,7 +29,7 @@ Faz 3'ün migration/kısıt/izin kabulü gerçek yerel PostgreSQL'e taşındı. 
 | DURUM.md, ROADMAP.md, roadmap/faz-3.md, README.md | Yerel başarı, sonraki iş yeni sohbette D4; bulut sonraya bırakıldı. |
 | docs/TEKNOLOJILER.md, docs/TEST_PLANI.md, docs/SUPABASE_HAZIRLIK.md, bu kayıt | Aynı 17.12 sürümüyle yerel doğrulama; bulut ve tam uygulama testleri ayrıca bekliyor. |
 
-Uygulama kaynakları, 16 npm bağımlılığı/kilit, AGENTS.md, C sürüm kanıtı, önceki faz devirleri ve Stitch tasarımları korunur. Önceki devam promptu tarihsel engel içindir; güncel geçiş Faz 4 promptudur.
+Uygulama kaynakları, 16 npm bağımlılığı/kilit, AGENTS.md, mevcut .gitattributes LF/PDF ayarları, C sürüm kanıtı, önceki faz devirleri ve Stitch tasarımları korunur. Önceki devam promptu tarihsel engel içindir; güncel geçiş Faz 4 promptudur.
 
 ## Gerçek ortam ve kararlar
 
@@ -73,7 +72,8 @@ T01–T27 tam uygulama akışları, Supabase giriş/oturum/HTTP, stok RPC atomik
 - Depo: https://github.com/emnblt34-34/stockmind; dal main.
 - İlk hazırlık: `bab46cbd79777c9d03cd5f81c695aed63b79cf48`; ilk kapanış `62dd313d38877cf3d2228dc75ffc8502675f3519`; erteleme `8aeb6c286553794be225e00949b70919256d669b`. Üçü de origin/main üzerinde doğrulanmıştı.
 - Yerel geliştirmeye başlarken HEAD `8aeb6c286553794be225e00949b70919256d669b`, çalışma ağacı temizdi.
-- Bu yerel uygulama/kabul kaydının commit/push bilgisi gerçek işlemden sonra eklenecek; kimlik tahmin edilmez.
+- Yerel uygulama/kabul içerik commit'i: `6fe70363b86ce32244351e90a2b84e964d7c43e8` — `feat: D Faz 3 yerel PostgreSQL ortamini kur ve dogrula`; 22 dosya. origin/main'a gönderildi ve `git ls-remote` aynı kimliği döndürdü; çalışma ağacı temizdi.
+- Gerçek gönderim bilgisi ayrı kapanış commit'inde tutulur. Kapanışta depodaki mevcut genel LF/PDF .gitattributes kuralları korundu; yalnız SQL'e daraltılan ara değişiklik geri alındı. Kapanışın kendi kimliği tahmin edilmez.
 
 ## Öğrenme kontrolü ve sonraki iş
 

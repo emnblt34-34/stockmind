@@ -40,7 +40,7 @@ npm run dev
 
 DB durdurulup yeniden başlatıldı; migration geçmişi korundu ve yeniden `Migrate` çağrısı uygulanmış dosyayı doğru biçimde atladı. Var olan migration'ın içeriği değişirse SHA-256 uyuşmazlığıyla durur; yeni değişiklik yeni migration olmalıdır. Bootstrap/iş şeması ve migration kaydı transaction'larla kurulur.
 
-`.gitattributes` SQL dosyalarında LF satır sonunu sabitler; Windows Git'in CRLF dönüşümü migration hash'ini değiştirmez.
+Depodaki mevcut `.gitattributes` metinlerde LF satır sonunu ve PDF'lerde binary davranışını korur; Windows Git'in CRLF dönüşümü migration hash'ini değiştirmez.
 
 ## Dosyalar ve kimlik bilgileri
 

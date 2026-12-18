@@ -14,6 +14,7 @@
 - D Faz 1 içerik commit'i: 4d531dbc8e77c72ce7b37d196accc63daddcaa1b; 44 dosyalık tasarım/kanıt kaydı main dalına gönderildi, uzak kimlik doğrulandı. Bu gönderim bilgisi ayrı kapanış commit'inde tutulur.
 - D Faz 2 içerik commit'i: 4f57296c5e7147916f4ee8241e0be120dadf48f9; 44 dosyalık uygulama/kanıt kaydı main dalına gönderildi, uzak kimlik eşleşti. Bu gerçek gönderim bilgisi ayrı kapanış commit'inde tutulur.
 - D Faz 3 hazırlık commit'i: bab46cbd79777c9d03cd5f81c695aed63b79cf48; 15 dosyalık model/migration/kontrol ve BLOKE kaydı main dalına gönderildi, uzak kimlik eşleşti. Bu Git sonucu gerçek DB kabulü değildir; gönderim bilgisi ayrı kapanış commit'inde tutulur.
+- D Faz 3 yerel uygulama/kabul commit'i: 6fe70363b86ce32244351e90a2b84e964d7c43e8; yerel PostgreSQL kurulumu, gerçek kontroller ve kayıtlar main dalına gönderildi, uzak kimlik eşleşti. Gönderim bilgisi ayrı kapanış kaydında tutulur.
 - Yerel uygulama: http://127.0.0.1:3000 üzerinde açılışı doğrulandı; yeniden başlatma README.md içinde. Canlı demo henüz oluşturulmadı.
 - Kesin teknoloji sürümleri: Node 24.23.0 / npm 11.21.3, Next 16.5.1, React 19.3.1, TypeScript 6.0.3, Tailwind 4.3.5, PostgreSQL 17.12; tam liste docs/TEKNOLOJILER.md.
 - Takvim: D'nin 15 fazı aynı derste ayrı sohbetlerle sırayla yürütülmek isteniyor; ders süresi ve final tarihi bilinmiyor.

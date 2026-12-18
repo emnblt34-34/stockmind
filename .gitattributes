@@ -1,2 +1,2 @@
-# Keep migration bytes stable across Windows/Linux checkouts for SHA-256 history.
-*.sql text eol=lf
+* text=auto eol=lf
+*.pdf binary
