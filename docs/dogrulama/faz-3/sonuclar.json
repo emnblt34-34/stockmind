@@ -1,0 +1,85 @@
+{
+  "recordedAt": "2026-12-18T12:21:19.043156+00:00",
+  "phase": 3,
+  "technicalStatus": "BLOKE",
+  "projectRefFromPreviousUserEvidence": "ulebuqbhambulpkmewkg",
+  "observedProjectName": null,
+  "observedRegion": null,
+  "observedServerVersion": null,
+  "previousPanelServerVersion": "17.12",
+  "previousPanelServerVersionNum": "170012",
+  "cli": {
+    "version": "3.5.0",
+    "node": "24.23.0",
+    "npm": "11.21.3",
+    "command": "npx --yes supabase@3.5.0 projects list --output json",
+    "exitCode": 1,
+    "error": "Access token not provided. Supply an access token by running supabase login or setting the SUPABASE_ACCESS_TOKEN environment variable."
+  },
+  "browserLaunch": {
+    "requestedByUser": true,
+    "outcome": "REJECTED",
+    "reason": "blocked by policy"
+  },
+  "sqlSyntaxTool": {
+    "name": "pglast",
+    "version": "v7.25",
+    "parserVersion": [
+      17,
+      7
+    ],
+    "installation": "Isolated temporary directory; not an application dependency",
+    "scope": "Syntax only; no database, relation binding or RLS execution"
+  },
+  "sqlFiles": [
+    {
+      "path": "supabase/migrations/20261218000000_initial_inventory.sql",
+      "sha256": "6b03f0c1a77b57ba0c70be6d298237e8bc579032be6f11fbf7f12c2d379417c6",
+      "statementCount": 25,
+      "sqlSyntax": "PASS",
+      "plpgsqlSyntax": "PASS",
+      "databaseExecution": "NOT_RUN"
+    },
+    {
+      "path": "supabase/tests/phase3-schema.sql",
+      "sha256": "07bfdfc777e0b07a395d7e05a43b127280751a863fb418a9fe31b291d76846a0",
+      "statementCount": 11,
+      "sqlSyntax": "PASS",
+      "plpgsqlSyntax": "PASS",
+      "databaseExecution": "NOT_RUN"
+    },
+    {
+      "path": "supabase/verification/phase3-preflight.sql",
+      "sha256": "1ec6f25fa950e05c4c6feaa61c20572a1d99346610fe343346669ce6965e9529",
+      "statementCount": 11,
+      "sqlSyntax": "PASS",
+      "plpgsqlSyntax": "PASS",
+      "databaseExecution": "NOT_RUN"
+    }
+  ],
+  "tomlSyntax": "PASS",
+  "anonApi": {
+    "command": "node --env-file-if-exists=.env.local scripts/check-db-anon.mjs",
+    "exitCode": 1,
+    "outcome": "BLOCKED_BEFORE_NETWORK",
+    "error": "Doğrulanmış geliştirme projesinin Supabase URL ayarı gerekli.",
+    "envLocalPresent": false
+  },
+  "acceptance": {
+    "cleanDevelopmentMigration": "NOT_RUN",
+    "constraintsRejectInvalidData": "NOT_RUN",
+    "anonymousDatabaseAndHttpDenial": "NOT_RUN"
+  },
+  "localChecks": {
+    "biomeLint": { "status": "PASS", "processedFiles": 26 },
+    "nodeSyntax": "PASS",
+    "markdownLinks": { "status": "PASS", "checkedTargets": 96 },
+    "statusConsistency": "PASS: BLOKE; three acceptance items open",
+    "sqlHashConsistency": "PASS",
+    "secretPatternScan": { "status": "PASS", "reviewedFiles": 15, "scope": "Specified patterns only" },
+    "existingApplicationAndVersionFiles": "UNCHANGED",
+    "gitDiffCheck": "PASS"
+  },
+  "typecheckBuildBrowserTests": "NOT_RUN: application, TypeScript and dependencies unchanged",
+  "laterPhaseTestsT01ToT27": "NOT_RUN"
+}

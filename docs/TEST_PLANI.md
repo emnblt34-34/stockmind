@@ -2,6 +2,8 @@
 
 **Durum:** Aşağıdaki T01–T27 işlev kontrolleri henüz çalıştırılmadı. D Faz 2 iskelet kontrolleri ayrı kapsamda tamamlandı; [Faz 2 kaydı](devir/faz-2.md). Sonuçlar ilgili fazın devir kaydına gerçek gözlemle yazılacak.
 
+D Faz 3: [SQL kısıt/rol kontrolü](../supabase/tests/phase3-schema.sql) ve [anonim HTTP kontrolü](../scripts/check-db-anon.mjs) hazırlandı. Yetkili Supabase bağlantısı olmadığı için SQL çalıştırılmadı; HTTP betiği eksik URL ayarında ağ isteği yapmadan durdu. SQL/PL/pgSQL sözdizimi incelemesi DB kabulü veya T02/T03/T25 başarı kanıtı değildir. [Faz 3 gerçek kayıt](devir/faz-3.md). Uygulama uçtan uca testlerinin durumu değişmedi.
+
 | Kimlik | Senaryo | Beklenen sonuç | Aşama / D fazı |
 |---|---|---|---|
 | T01 | Yönetici giriş ve çıkışı | Girişte erişim var, çıkışta korunan işlem yok | D4 |

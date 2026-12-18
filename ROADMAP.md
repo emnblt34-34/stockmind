@@ -9,7 +9,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 | A | [Proje dosyası, künye ve GitHub](asamalar/A.md) | Hazırlık; faz değil | TAMAMLANDI |
 | B | [Proje makalesi ve kapsam](asamalar/B.md) | Hazırlık; faz değil | TAMAMLANDI (belge); öğrenci anlatımı bekliyor |
 | C | [Yol haritası, sürümler ve AI kuralları](asamalar/C.md) | Hazırlık; faz değil | TAMAMLANDI |
-| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | DEVAM_EDIYOR; Faz 1–2 TAMAMLANDI |
+| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | DEVAM_EDIYOR; Faz 1–2 TAMAMLANDI, Faz 3 BLOKE |
 | E | [Üretim ortamına hazırlık](asamalar/E.md) | D sonrasında; faz değil | PLANLANDI |
 | F | [Canlı yayın ve final teslim](asamalar/F.md) | E sonrasında; faz değil | PLANLANDI |
 
@@ -19,7 +19,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 |---|---|---|---|
 | 1 | [Stitch tasarımı ve kullanıcı akışları](roadmap/faz-1.md) | D | TAMAMLANDI |
 | 2 | [Yerelde çalışan uygulama iskeleti](roadmap/faz-2.md) | D | TAMAMLANDI |
-| 3 | [Veritabanı modeli ve migration](roadmap/faz-3.md) | D | PLANLANDI |
+| 3 | [Veritabanı modeli ve migration](roadmap/faz-3.md) | D | BLOKE — araç bağlantısı ve gerçek DB kabulü eksik |
 | 4 | [Giriş ve erişim denetimi](roadmap/faz-4.md) | D | PLANLANDI |
 | 5 | [Kategori yönetimi](roadmap/faz-5.md) | D | PLANLANDI |
 | 6 | [Ürün yönetimi](roadmap/faz-6.md) | D | PLANLANDI |
@@ -37,7 +37,9 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 
 15 Aralık 2026 Faz 1 tamamlandı: A/B/C ön koşulları doğrulandı. İlk Stitch erişim engeli kullanıcı ZIP'iyle giderildi; 12 HTML, gerçek tasarım sistemi belgesi, altı temel ekran/akış, 19 PNG ve masaüstü/dar ekran incelemesi kaydedildi. [Devir](docs/devir/faz-1.md), [tasarım kayıtları](docs/tasarim/README.md). O kapanışta Faz 2–15 başlatılmamıştı.
 
-18 Aralık 2026 Faz 2 tamamlandı: C ile aynı tam sürümler, yeni npm kilidi, temiz kurulum, Biome lint, TypeScript kontrolü ve Next build doğrulandı. Dört sayfa için 1440/768/390/320 px genişliklerde 16 açılış/taşma kontrolü; gezinme, klavye ve mobil menü kontrolleri geçti. [Faz 2 devir kaydı](docs/devir/faz-2.md). Sonraki iş yeni sohbette Faz 3; Faz 3–15 başlatılmadı.
+18 Aralık 2026 Faz 2 tamamlandı: C ile aynı tam sürümler, yeni npm kilidi, temiz kurulum, Biome lint, TypeScript kontrolü ve Next build doğrulandı. Dört sayfa için 1440/768/390/320 px genişliklerde 16 açılış/taşma kontrolü; gezinme, klavye ve mobil menü kontrolleri geçti. [Faz 2 devir kaydı](docs/devir/faz-2.md). O kapanışta Faz 3–15 başlatılmamıştı.
+
+18 Aralık 2026 Faz 3 başlatıldı, **BLOKE**: dört tablo, kısıt/indeks, RLS/REVOKE migration'ı, SQL ve anonim API kontrolleri hazırlandı. CLI `Access token not provided` hatası verdi; eklenti bağlı değil. Gerçek geliştirme projesine migration uygulanmadı, DB kısıt/RLS/HTTP kabulü yapılmadı. [Faz 3 devri](docs/devir/faz-3.md), [model](docs/VERITABANI_MODELI.md). Sonraki iş [aynı Faz 3'ün devamı](prompts/faz-3-devam.txt); Faz 4–15 başlatılmadı.
 
 A, B ve C hazırlıkları tamamlanır. D'nin 15 fazı aynı proje içinde, sırayla ve her biri yeni AI sohbetinde yürütülür. Her fazın sonunda gerçek kontrol/devir kaydı yazılır. Başarılı Faz 1-14 sonunda sonraki fazın komutu; Faz 15 sonunda E komutu; E sonunda F komutu verilir. Final teslim özeti yalnız F sonunda verilir. Sonraki iş otomatik çalıştırılmaz.
 

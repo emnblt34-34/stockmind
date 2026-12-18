@@ -1,6 +1,24 @@
 # Supabase geliştirme ortamı hazırlığı
 
-Güncelleme: 8 Aralık 2026. C aşamasının hesap/proje erişimi ve PostgreSQL sürümü kabul maddesi izlenir. İş tabloları ve migration D Faz 3'te oluşturulacaktır.
+Güncelleme: 18 Aralık 2026. C'nin 8 Aralık panel kanıtı aşağıda korunur. D Faz 3 migration dosyaları yerelde hazır; sunucuya uygulanmış değildir.
+
+## D Faz 3 araç bağlantısı — BLOKE
+
+- `npx --yes supabase@3.5.0 projects list --output json` çalıştırıldı; çıkış kodu 1: `Access token not provided. Supply an access token by running supabase login or setting the SUPABASE_ACCESS_TOKEN environment variable.` Kullanıcının giriş talebi sonrasındaki kontrol de aynı sonucu verdi.
+- Eklenti aramasında Supabase bulundu; bağlı değildi. Bağlantı önerildi, tamamlandığı doğrulanmadı.
+- Kullanıcı Chrome'da bağlantının açılmasını istedi. CLI otomatik giriş oturumu doğrulama kodu aşamasına ulaştı ama tamamlanmadan iptal edildi. Kod/bağlantı/token kaydedilmedi. Chrome ve etkileşimli giriş penceresi açma işlemleri otomatik onay incelemesinde `blocked by policy` ile reddedildi; ayrıntılı gerekçe verilmedi. Kullanıcının kendi terminalinde çalıştıracağı CLI giriş komutu paylaşıldı.
+- `.env.local` ve Supabase bağlantı ortam değişkenleri bulunmadı. Anonim API kontrolü eksik URL'de durdu; ağ üzerinden erişim reddi test edilmiş sayılmaz.
+- Proje adı/bölgesi, güncel PostgreSQL tam sürümü, tablo/işlev izinleri ve migration geçmişi **yeniden gözlenemedi**. C'deki 17.12 / 170012 kaydı güncel asistan sorgusu gibi sunulmaz.
+- [Migration ve güvenli uygulama sırası](VERITABANI_MODELI.md), [salt okunur ön kontrol](../supabase/verification/phase3-preflight.sql), [Faz 3 devri](devir/faz-3.md). Var olan veri sıfırlanmadı; yeni proje/ücretli kaynak oluşturulmadı.
+
+Kullanıcının kendi PowerShell terminalinde, proje kökünden:
+
+```powershell
+. .\scripts\use-node.ps1
+npx --yes supabase@3.5.0 login --name stockmind-d3 --output-format text --agent no
+```
+
+Girişten sonra proje referansı `ulebuqbhambulpkmewkg` ve ortam doğrulanarak aynı Faz 3'e devam edilir. Token, parola veya doğrulama kodu sohbete gönderilmez.
 
 ## Mevcut durum
 

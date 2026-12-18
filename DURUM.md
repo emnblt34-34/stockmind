@@ -1,11 +1,11 @@
 # Güncel proje durumu
 
 - Güncelleme: 18 Aralık 2026.
-- Son yapılan iş: D Faz 2 tamamlandı. C ile aynı 16 tam paket sürümüyle Next.js iskeleti, gerçek npm kilidi, ortak bileşenler ve dört önizleme sayfası kuruldu. Lint, typecheck, build, temiz npm ci ve 16 sayfa/boyut tarayıcı kontrolü geçti. Ayrıntılar docs/devir/faz-2.md içindedir.
-- Aktif ana aşama: D — DEVAM_EDIYOR; Faz 2 teknik olarak TAMAMLANDI.
-- Aktif D faz numarası: 2 — TAMAMLANDI; Faz 3 henüz başlamadı.
+- Son yapılan iş: D Faz 3 veri modeli, migration ve doğrulama dosyaları hazırlandı. Yetkili Supabase bağlantısı kurulamadığı için gerçek migration/kısıt/RLS kabulü yapılamadı; Faz 3 BLOKE. Ayrıntılar docs/devir/faz-3.md içindedir.
+- Aktif ana aşama: D — DEVAM_EDIYOR; Faz 3 bağlantı nedeniyle BLOKE.
+- Aktif D faz numarası: 3 — BLOKE; Faz 4 başlatılmadı.
 - Teknik olarak tamamlanan D fazları: 1, 2.
-- Sonraki iş: Yeni sohbette D Faz 3 — Veritabanı modeli ve migration; prompts/faz-3-baslat.txt.
+- Sonraki iş: Aynı D Faz 3'te yetkili bağlantı, gerçek migration ve DB kontrollerini tamamla; prompts/faz-3-devam.txt. Faz 4'e geçme.
 - GitHub hesabı: Kullanıcının verdiği emnblt34-34.
 - GitHub görünürlüğü: emnblt34-34/stockmind herkese açık (public). Başlangıçtaki private tercih, kullanıcının 8 Aralık 2026 tarihli açık talebiyle değiştirildi.
 - Gerçek depo URL'si / ilk commit: https://github.com/emnblt34-34/stockmind — 883a6f93369d6a33da4149fdec9c0a5da2d1c705; main dalına push ve uzak dosya ağacı doğrulandı. Kapanış kaydı sonraki dokümantasyon commit'inde tutulur.
@@ -22,7 +22,7 @@
 | A | TAMAMLANDI | INCELENMEDI |
 | B | TAMAMLANDI (belge); öğrenci anlatımı bekliyor | INCELENMEDI |
 | C | TAMAMLANDI | INCELENMEDI |
-| D (Faz 1-15) | DEVAM_EDIYOR; Faz 1–2 TAMAMLANDI, Faz 3–15 PLANLANDI | INCELENMEDI |
+| D (Faz 1-15) | DEVAM_EDIYOR; Faz 1–2 TAMAMLANDI, Faz 3 BLOKE, Faz 4–15 PLANLANDI | INCELENMEDI |
 | E | PLANLANDI | INCELENMEDI |
 | F | PLANLANDI | INCELENMEDI |
 
@@ -51,4 +51,4 @@ C teslim kaydı (11 Aralık 2026): StockMind_C_Bolumu_Teslim.zip, İndirilenler 
 
 Depo görünürlük kaydı (8 Aralık 2026): Codex, Git/GitHub CLI ve Python kullanıldı. Uzak depo emnblt34-34/stockmind, başlangıç görünürlüğü PRIVATE ve yetki ADMIN olarak doğrulandı. Git geçmişindeki 121 dosya nesnesinde denetlenen token, özel anahtar, parolalı bağlantı, oturum bağlantısı ve JWT örüntüleri bulunmadı; GitHub Actions çalışması yoktu. Kullanıcının talebiyle görünürlük PUBLIC yapıldı. GitHub CLI PUBLIC, kimlik doğrulamasız API isteği HTTP 200 / private=false döndürdü. README.md, 00_BASLA.md, docs/DAGITIM.md ve bu dosya güncellendi; görünürlük değişikliği GitHub ayarıdır, belge değişiklikleri ayrı Git commit'iyle kaydedilir. Önceki aşama devirlerindeki private ifadeleri o tarihteki durumu anlatır.
 
-D Faz 2 teknik olarak tamamlandı; [Faz 2 devir kaydı](docs/devir/faz-2.md) gerçek kontrolleri ve sınırları içerir. prompts/faz-3-baslat.txt dosyasının tam içeriğiyle D Faz 3 yalnız yeni sohbette başlatılır. Önceki C/Faz 1 kayıtları tarihsel olarak korunur. Faz 2'yi engelleyen teknik konu yok; Supabase araç bağlantısı, DB/RLS, oturum ve stok işlemleri ilgili sonraki fazlarda yapılacak. T01–T27 başarılı işaretlenmedi.
+D Faz 2 teknik olarak tamamlandı; [Faz 2 devir kaydı](docs/devir/faz-2.md) korunur. D Faz 3 bu sohbette başlatıldı; [model](docs/VERITABANI_MODELI.md), migration ve kontrol dosyaları hazır. CLI 3.5.0 proje listelemesi `Access token not provided` hatası verdi. Eklenti bağlantısı yok. Kullanıcının istediği Chrome/etkileşimli giriş penceresini açma işlemleri otomatik onay incelemesinde `blocked by policy` ile reddedildi; kendi terminalinde giriş komutu paylaşıldı. Gerçek bağlantı/migration/DB sürümü/izin sonucu ve anonim HTTP kontrolü henüz yok. `.env.local` eksik; API kontrolü URL ayarında durdu. Devam yalnız [Faz 3 devam promptu](prompts/faz-3-devam.txt) ile; [Faz 3 devri](docs/devir/faz-3.md) esas alınır. Faz 4 başlatılmadı; T01–T27 başarılı işaretlenmedi.

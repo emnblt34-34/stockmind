@@ -1,0 +1,13 @@
+# CLI yerel yapılandırma kimliği; uzak proje kimliği veya bağlantı kanıtı değildir.
+project_id = "stockmind"
+
+[db]
+major_version = 17
+
+[db.migrations]
+enabled = true
+schema_paths = []
+
+[db.seed]
+enabled = false
+sql_paths = []

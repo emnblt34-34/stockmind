@@ -25,6 +25,8 @@ Kişisel ve ders künye alanlarını kullanıcı kendisi dolduracaktır. Eksik a
 
 A/B/C teknik hazırlıkları ve D Faz 1–2 tamamlandı. Stitch tasarımına dayalı uygulama iskeleti yerelde açılıyor; dört sayfa, ortak gezinme, mobil menü ve boş durumlar mevcut. Lint, tip kontrolü, build ve sınırlı tarayıcı kontrolleri gerçek uygulamada çalıştırıldı. Ürün/stok işlemleri, oturum, veritabanı bağlantısı ve canlı yayın henüz uygulanmadı. Öğrencinin kendi anlatımı ve danışman değerlendirmesi bekliyor. Künye alanlarını kullanıcı dolduracak. Güncel durum: [DURUM.md](DURUM.md); kapsam ve kanıt: [Faz 2 devir kaydı](docs/devir/faz-2.md).
 
+D Faz 3'ün [veri modeli/migration ve kontrol dosyaları](docs/VERITABANI_MODELI.md) hazırdır. Yetkili Supabase araç bağlantısı eksik olduğundan sunucuya uygulanmadı; Faz 3 **BLOKE**. [Gerçek sonuç ve devam kaydı](docs/devir/faz-3.md). Sonraki faza geçilmez.
+
 ## Ürün kapsamı
 
 Tek işletme, tek depo ve tek yetkili yönetici için Türkçe web uygulaması. Ürün/kategori kayıtları; adet bazlı stok giriş-çıkışları; hareket geçmişi; arama/filtre; CSV raporu; temel panel ve açıklanabilir stok önerileri.

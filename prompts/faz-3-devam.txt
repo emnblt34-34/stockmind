@@ -1,0 +1,13 @@
+StockMind projesinde yalnız D Faz 3: Veritabanı modeli ve migration işine devam et. Faz 4'ü başlatma.
+
+Önce AGENTS.md, DURUM.md, roadmap/faz-3.md ve docs/devir/faz-3.md dosyalarını oku. Önceki fazın teknik tamamlanmasını docs/devir/faz-2.md üzerinden doğrula. Ardından yalnız gerekli docs/VERITABANI_MODELI.md, docs/SUPABASE_HAZIRLIK.md, docs/IS_KURALLARI.md, docs/TEST_PLANI.md ve Faz 3 doğrulama kaydını incele.
+
+Gerçek engel: Supabase CLI 3.5.0 projects list, “Access token not provided” hatası verdi. Supabase eklentisi bağlı değildi. Chrome/etkileşimli giriş penceresi açma işlemleri otomatik onay incelemesince “blocked by policy” ile reddedildi; kullanıcıya kendi terminalinde CLI giriş komutu verildi. .env.local bulunmadığından anonim API betiği “Doğrulanmış geliştirme projesinin Supabase URL ayarı gerekli.” hatasıyla ağ isteği yapmadan durdu. Bağlantının son durumunu yeniden kontrol et; tamamlandıysa eski engeli tekrarlama. Token/parola/kodu sohbete veya Git'e yazma.
+
+Yerelde hazır dosyalar: supabase/config.toml, supabase/migrations/20261218000000_initial_inventory.sql, supabase/verification/phase3-preflight.sql, supabase/tests/phase3-schema.sql ve scripts/check-db-anon.mjs. SQL/PL/pgSQL sözdizimi kontrolü gerçek migration veya kısıt/RLS testi sayılmaz.
+
+Yetkili erişim sağlandıktan sonra ulebuqbhambulpkmewkg geliştirme projesinin gerçek adını/bölgesini, PostgreSQL sürümünü (C kaydı 17.12 / 170012), mevcut şema/izinleri ve migration geçmişini doğrula. Var olan kullanıcı/üretim verisini sıfırlama. Yalnız hazırlanan migration'ı inceleyip migration aracıyla uygula; gerçek SQL kısıt/rol kontrollerini ve anonim HTTP kontrolünü çalıştır. Sentetik fixture/grant'lerin geri alındığını doğrula. Stok RPC'si, giriş ekranı veya sonraki fazın işini ekleme.
+
+Gerçek sonuçlarla docs/devir/faz-3.md, DURUM.md, ROADMAP.md, roadmap/faz-3.md, docs/SUPABASE_HAZIRLIK.md ve doğrulama kaydını güncelle. Çalıştırılmayan testi başarılı işaretleme. Mevcut kullanıcı değişikliklerini koru; gerçek değişiklikleri commit et ve yetkili erişim varsa gönder. Git kimliklerini tahmin etme.
+
+Kapanışta yapılanlar, değişen dosyalar, teknik durum, doğrulama, açık konu, Git kaydı ve bir anlama sorusu ver. Yalnız bütün kabul ölçütleri gerçekten geçerse prompts/faz-4-baslat.txt dosyasının TAM içeriğini yeni sohbet için kod bloğunda ver ve dur. Engel sürerse aynı Faz 3 için güncel devam promptunu ver.

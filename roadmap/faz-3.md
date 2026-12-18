@@ -1,7 +1,7 @@
 # Faz 3 - Veritabanı modeli ve migration
 
 - Resmî değerlendirme: D
-- Teknik durum: PLANLANDI
+- Teknik durum: BLOKE — SQL dosyaları hazır; yetkili Supabase bağlantısı ve gerçek DB kontrolleri eksik.
 - Danışman değerlendirmesi: INCELENMEDI
 
 ## Hedef
@@ -20,20 +20,29 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 
 ## Yapılacaklar
 
-- [ ] Ürün, kategori, stok hareketi ve izinli kullanıcı ilişkilerini tanımla.
-- [ ] SKU benzersizliği, pozitif hareket miktarı, negatif olmayan bakiye ve yabancı anahtar kısıtlarını ekle.
-- [ ] İzleme başlangıcı, arşiv durumu, işlem kimliği ve tarih/saat alanlarını iş kurallarıyla eşleştir.
-- [ ] Şemayı migration dosyalarıyla kur; gerekli indeksleri ekle ve geliştirme veritabanında doğrula.
+- [x] Ürün, kategori, stok hareketi ve izinli kullanıcı ilişkilerini tanımla.
+- [x] SKU benzersizliği, pozitif hareket miktarı, negatif olmayan bakiye ve yabancı anahtar kısıtlarını migration dosyasına ekle; gerçek DB sonucu henüz yok.
+- [x] İzleme başlangıcı, arşiv durumu, işlem kimliği ve tarih/saat alanlarını iş kurallarıyla eşleştir.
+- [x] Migration dosyasını ve gerekli indeksleri hazırla.
+- [ ] Migration'ı geliştirme veritabanına uygula ve doğrula.
 - [ ] C'de doğrulanan geliştirme proje referansını ve PostgreSQL sürümünü kontrol et; migration için doğru ortamı kullan. Var olan kullanıcı/üretim verisini sıfırlama.
 - [ ] C'nin veritabanı kanıtı kullanıcı panelinden geldi; CLI/MCP bağlantısı henüz kurulmadı. Migration öncesinde yetkili araç erişimini tamamla ve projenin görünen adı/bölgesi ile gerçek tablo/işlev izinlerini doğrula.
-- [ ] Dışa açık tabloları başlangıçta erişime kapalı tut; kullanıcı erişim politikalarını D'nin 4. fazına bırak.
-- [ ] Yalnız sentetik veri kullan; bakiyeyi geçmişten kopuk doldurma.
+- [x] Migration'a RLS ve tablo/işlev REVOKE ekle; kullanıcı erişim politikalarını D'nin 4. fazına bırak. Sunucudaki erişim reddi henüz doğrulanmadı.
+- [x] Kalıcı seed ekleme; SQL kontrollerini yalnız transaction sonunda geri alınan sentetik verilerle hazırla. Bakiye fixture'ını hareketiyle birlikte tanımla.
 
 ## Kabul ölçütleri
 
 - [ ] Migration temiz geliştirme veritabanına uygulanabiliyor.
 - [ ] İlişkiler ve temel kısıtlar hatalı veriyi reddediyor.
 - [ ] Anonim istemci stok verisine erişemiyor; geliştirme bağlantısı doğrulandı.
+
+## Gerçek sonuç ve kalan TODO — 18 Aralık 2026
+
+[Model/kurulum](../docs/VERITABANI_MODELI.md), migration, salt okunur ön kontrol, geri alınan SQL kontrol seti ve anonim API kontrolü hazır. SQL/PL/pgSQL sözdizimi kontrolü gerçek DB uygulaması sayılmaz. Sonuçlar [Faz 3 devrinde](../docs/devir/faz-3.md) tutulur.
+
+CLI 3.5.0 `projects list` gerçek hatası: `Access token not provided. Supply an access token by running supabase login or setting the SUPABASE_ACCESS_TOKEN environment variable.` Supabase eklentisi bağlı görünmüyor. Kullanıcı Chrome üzerinden giriş istedi; Chrome/etkileşimli pencere açma işlemi otomatik onay incelemesince `blocked by policy` ile reddedildi. Kullanıcının kendi terminalinde giriş komutu paylaşıldı; başarı henüz doğrulanmadı. `.env.local` yok; anonim API kontrolü URL eksikliğinde ağ isteği yapmadan durdu.
+
+Kalan işler: yetkili bağlantı, gerçek proje adı/bölgesi ve 17.12 sürüm karşılaştırması, mevcut şema/izin/migration geçmişi incelemesi, migration uygulaması, SQL kısıt/RLS ve HTTP anonim kontrolleri. Kabul ölçütlerinin üçü de açık. Faz 4 başlatılmadı; devam komutu [aynı Faz 3 içindir](../prompts/faz-3-devam.txt).
 
 ## Dört kalite odağı
 
