@@ -72,7 +72,9 @@ Typecheck/build ve tarayıcı kontrolleri bu fazda çalıştırılmadı; uygulam
 
 - Depo: https://github.com/emnblt34-34/stockmind; dal main.
 - Başlangıç HEAD: `3b7d9a88a1657e73b2035d9f909c5db916998dcb`.
-- Bu kayıt hazırlanırken Faz 3 commit/push henüz yapılmamıştı. Gerçek içerik commit'i ve doğrulanan gönderim sonucu işlemden sonra ayrı kapanış kaydıyla eklenecek; kimlik tahmin edilmez.
+- İçerik commit'i: `bab46cbd79777c9d03cd5f81c695aed63b79cf48` — `feat: D Faz 3 veritabani modelini ve migration kontrollerini hazirla`; 15 dosya.
+- `git diff --cached --check` geçti. İçerik commit'i `origin/main` dalına başarıyla gönderildi; `git ls-remote origin refs/heads/main` aynı tam kimliği döndürdü. Gönderim sonrası çalışma ağacı temizdi.
+- Bu gerçek gönderim bilgisi ayrı kapanış commit'inde tutulur; kaydın kendi commit kimliği tahmin edilmez. Commit/push başarısı Faz 3 DB kabulünün tamamlandığı anlamına gelmez.
 
 ## Öğrenme kontrolü ve devam
 
