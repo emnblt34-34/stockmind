@@ -3,6 +3,7 @@ import { PageHeading } from "@/components/layout/page-heading";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Icon, type IconName } from "@/components/ui/icon";
+import { requireAdmin } from "@/lib/auth/access";
 
 const summaries: { label: string; unit: string; icon: IconName }[] = [
   { label: "Aktif ürün", unit: "ürün", icon: "box" },
@@ -10,7 +11,8 @@ const summaries: { label: string; unit: string; icon: IconName }[] = [
   { label: "Kritik stoktaki ürün", unit: "ürün", icon: "chart" },
 ];
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  await requireAdmin();
   return (
     <div className="page-stack">
       <PageHeading

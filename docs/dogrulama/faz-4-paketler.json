@@ -1,0 +1,9 @@
+{
+  "checkedOn": "2026-12-18",
+  "scope": "D Faz 4 local identity and PostgreSQL driver additions; C versions unchanged",
+  "packages": [
+    { "package": "better-auth", "version": "1.7.30", "reason": "Maintained local password and database session implementation" },
+    { "package": "pg", "version": "8.23.1", "reason": "PostgreSQL server driver and transaction-scoped pool clients" },
+    { "package": "@types/pg", "version": "8.23.1", "reason": "TypeScript declarations for pg" }
+  ]
+}

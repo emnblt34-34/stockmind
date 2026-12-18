@@ -1,0 +1,165 @@
+{
+  "checkedAt": "2026-12-18T16:02:49.409Z",
+  "node": "v24.23.0",
+  "npm": "11.21.3",
+  "nvmrc": "24.23.0",
+  "engines": {
+    "node": "24.x",
+    "npm": "11.21.3"
+  },
+  "packageManager": "npm@11.21.3",
+  "lockfileVersion": 3,
+  "lockSha256": "e34221745886eb26ff898f5e34f9c967e48a543254bfced07780a35f61a4854e",
+  "packages": [
+    {
+      "name": "next",
+      "selected": "16.5.1",
+      "manifest": "16.5.1",
+      "locked": "16.5.1",
+      "installed": "16.5.1"
+    },
+    {
+      "name": "react",
+      "selected": "19.3.1",
+      "manifest": "19.3.1",
+      "locked": "19.3.1",
+      "installed": "19.3.1"
+    },
+    {
+      "name": "react-dom",
+      "selected": "19.3.1",
+      "manifest": "19.3.1",
+      "locked": "19.3.1",
+      "installed": "19.3.1"
+    },
+    {
+      "name": "typescript",
+      "selected": "6.0.3",
+      "manifest": "6.0.3",
+      "locked": "6.0.3",
+      "installed": "6.0.3"
+    },
+    {
+      "name": "tailwindcss",
+      "selected": "4.3.5",
+      "manifest": "4.3.5",
+      "locked": "4.3.5",
+      "installed": "4.3.5"
+    },
+    {
+      "name": "@tailwindcss/postcss",
+      "selected": "4.3.5",
+      "manifest": "4.3.5",
+      "locked": "4.3.5",
+      "installed": "4.3.5"
+    },
+    {
+      "name": "postcss",
+      "selected": "8.5.34",
+      "manifest": "8.5.34",
+      "locked": "8.5.34",
+      "installed": "8.5.34"
+    },
+    {
+      "name": "@supabase/supabase-js",
+      "selected": "2.120.0",
+      "manifest": "2.120.0",
+      "locked": "2.120.0",
+      "installed": "2.120.0"
+    },
+    {
+      "name": "@supabase/ssr",
+      "selected": "0.12.7",
+      "manifest": "0.12.7",
+      "locked": "0.12.7",
+      "installed": "0.12.7"
+    },
+    {
+      "name": "vitest",
+      "selected": "5.1.2",
+      "manifest": "5.1.2",
+      "locked": "5.1.2",
+      "installed": "5.1.2"
+    },
+    {
+      "name": "vite",
+      "selected": "8.4.2",
+      "manifest": "8.4.2",
+      "locked": "8.4.2",
+      "installed": "8.4.2"
+    },
+    {
+      "name": "@playwright/test",
+      "selected": "1.65.2",
+      "manifest": "1.65.2",
+      "locked": "1.65.2",
+      "installed": "1.65.2"
+    },
+    {
+      "name": "@types/node",
+      "selected": "24.19.4",
+      "manifest": "24.19.4",
+      "locked": "24.19.4",
+      "installed": "24.19.4"
+    },
+    {
+      "name": "@types/react",
+      "selected": "19.3.3",
+      "manifest": "19.3.3",
+      "locked": "19.3.3",
+      "installed": "19.3.3"
+    },
+    {
+      "name": "@types/react-dom",
+      "selected": "19.3.0",
+      "manifest": "19.3.0",
+      "locked": "19.3.0",
+      "installed": "19.3.0"
+    },
+    {
+      "name": "@biomejs/biome",
+      "selected": "2.6.10",
+      "manifest": "2.6.10",
+      "locked": "2.6.10",
+      "installed": "2.6.10"
+    },
+    {
+      "name": "better-auth",
+      "selected": "1.7.30",
+      "manifest": "1.7.30",
+      "locked": "1.7.30",
+      "installed": "1.7.30"
+    },
+    {
+      "name": "pg",
+      "selected": "8.23.1",
+      "manifest": "8.23.1",
+      "locked": "8.23.1",
+      "installed": "8.23.1"
+    },
+    {
+      "name": "@types/pg",
+      "selected": "8.23.1",
+      "manifest": "8.23.1",
+      "locked": "8.23.1",
+      "installed": "8.23.1"
+    }
+  ],
+  "differencesFromC": [
+    {
+      "package": "better-auth",
+      "version": "1.7.30",
+      "reason": "Maintained local password and database session implementation"
+    },
+    {
+      "package": "pg",
+      "version": "8.23.1",
+      "reason": "PostgreSQL server driver and transaction-scoped pool clients"
+    },
+    {
+      "package": "@types/pg",
+      "version": "8.23.1",
+      "reason": "TypeScript declarations for pg"
+    }
+  ]
+}

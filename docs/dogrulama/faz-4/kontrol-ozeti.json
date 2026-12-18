@@ -1,0 +1,43 @@
+{
+  "checkedAt": "2026-12-18T16:03:53.789884+00:00",
+  "scope": "D4 local documentation and source verification",
+  "markdownLinksChecked": 127,
+  "changedFilesCheckedForSecretPatterns": 56,
+  "runtimeSecretMatches": 0,
+  "preservedDraftFiles": [
+    "supabase/config.toml",
+    "supabase/admin/allow-user.sql",
+    "supabase/migrations/20261218010000_admin_access.sql",
+    "src/lib/supabase/server.ts",
+    "src/lib/supabase/config.ts"
+  ],
+  "initialDraftPathCount": 27,
+  "sourceSha256": {
+    "supabase/migrations/20261218000000_initial_inventory.sql": "6b03f0c1a77b57ba0c70be6d298237e8bc579032be6f11fbf7f12c2d379417c6",
+    "supabase/migrations/20261218010000_admin_access.sql": "41b11fc28ef352a314f16fcd0892247347d7d18d4ffc5e98558ecdfb8913f76c",
+    "supabase/local/phase4-identity.sql": "4ea4b34798ade1dba20e5433d1dd244ab0eb03187d1327d691813aff28ad2d83",
+    "supabase/local/phase4-identity-defaults.sql": "6f95c95d3a10c6ca844bfa3e631bcc107c0c1a0885b570a1d656e145a21176a2",
+    "supabase/local/phase4-auth-contract.sql": "73fe798c3580d0173bf096c06527cf4b1e5fc8b43584a1df94f302364bfdec1b",
+    "scripts/check-auth.mjs": "8440a0ecd8419ac44628db3edaa646e07ea127f9cac6830710fd46916e6c7af9",
+    "src/app/giris/actions.ts": "ef3a974f213fa892e13108528890b445169d91b141b85f3c8aee3a249ee937ab",
+    "src/lib/db/admin-transaction.ts": "a817ff95f7ee89b36873584147dff3e62ff4f67afcf3248e6213477223b49e64",
+    "package-lock.json": "e34221745886eb26ff898f5e34f9c967e48a543254bfced07780a35f61a4854e"
+  },
+  "commands": {
+    "phase3SqlBeforeMigration": "270 PASS, rollback verified",
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "build": "PASS",
+    "npmCiStrictPeersAndEngines": "PASS",
+    "npmAudit": "0 known vulnerabilities",
+    "versionCheck": "19 exact packages matched; original 16 unchanged",
+    "developmentAcceptance": "24 groups PASS",
+    "productionAcceptance": "25 groups PASS",
+    "repeatSetup": "PASS; hashes matched, existing migrations skipped"
+  },
+  "notRun": [
+    "Remote Supabase",
+    "T03-T27 complete application flows",
+    "Phase 5"
+  ]
+}

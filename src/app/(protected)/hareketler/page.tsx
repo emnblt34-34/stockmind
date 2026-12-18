@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { PageHeading } from "@/components/layout/page-heading";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
+import { requireAdmin } from "@/lib/auth/access";
 
 export const metadata: Metadata = { title: "Stok hareketleri" };
 
-export default function MovementsPage() {
+export default async function MovementsPage() {
+  await requireAdmin();
   return (
     <div className="page-stack">
       <PageHeading

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Source_Code_Pro } from "next/font/google";
-import { AppShell } from "@/components/layout/app-shell";
 import "./globals.css";
 
 const inter = Inter({
@@ -26,7 +25,7 @@ export default function RootLayout({
   return (
     <html lang="tr">
       <body className={`${inter.variable} ${sourceCode.variable}`}>
-        <AppShell>{children}</AppShell>
+        {children}
       </body>
     </html>
   );

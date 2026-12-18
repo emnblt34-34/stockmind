@@ -9,7 +9,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 | A | [Proje dosyası, künye ve GitHub](asamalar/A.md) | Hazırlık; faz değil | TAMAMLANDI |
 | B | [Proje makalesi ve kapsam](asamalar/B.md) | Hazırlık; faz değil | TAMAMLANDI (belge); öğrenci anlatımı bekliyor |
 | C | [Yol haritası, sürümler ve AI kuralları](asamalar/C.md) | Hazırlık; faz değil | TAMAMLANDI |
-| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | DEVAM_EDIYOR; Faz 1–3 TAMAMLANDI, Faz 4 DEVAM_EDIYOR |
+| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | DEVAM_EDIYOR; Faz 1–4 TAMAMLANDI, Faz 5–15 PLANLANDI |
 | E | [Üretim ortamına hazırlık](asamalar/E.md) | D sonrasında; faz değil | PLANLANDI |
 | F | [Canlı yayın ve final teslim](asamalar/F.md) | E sonrasında; faz değil | PLANLANDI |
 
@@ -20,7 +20,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 | 1 | [Stitch tasarımı ve kullanıcı akışları](roadmap/faz-1.md) | D | TAMAMLANDI |
 | 2 | [Yerelde çalışan uygulama iskeleti](roadmap/faz-2.md) | D | TAMAMLANDI |
 | 3 | [Veritabanı modeli ve migration](roadmap/faz-3.md) | D | TAMAMLANDI — gerçek yerel PostgreSQL 17.12 |
-| 4 | [Yerel PostgreSQL bağlantısı ve yönetici girişi](roadmap/faz-4.md) | D | DEVAM_EDIYOR |
+| 4 | [Yerel PostgreSQL bağlantısı ve yönetici girişi](roadmap/faz-4.md) | D | TAMAMLANDI — yerel T01–T02 |
 | 5 | [Kategori yönetimi](roadmap/faz-5.md) | D | PLANLANDI |
 | 6 | [Ürün yönetimi](roadmap/faz-6.md) | D | PLANLANDI |
 | 7 | [Açılış stoğu ve stok girişi](roadmap/faz-7.md) | D | PLANLANDI |

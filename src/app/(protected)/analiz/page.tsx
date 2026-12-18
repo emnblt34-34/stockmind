@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { PageHeading } from "@/components/layout/page-heading";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
+import { requireAdmin } from "@/lib/auth/access";
 
 export const metadata: Metadata = { title: "Analiz" };
 
-export default function AnalysisPage() {
+export default async function AnalysisPage() {
+  await requireAdmin();
   return (
     <div className="page-stack">
       <PageHeading

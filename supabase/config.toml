@@ -11,3 +11,11 @@ schema_paths = []
 [db.seed]
 enabled = false
 sql_paths = []
+
+[auth]
+site_url = "http://127.0.0.1:3000"
+enable_signup = false
+enable_anonymous_sign_ins = false
+
+[auth.email]
+enable_signup = false

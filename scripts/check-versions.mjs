@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
 const selected = await readJson("docs/dogrulama/asama-C-surumler.json");
+const additions = await readJson("docs/dogrulama/faz-4-paketler.json");
+const expected = [...selected.packages, ...additions.packages];
 const manifest = await readJson("package.json");
 const lockBytes = await readFile("package-lock.json");
 const lock = JSON.parse(lockBytes);
@@ -23,11 +25,11 @@ assert.equal(
 assert.equal(manifest.engines.node, selected.runtime.hostingNodeMajor);
 assert.equal(manifest.packageManager, `npm@${selected.runtime.selectedNpm}`);
 assert.equal(manifest.engines.npm, selected.runtime.selectedNpm);
-assert.equal(Object.keys(direct).length, selected.packages.length);
+assert.equal(Object.keys(direct).length, expected.length);
 assert.deepEqual(lock.packages[""].dependencies, manifest.dependencies);
 assert.deepEqual(lock.packages[""].devDependencies, manifest.devDependencies);
 const packages = [];
-for (const { package: name, version } of selected.packages) {
+for (const { package: name, version } of expected) {
   const installed = await readJson(`node_modules/${name}/package.json`);
   assert.equal(direct[name], version);
   assert.equal(lock.packages[`node_modules/${name}`].version, version);
@@ -50,12 +52,13 @@ const result = {
   lockfileVersion: lock.lockfileVersion,
   lockSha256: createHash("sha256").update(lockBytes).digest("hex"),
   packages,
-  differencesFromC: [],
+  differencesFromC: additions.packages,
 };
+await mkdir("test-results/faz-4", { recursive: true });
 await writeFile(
-  "docs/dogrulama/faz-2-surumler.json",
+  "test-results/faz-4/surumler.json",
   `${JSON.stringify(result, null, 2)}\n`,
 );
 console.log(
-  `Matched ${packages.length} exact versions across C, package.json, lock and installed packages.`,
+  `Matched ${packages.length} exact versions across C + D4, package.json, lock and installed packages.`,
 );

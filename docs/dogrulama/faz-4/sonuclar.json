@@ -1,0 +1,116 @@
+{
+  "checkedAt": "2026-12-18T16:01:37.938Z",
+  "scope": "local Next.js and real PostgreSQL only",
+  "node": "v24.23.0",
+  "browser": "159.0.4402.55",
+  "database": "PostgreSQL 17.12 / stockmind_dev / loopback:54329",
+  "checks": [
+    {
+      "name": "empty local test environment and real PostgreSQL 17.12",
+      "result": "PASS"
+    },
+    {
+      "name": "Better Auth schema matches installed library",
+      "result": "PASS"
+    },
+    {
+      "name": "two restricted roles and business RLS",
+      "result": "PASS"
+    },
+    {
+      "name": "duplicate identity provisioning preserves existing accounts",
+      "result": "PASS"
+    },
+    {
+      "name": "only one active administrator is possible",
+      "result": "PASS"
+    },
+    {
+      "name": "public signup disabled in authentication provider",
+      "result": "PASS"
+    },
+    {
+      "name": "T02 anonymous protected routes and direct read/write",
+      "result": "PASS"
+    },
+    {
+      "name": "login layout 1440 768 390 320 pixels and keyboard",
+      "result": "PASS"
+    },
+    {
+      "name": "wrong password gives Turkish error and no session",
+      "result": "PASS"
+    },
+    {
+      "name": "T01 actual browser login and real authorized DB read",
+      "result": "PASS"
+    },
+    {
+      "name": "HttpOnly SameSite cookie and absolute eight hour lifetime",
+      "result": "PASS"
+    },
+    {
+      "name": "real DB RLS: allowed reads one fixture, unauthorized and empty read zero",
+      "result": "PASS"
+    },
+    {
+      "name": "pool reuse clears identity after commit and rollback",
+      "result": "PASS"
+    },
+    {
+      "name": "DB denies business writes and allowlist/session access",
+      "result": "PASS"
+    },
+    {
+      "name": "T02 authenticated but unpermitted user denied in HTTP and DB",
+      "result": "PASS"
+    },
+    {
+      "name": "permission removal immediately revokes application and DB access",
+      "result": "PASS"
+    },
+    {
+      "name": "T01 logout deletes DB session and rejects old cookie",
+      "result": "PASS"
+    },
+    {
+      "name": "unpermitted login sends no session cookie",
+      "result": "PASS"
+    },
+    {
+      "name": "expired session rejected by browser HTTP and PostgreSQL",
+      "result": "PASS"
+    },
+    {
+      "name": "explicit session revocation rejected immediately",
+      "result": "PASS"
+    },
+    {
+      "name": "protected layout has no overflow at four widths",
+      "result": "PASS"
+    },
+    {
+      "name": "DB unavailable fails closed and recovers",
+      "result": "PASS"
+    },
+    {
+      "name": "login rate limit is enforced and pending form disables duplicate submission",
+      "result": "PASS"
+    },
+    {
+      "name": "no browser exceptions or external service calls",
+      "result": "PASS"
+    },
+    {
+      "name": "temporary fixtures and sessions removed",
+      "result": "PASS"
+    }
+  ],
+  "failure": null,
+  "permanentAdminCreated": false,
+  "notRun": [
+    "Supabase Auth/remote DB",
+    "T03-T27 complete application tests",
+    "Phase 5"
+  ]
+}

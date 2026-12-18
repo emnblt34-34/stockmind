@@ -92,10 +92,22 @@ try {
             if ($stockmindMigration.BaseName -notmatch '^([0-9]{14})_[a-z0-9_]+$') { throw 'Unexpected migration filename.' }
             $stockmindMigrationVersion = $Matches[1]
             $stockmindMigrationHash = (Get-FileHash -LiteralPath $stockmindMigration.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            $stockmindExtraFiles = @()
+            $stockmindExtraRecord = ''
+            if ($stockmindMigrationVersion -eq '20261218010000') {
+                $stockmindAuthContract = Join-Path $stockmindRepo 'supabase\local\phase4-auth-contract.sql'
+                $stockmindContractHash = (Get-FileHash -LiteralPath $stockmindAuthContract -Algorithm SHA256).Hash.ToLowerInvariant()
+                $stockmindExtraFiles = @("--file=$stockmindAuthContract")
+                $stockmindExtraRecord = "insert into stockmind_local.migrations(version, sha256) values ('local-phase4-contract-v1', '$stockmindContractHash');"
+            }
             $stockmindAppliedHash = & $stockmindPsql @stockmindConnection "--dbname=$stockmindDatabase" -At -c "select sha256 from stockmind_local.migrations where version = '$stockmindMigrationVersion'"
             if ($LASTEXITCODE -ne 0) { throw 'Cannot read local migration history.' }
             if ($stockmindAppliedHash) {
                 if ($stockmindAppliedHash.Trim() -ne $stockmindMigrationHash) { throw 'Applied migration hash changed; create a new migration instead.' }
+                if ($stockmindExtraFiles.Count -gt 0) {
+                    $stockmindStoredContract = & $stockmindPsql @stockmindConnection "--dbname=$stockmindDatabase" -At -c "select sha256 from stockmind_local.migrations where version = 'local-phase4-contract-v1'"
+                    if ($LASTEXITCODE -ne 0 -or $stockmindStoredContract -ne $stockmindContractHash) { throw 'Applied local Auth contract hash changed.' }
+                }
                 Write-Output "Already applied: $($stockmindMigration.Name)"
                 continue
             }
@@ -104,7 +116,7 @@ try {
                 & $stockmindPsql @stockmindConnection "--dbname=$stockmindDatabase" "--file=$stockmindPreflightPath"
                 if ($LASTEXITCODE -ne 0) { throw 'Initial migration preflight failed; existing data was not reset.' }
             }
-            & $stockmindPsql @stockmindConnection "--dbname=$stockmindDatabase" --single-transaction "--file=$($stockmindMigration.FullName)" -c "insert into stockmind_local.migrations (version, sha256) values ('$stockmindMigrationVersion', '$stockmindMigrationHash')"
+            & $stockmindPsql @stockmindConnection "--dbname=$stockmindDatabase" --single-transaction @stockmindExtraFiles "--file=$($stockmindMigration.FullName)" -c "$stockmindExtraRecord insert into stockmind_local.migrations (version, sha256) values ('$stockmindMigrationVersion', '$stockmindMigrationHash')"
             if ($LASTEXITCODE -ne 0) { throw 'Migration failed; its transaction was rolled back.' }
         }
     }

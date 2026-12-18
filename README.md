@@ -23,7 +23,7 @@ Kişisel ve ders künye alanlarını kullanıcı kendisi dolduracaktır. Eksik a
 
 ## Şu anki durum
 
-A/B/C teknik hazırlıkları ve D Faz 1–3 tamamlandı. Stitch tasarımına dayalı uygulama iskeleti yerelde açılıyor; dört sayfa, ortak gezinme, mobil menü ve boş durumlar mevcut. Yerel PostgreSQL 17.12 üzerinde migration ve 270 SQL kontrolü geçti. Faz 4 kapsamında yerel bağlantı ve oturum çalışması sürüyor. Giriş ve stok akışlarının uygulama üzerinden doğrulaması bekliyor. Öğrenci anlatımı ve danışman değerlendirmesi bekliyor. Güncel durum: [DURUM.md](DURUM.md).
+A/B/C teknik hazırlıkları ve D Faz 1–4 tamamlandı. Yerel PostgreSQL 17.12 üzerinde D3'ün 270 SQL kontrolü; D4'te gerçek giriş/çıkış, süre sonu, oturum iptali ve RLS erişim kabulü (T01–T02) geçti. Dört korunan önizleme sayfası mevcut; kategori/ürün/stok işlemleri sonraki fazlara aittir. Kullanıcı kalıcı hesabını terminalden kendisi kuracak. [Yerel oturum rehberi](docs/D4_YEREL_OTURUM.md), [D4 devir](docs/devir/faz-4.md), [güncel durum](DURUM.md). Öğrenci anlatımı ve danışman değerlendirmesi bekliyor.
 
 Kullanıcı önce yerelde çalışma kararı verdi; bulut bağlantısı sonraya bırakıldı. **Faz 3 yerel DB kapsamında TAMAMLANDI.** [Yerel uygulama ve veritabanını başlatma](docs/LOCAL_GELISTIRME.md), [veri modeli](docs/VERITABANI_MODELI.md), [gerçek Faz 3 sonuçları](docs/devir/faz-3.md). D boyunca Supabase hizmeti gerekmeden yerel geliştirme hedeflenir. [Faz 4](roadmap/faz-4.md) yerel giriş ve yetkiyi, [E](asamalar/E.md) Supabase Auth ve uzak veritabanı kontrollerini kapsar.
 
@@ -58,14 +58,18 @@ A/B/C hazırlık, E üretim hazırlığı ve F canlı teslim aşamasıdır; bunl
 node --version
 npm --version
 npm ci
+.\scripts\local-db.ps1 -Action Start
+.\scripts\local-auth.ps1 -Action Setup
+# İlk kalıcı hesabı siz kurarken (parola terminalde gizli girilir):
+.\scripts\local-auth.ps1 -Action CreateAdmin
 npm run dev
 ```
 
 [use-node.ps1](scripts/use-node.ps1), resmî Node Windows x64 arşivini kullanıcıya ait `%LOCALAPPDATA%\StockMind\tools` dizinine indirir, C kaydındaki SHA-256 ile doğrular ve yalnız açık PowerShell oturumunun PATH değerini değiştirir. İlk indirme ağ erişimi gerektirir. `.nvmrc` tek başına etkin Node sürümünü değiştirmez.
 
-Yerel adres: **http://127.0.0.1:3000**. Durdurma: `Ctrl+C`. `/`, `/urunler`, `/hareketler`, `/analiz` önizleme sayfalarıdır. Gösterilen `—` değerleri gerçek stok sayısı değildir.
+Yerel adres: **http://127.0.0.1:3000/giris**. Durdurma: `Ctrl+C`. `/`, `/urunler`, `/hareketler`, `/analiz` izinli oturum gerektiren önizleme sayfalarıdır. Gösterilen `—` değerleri gerçek stok sayısı değildir.
 
-İlk gerçek kilit `npm install --no-fund` ile bu fazda üretildi; temiz tekrar kurulum `npm ci --no-fund` ile geçti. Sonraki kurulumlarda `npm ci` kullanılır. Tüm 16 doğrudan paket C ile aynı tam sürümdedir; [gerçek sürüm karşılaştırması](docs/dogrulama/faz-2-surumler.json). `engines.node` Vercel kararıyla **24.x**, `packageManager` **npm@11.21.3**. Dağıtım yapılmadı.
+İlk gerçek kilit D2'de üretildi. D4'te Better Auth 1.7.30, pg 8.23.1 ve @types/pg 8.23.1 eklendi; C'nin 16 sürümü değişmedi. 19 paketlik [gerçek karşılaştırma](docs/dogrulama/faz-4/surumler.json) ve sıkı `npm ci` tekrar kurulumu geçti. Sonraki kurulumlarda `npm ci` kullanılır. `engines.node` **24.x**, `packageManager` **npm@11.21.3**; dağıtım yapılmadı.
 
 Ayrı ayrı çalıştırılıp geçen kontroller:
 
@@ -78,7 +82,7 @@ npm run check:versions
 
 `lint` Biome kod/biçim kontrolüdür; `typecheck` temiz kurulumda Next rota tiplerini üretir ve `tsc --noEmit` çalıştırır. Build bu kontrollerin yerine geçmez. `npm run format` uygulama kodunu ve yapılandırmasını düzenler; tarihsel Stitch HTML'leri lint/format kapsamına alınmaz. `next-env.d.ts`, `.next` ve `node_modules` üretilen yerel dosyalardır, Git'e eklenmez.
 
-Geliştirme sunucusu açıkken, ikinci PowerShell oturumunda mevcut Edge ile gerçekten çalıştırılan kontrol:
+Geliştirme sunucusu açıkken, **D2'de** mevcut Edge ile çalıştırılmış tarihsel iskelet kontrolü:
 
 ```powershell
 . .\scripts\use-node.ps1
@@ -88,9 +92,9 @@ npm run check:shell
 
 Bu kontrol 16 sayfa/boyut birleşimini, gezinmeyi, Inter yüklemesini, klavye odağını, mobil menüyü ve 404 dönüşünü dener. Sonuç ve PNG'ler Git dışında `test-results/faz-2/` içine yazılır; bu fazın incelenmiş kanıtları [doğrulama dizininde](docs/dogrulama/faz-2/sonuclar.json) saklanır. İş kuralı, DB/RLS, oturum veya tam erişilebilirlik testi değildir. Vitest kurulu; henüz saf hesap/iş kuralı testi yok.
 
-Faz 2 iskeleti Supabase ayarı olmadan doğrulandı. Faz 4'te yerel oturum ve PostgreSQL bağlantısının gerektirdiği ayarlar [yerel geliştirme belgesine](docs/LOCAL_GELISTIRME.md) kaydedilecek. Gerçek değerleri Git dışında tut. Sunucu sırları ve veritabanı parolaları `NEXT_PUBLIC_` değişkenlerine yazılmaz.
+D4'te eski `check:shell` yerine, boş geliştirme DB'sinde `./scripts/local-auth.ps1 -Action Test` kullanılır; girişli ekranlar, T01–T02 ve gerçek DB rolleri birlikte sınanır. Bu test mevcut kalıcı hesabı/veriyi silmez; dolu ortamda durur. [Kurulum, sırların depo dışında tutulması ve test sınırları](docs/D4_YEREL_OTURUM.md). Sunucu sırları ve DB parolaları `NEXT_PUBLIC_` değişkenlerine yazılmaz; Supabase hizmeti/anahtarı istenmez.
 
-Sayfa/rota kodları `src/app`, ortak çerçeve `src/components/layout`, temel görünüm bileşenleri `src/components/ui` içindedir. İş kuralları, veri erişimi ve analiz henüz uygulanmadı; sonraki fazlarda sayfa bileşenlerine gömülmeden ayrı modüllere eklenecek. Inter ve Source Code Pro `next/font` ile derleme sırasında alınır ve uygulama tarafından sunulur; tarayıcıda font/CDN isteği gözlenmedi. İlk derlemede font kaynağına ağ erişimi gerekebilir.
+Sayfalar `src/app`, ortak çerçeve `src/components/layout`, temel bileşenler `src/components/ui` içindedir. D4 oturum/yetki `src/lib/auth`, veri erişimi `src/lib/db`, yerel sağlayıcı ayarları `src/lib/local` altında ayrıldı. Stok ve analiz iş kuralları sonraki fazlarda geliştirilecek. Inter ve Source Code Pro `next/font` ile derlemede alınır ve uygulamadan sunulur; tarayıcıda harici font/CDN isteği gözlenmedi.
 
 ## Yapay zekâ kullanımı
 

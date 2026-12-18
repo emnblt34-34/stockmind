@@ -1,0 +1,65 @@
+{
+    "port": "54329",
+    "locale": {
+        "provider": "i",
+        "icuLocale": "tr-TR",
+        "libcCtype": "C",
+        "libcCollate": "C"
+    },
+    "tables": [
+        {
+            "name": "allowed_users",
+            "rlsEnabled": true,
+            "policyCount": 0,
+            "apiRolesHaveAnyPrivilege": false
+        },
+        {
+            "name": "categories",
+            "rlsEnabled": true,
+            "policyCount": 0,
+            "apiRolesHaveAnyPrivilege": false
+        },
+        {
+            "name": "products",
+            "rlsEnabled": true,
+            "policyCount": 0,
+            "apiRolesHaveAnyPrivilege": false
+        },
+        {
+            "name": "stock_movements",
+            "rlsEnabled": true,
+            "policyCount": 0,
+            "apiRolesHaveAnyPrivilege": false
+        }
+    ],
+    "database": "stockmind_dev",
+    "timezone": "Europe/Istanbul",
+    "authScope": "Local FK/test contract only; no Supabase Auth service",
+    "checkedAt": "2026-12-18T18:36:18.811671+03:00",
+    "environment": "local-postgresql",
+    "serverVersion": "17.12",
+    "hostAuthMethods": [
+        "scram-sha-256"
+    ],
+    "listenAddresses": "127.0.0.1",
+    "migrationHistory": [
+        {
+            "sha256": "6b03f0c1a77b57ba0c70be6d298237e8bc579032be6f11fbf7f12c2d379417c6",
+            "version": "20261218000000",
+            "applied_at": "2026-12-18T16:07:29.418783+03:00"
+        }
+    ],
+    "serverVersionNum": "170012",
+    "turkishCaseCheck": true,
+    "passwordEncryption": "scram-sha-256",
+    "anonymousHttpApiTested": false,
+    "hostedSupabaseVerified": false,
+    "rowCountsAfterRollback": {
+        "products": 0,
+        "authUsers": 0,
+        "categories": 0,
+        "allowedUsers": 0,
+        "stockMovements": 0
+    },
+    "triggerFunctionExecutableByApiRoles": false
+}

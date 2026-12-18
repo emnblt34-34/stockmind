@@ -10,7 +10,19 @@ Bu seçim bir mühendislik önerisidir. Web uygulaması; arayüz, veri modeli ve
 
 ## Yerel geliştirme ve bulut geçişi
 
-D Faz 4–15 boyunca Next.js ve yerel PostgreSQL kullanılır. Faz 4'te gerçek yerel oturum ve sunucu bağlantısı için gereken paketler seçilir. Gerekçe, kesin sürüm, npm kilidi ve doğrulama sonucu o fazda kaydedilir. C'nin sürüm kanıtı korunur. Supabase bağlantısı ve Auth geçişi E aşamasında yapılır.
+D Faz 4–15 boyunca Next.js ve yerel PostgreSQL kullanılır. D4 yerel oturumu Better Auth ve pg ile uygulandı. C'nin sürüm kanıtı ve 16 paket sürümü korundu; Supabase bağlantısı ve Auth geçişi E aşamasındadır.
+
+### D4 ek paketleri — 18 Aralık 2026
+
+| Paket | Tam sürüm | Gerekçe / uyumluluk |
+|---|---|---|
+| better-auth | **1.7.30** | Bakımı sürdürülen parola doğrulaması, DB oturumu ve deneme sınırı; Next 16 / React 19 / pg 8 peer aralıkları mevcut sürümlerle uyumlu. |
+| pg | **8.23.1** | Sunucu PostgreSQL sürücüsü; aynı havuz bağlantısında atomik işlem ve SET LOCAL; Node >=16 şartı Node 24 ile sağlanır. |
+| @types/pg | **8.23.1** | Sürücünün TypeScript tipleri; geliştirme bağımlılığı. |
+
+Tam sürümler `npm view` ile npm kayıtlarından okundu ve `npm install --save-exact` ile gerçek kilide eklendi. `npm ci --strict-peer-deps --engine-strict --no-fund` tekrar kurulumu ve audit (0 bilinen açık) geçti; force/legacy-peer-deps kullanılmadı. 19 doğrudan paket manifest/kilit/kurulu sürüm karşılaştırması, ayrı lint/typecheck/build başarılı. Bu audit sonucu güvenlik garantisi değildir. [Ek sürüm kararı](dogrulama/faz-4-paketler.json), [gerçek sürüm kanıtı](dogrulama/faz-4/surumler.json), [oturum mimarisi](D4_YEREL_OTURUM.md).
+
+Kaynaklar: [better-auth npm](https://registry.npmjs.org/better-auth/1.7.30), [pg npm](https://registry.npmjs.org/pg/8.23.1), [tipler npm](https://registry.npmjs.org/@types/pg/8.23.1), [Better Auth PostgreSQL](https://better-auth.com/docs/adapters/postgresql). C'nin aşağıdaki tablosu tarihsel temel sürüm kararıdır; D4 ekleri bu ayrı kayıtta tutulur.
 
 ## Çalışma ortamı
 

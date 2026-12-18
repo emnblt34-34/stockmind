@@ -1,11 +1,12 @@
 # Güncel proje durumu
 
 - Güncelleme: 18 Aralık 2026.
-- Son yapılan iş: D için yerel geliştirme planı güncellendi. Supabase bağlantısı ve Auth geçişi E aşamasında, canlı yayın F aşamasında yapılacak.
-- Aktif ana aşama: D — DEVAM_EDIYOR; Faz 3 yerel PostgreSQL kapsamında TAMAMLANDI.
-- Aktif D faz numarası: 4 — DEVAM_EDIYOR. Çalışma klasöründe Supabase kullanan taslak var. Yerel giriş ve yetki kabulü henüz yapılmadı.
-- Teknik olarak tamamlanan D fazları: 1, 2, 3.
-- Sonraki iş: [Faz 4 komutuyla](prompts/faz-4-baslat.txt) yalnız yerel PostgreSQL bağlantısı ve yönetici girişine devam et. Mevcut taslağı koru. Supabase oturumu açma.
+- Son yapılan iş: D Faz 4 yerel giriş, çıkış, oturum iptali ve PostgreSQL erişim denetimi tamamlandı. T01–T02 gerçek yerel uygulama/DB üzerinde geçti; [devir](docs/devir/faz-4.md), [kanıt](docs/dogrulama/faz-4/sonuclar.json).
+- Aktif ana aşama: D — DEVAM_EDIYOR; Faz 1–4 TAMAMLANDI.
+- Aktif D faz numarası: 4 — TAMAMLANDI (yerel kapsam). Faz 5 başlamadı.
+- Teknik olarak tamamlanan D fazları: 1, 2, 3, 4.
+- Sonraki iş: Yalnız yeni sohbette [Faz 5 komutu](prompts/faz-5-baslat.txt). Supabase Auth/uzak DB geçişi E'de; canlı yayın F'de.
+- Yerel yönetici hesabı: Kullanıcı kalıcı hesabını terminalden kendisi kurmayı seçti. Geçici test hesapları/oturumları temizlendi; hazır hesap veya otomatik giriş yok. [Gizli parola ile kurulum](docs/D4_YEREL_OTURUM.md).
 - Plan revizyonu: Codex (GPT-6), Python ve Git ile D4, D15 ve E kapsamları, ilgili komutlar ve teknik belgeler güncellendi. 14 belgede 106 yerel bağlantı, 15 fazın sırası ve durumları, D4/D15/E geçiş komutları ve Git biçim kontrolü geçti. Bu düzenleme sırasında uygulama kodu değiştirilmedi, DB veya oturum testi çalıştırılmadı.
 - GitHub hesabı: Kullanıcının verdiği emnblt34-34.
 - GitHub görünürlüğü: emnblt34-34/stockmind herkese açık (public). Başlangıçtaki private tercih, kullanıcının 8 Aralık 2026 tarihli açık talebiyle değiştirildi.
@@ -25,7 +26,7 @@
 | A | TAMAMLANDI | INCELENMEDI |
 | B | TAMAMLANDI (belge); öğrenci anlatımı bekliyor | INCELENMEDI |
 | C | TAMAMLANDI | INCELENMEDI |
-| D (Faz 1-15) | DEVAM_EDIYOR; Faz 1–3 TAMAMLANDI, Faz 4 DEVAM_EDIYOR, Faz 5–15 PLANLANDI | INCELENMEDI |
+| D (Faz 1-15) | DEVAM_EDIYOR; Faz 1–4 TAMAMLANDI, Faz 5–15 PLANLANDI | INCELENMEDI |
 | E | PLANLANDI | INCELENMEDI |
 | F | PLANLANDI | INCELENMEDI |
 
@@ -58,4 +59,4 @@ C teslim kaydı (11 Aralık 2026): StockMind_C_Bolumu_Teslim.zip, İndirilenler 
 
 Depo görünürlük kaydı (8 Aralık 2026): Codex, Git/GitHub CLI ve Python kullanıldı. Uzak depo emnblt34-34/stockmind, başlangıç görünürlüğü PRIVATE ve yetki ADMIN olarak doğrulandı. Git geçmişindeki 121 dosya nesnesinde denetlenen token, özel anahtar, parolalı bağlantı, oturum bağlantısı ve JWT örüntüleri bulunmadı; GitHub Actions çalışması yoktu. Kullanıcının talebiyle görünürlük PUBLIC yapıldı. GitHub CLI PUBLIC, kimlik doğrulamasız API isteği HTTP 200 / private=false döndürdü. README.md, 00_BASLA.md, docs/DAGITIM.md ve bu dosya güncellendi; görünürlük değişikliği GitHub ayarıdır, belge değişiklikleri ayrı Git commit'iyle kaydedilir. Önceki aşama devirlerindeki private ifadeleri o tarihteki durumu anlatır.
 
-D Faz 3 yerel kapsamda tamamlandı. [Gerçek devir](docs/devir/faz-3.md), [kanıt](docs/dogrulama/faz-3/sonuclar.json), [yerel çalıştırma](docs/LOCAL_GELISTIRME.md). Faz 4 için [güncel kapsam](roadmap/faz-4.md) geçerlidir. T01–T27 uygulama testleri tamamlanmış sayılmaz.
+D Faz 4 yerel kapsamda tamamlandı. [Gerçek devir](docs/devir/faz-4.md), [kanıt](docs/dogrulama/faz-4/sonuclar.json), [yerel oturum rehberi](docs/D4_YEREL_OTURUM.md). T01–T02 yerel kabulü geçti; T03–T27 tam uygulama akışları tamamlanmış sayılmaz. Öğrenci cevabı ve danışman değerlendirmesi bekliyor. Sonraki iş yalnız yeni sohbette Faz 5'tir.

@@ -1,8 +1,10 @@
 # Yerelde geliştirme
 
-18 Aralık 2026 kullanıcı kararı: önce uygulama yerelde çalışacak; bulut sunucusu ve Supabase hesap bağlantısı sonraya bırakıldı. D Faz 3, gerçek yerel PostgreSQL üzerinde tamamlandı. İnternete yayın yapılmadı.
+18 Aralık 2026 kullanıcı kararı: önce uygulama yerelde çalışacak; bulut sunucusu ve Supabase hesap bağlantısı sonraya bırakıldı. D Faz 3 ve Faz 4 gerçek yerel PostgreSQL kapsamında tamamlandı. İnternete yayın yapılmadı.
 
-## Çalışan ortam
+**Güncel D4 rehberi:** [Yerel oturum ve erişim](D4_YEREL_OTURUM.md). `local-auth.ps1 -Action Setup` kimlik şemasını/kısıtlı rolleri kurar; `-Action CreateAdmin` kullanıcının gizli parola girişiyle kalıcı hesabını oluşturur. Kullanıcının tercihiyle kalıcı hesap kurulmadı. T01–T02 geçti; D5 henüz başlatılmadı.
+
+## Faz 3'te doğrulanan temel ortam (tarihsel)
 
 | Bileşen | Adres / gerçek durum |
 |---|---|
@@ -13,7 +15,7 @@
 | DB kontrolleri | **270** SQL kontrolü geçti; beş veri tablosu rollback sonrasında boş |
 | Erişim | İş tablolarında RLS açık, politika yok; anon/authenticated/service_role tablo/işlev yetkileri kapalı. Parolasız TCP bağlantısı reddedildi. |
 
-Arayüz henüz ürün kaydetme, stok işlemi veya giriş sağlamaz. Bu işlevler sıradaki ilgili D fazlarında yerelde geliştirilecek. Yerel DB'nin çalışması uygulamanın bütün iş akışlarının tamamlandığı anlamına gelmez.
+Bu tablo D3 kapanışını gösterir. D4 giriş/çıkış ve RLS ile izinli okuma ekledi; ürün kaydetme ve stok işlemleri henüz yoktur. Güncel roller ve oturum davranışı [D4 rehberindedir](D4_YEREL_OTURUM.md).
 
 ## Başlatma ve kontrol
 
@@ -22,7 +24,7 @@ Proje kökünde PowerShell:
 ```powershell
 . .\scripts\use-node.ps1
 .\scripts\local-db.ps1 -Action Start
-.\scripts\local-db.ps1 -Action Migrate
+.\scripts\local-auth.ps1 -Action Setup
 npm run dev
 ```
 
@@ -50,7 +52,7 @@ Depodaki mevcut `.gitattributes` metinlerde LF satır sonunu ve PDF'lerde binary
 - Yönetim parolası rastgele üretilir; kullanıcıya özel dizin izinleri ve Windows DPAPI ile korunmuş `admin.clixml` kullanılır. Parola sohbete, Git'e, komut argümanına veya uygulama ortamına yazılmaz. initdb için kısa süreli parola dosyası işlem sonunda kaldırıldı. Sunucu `scram-sha-256` kullanır; `trust` kapalıdır.
 - Bu yönetim hesabı uygulama kullanıcısı değildir. D4 ve sonraki veri erişimi bu admin parolası veya bypass rolüyle kullanıcıya açılmamalıdır.
 
-## Yerel Auth sınırı ve buluta geçiş
+## Faz 3 Auth sınırının tarihsel kaydı ve buluta geçiş
 
 [local/bootstrap.sql](../supabase/local/bootstrap.sql), gerçek PostgreSQL rollerini ve migration'ın FK'si için minimal `auth.users(id, aud, role, email)` sözleşmesini oluşturur. **Bu bir Supabase Auth hizmeti değildir:** parola girişi, JWT üretimi, oturum veya PostgREST sağlamaz. Gerçek kullanıcı hesabı/öğrenci bilgisi eklenmedi. D4 erişim akışı ayrıca uygulanıp doğrulanmalıdır.
 
