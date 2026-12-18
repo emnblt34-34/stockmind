@@ -65,7 +65,11 @@ Supabase Auth/uzak DB, HTTPS dağıtımı, T03–T27 tam akışları, stok atomi
 
 ## Git kaydı
 
-Başlangıç: `dc56682`, main; çalışma ağacı kullanıcı taslağı nedeniyle kirliydi. GitHub CLI hesabı `emnblt34-34`, origin `https://github.com/emnblt34-34/stockmind.git` olarak doğrulandı. İçerik commit/push sonucu gerçekleştikten sonra ayrı kapanış kaydına yazılacak; bu satır henüz gönderim kanıtı değildir.
+Başlangıç: `dc56682`, main; çalışma ağacı kullanıcı taslağı nedeniyle kirliydi. GitHub CLI hesabı `emnblt34-34`, origin `https://github.com/emnblt34-34/stockmind.git` olarak doğrulandı.
+
+İçerik commit'i: **`b6156a62e69eccde96a9c0905d474f2ed1a2c1e0`** — `feat: D Faz 4 yerel yonetici oturumu ve DB yetkilerini uygula`; 57 dosya. `git push origin main` başarılı; `git ls-remote origin refs/heads/main` aynı tam kimliği döndürdü. Çalışma ağacı temizdi. Kaydedilen kaynak SHA-256 değerleri staged Git byte'larıyla da eşleşti.
+
+Bu gerçek gönderim bilgisi ayrı kapanış dokümantasyon commit'inde tutulur; kapanışın kendi kimliği tahmin edilmez. Supabase'e veya internetteki bir uygulama sunucusuna dağıtım yapılmadı.
 
 ## Anlama sorusu ve sonraki iş
 
