@@ -1,17 +1,21 @@
 param(
     [ValidateSet('Start', 'Stop', 'Status', 'Migrate', 'Test', 'Inspect', 'TestAnonymous')]
-    [string]$Action = 'Start'
+    [string]$Action = 'Start',
+    # Test is a separate cluster/port; acceptance checks never touch Dev data.
+    [ValidateSet('Dev', 'Test')]
+    [string]$Environment = 'Dev'
 )
 
 $ErrorActionPreference = 'Stop'
 $stockmindRepo = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 . (Join-Path $PSScriptRoot 'use-postgres.ps1')
-$stockmindDbRoot = Join-Path $env:LOCALAPPDATA 'StockMind\postgresql-17.12'
+$stockmindDbFolder = if ($Environment -eq 'Test') { 'StockMind\postgresql-17.12-test' } else { 'StockMind\postgresql-17.12' }
+$stockmindDbRoot = Join-Path $env:LOCALAPPDATA $stockmindDbFolder
 $stockmindData = Join-Path $stockmindDbRoot 'data'
 $stockmindCredentialPath = Join-Path $stockmindDbRoot 'admin.clixml'
 $stockmindPgCtl = Join-Path $stockmindPostgresBin 'pg_ctl.exe'
 $stockmindPsql = Join-Path $stockmindPostgresBin 'psql.exe'
-$stockmindPort = 54329
+$stockmindPort = if ($Environment -eq 'Test') { 54330 } else { 54329 }
 $stockmindDatabase = 'stockmind_dev'
 $stockmindBootstrapPath = Join-Path $stockmindRepo 'supabase\local\bootstrap.sql'
 $stockmindSchemaTestPath = Join-Path $stockmindRepo 'supabase\tests\phase3-schema.sql'
@@ -60,8 +64,14 @@ if (-not (Test-Path -LiteralPath $stockmindCredentialPath)) { throw 'Local encry
 
 & $stockmindPgCtl -D $stockmindData status | Out-Null
 if ($LASTEXITCODE -ne 0) {
-    & $stockmindPgCtl -D $stockmindData -l (Join-Path $stockmindDbRoot 'postgresql.log') -o "-h 127.0.0.1 -p $stockmindPort" -w start
-    if ($LASTEXITCODE -ne 0) { throw 'Local PostgreSQL start failed.' }
+    # Own hidden console: closing the calling terminal must not crash the server,
+    # and the server must not hold the caller's output pipe open.
+    $stockmindStartArguments = '-D "{0}" -l "{1}" -o "-h 127.0.0.1 -p {2}" -w start' -f $stockmindData, (Join-Path $stockmindDbRoot 'postgresql.log'), $stockmindPort
+    $stockmindStart = Start-Process -FilePath $stockmindPgCtl -ArgumentList $stockmindStartArguments -WindowStyle Hidden -PassThru
+    # Not Start-Process -Wait: that would also wait for the server itself.
+    $stockmindStart.WaitForExit()
+    & $stockmindPgCtl -D $stockmindData status | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw 'Local PostgreSQL start failed; see postgresql.log.' }
 }
 
 $stockmindOldPassword = $env:PGPASSWORD
@@ -85,7 +95,7 @@ try {
     }
     $stockmindServerVersion = & $stockmindPsql @stockmindConnection "--dbname=$stockmindDatabase" -At -c "select current_setting('server_version')"
     if ($LASTEXITCODE -ne 0 -or $stockmindServerVersion.Trim() -ne '17.12') { throw 'Local server version is not 17.12.' }
-    Write-Output "Local development DB ready: 127.0.0.1:$stockmindPort/$stockmindDatabase (17.12)"
+    Write-Output "Local $Environment DB ready: 127.0.0.1:$stockmindPort/$stockmindDatabase (17.12)"
 
     if ($Action -eq 'Migrate') {
         foreach ($stockmindMigration in Get-ChildItem -LiteralPath (Join-Path $stockmindRepo 'supabase\migrations') -Filter '*.sql' | Sort-Object Name) {

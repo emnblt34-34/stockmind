@@ -8,6 +8,8 @@ Bu belge [iş kurallarının](IS_KURALLARI.md) veritabanı karşılığını tan
 
 **D4 ek sonucu:** Gerçek yerel Better Auth oturumları, iki kısıtlı DB rolü ve etkin yönetici kontrolü eklendi. İş tablolarında yazma hâlâ kapalı; üç tabloda yalnız izinli yönetici SELECT politikası vardır. `allowed_users` istemciye kapalıdır. Yerel kimlik nesneleri ortak migration'lardan ayrıdır; [oturum/rol ayrıntıları](D4_YEREL_OTURUM.md), [gerçek D4 devir](devir/faz-4.md). Aşağıdaki başlangıç izin açıklamaları D3'ün tarihsel durumudur.
 
+**D5 ek sonucu:** `authenticated` rolü, yalnız etkin yönetici oturumunda kategori ekler, `name` alanını günceller ve ürünsüz kategoriyi siler. Ad ayrıca tek boşluk ve NFC kısıtından geçer. Ürün ve hareket yazma hâlâ kapalıdır; [D5 devir](devir/faz-5.md).
+
 ```mermaid
 erDiagram
     AUTH_USERS ||--o| ALLOWED_USERS : izin

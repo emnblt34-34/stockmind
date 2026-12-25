@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { betterAuth } from "better-auth";
 import { Pool } from "pg";
 import { authOptions } from "../../src/lib/local/auth-options.ts";
+import { localTarget } from "../../src/lib/local/config.ts";
 
 export async function adminPool() {
   const password = process.env.STOCKMIND_DB_ADMIN_PASSWORD;
@@ -12,7 +13,7 @@ export async function adminPool() {
   delete process.env.STOCKMIND_DB_ADMIN_PASSWORD;
   const pool = new Pool({
     host: "127.0.0.1",
-    port: 54329,
+    port: localTarget().port,
     database: "stockmind_dev",
     user: "postgres",
     password,

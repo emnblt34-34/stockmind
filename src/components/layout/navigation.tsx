@@ -24,7 +24,13 @@ export function Navigation({ onNavigate }: { onNavigate?: () => void }) {
           key={href}
           href={href}
           onClick={onNavigate}
-          aria-current={pathname === href ? "page" : undefined}
+          aria-current={
+            pathname === href
+              ? "page"
+              : href !== "/" && pathname.startsWith(`${href}/`)
+                ? "true"
+                : undefined
+          }
         >
           <Icon name={icon} />
           <span>{label}</span>

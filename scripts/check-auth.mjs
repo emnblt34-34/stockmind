@@ -7,11 +7,16 @@ import { betterAuth } from "better-auth";
 import { getMigrations } from "better-auth/db/migration";
 import { Pool } from "pg";
 import { authOptions } from "../src/lib/local/auth-options.ts";
-import { localConfig } from "../src/lib/local/config.ts";
+import { localConfig, localTarget } from "../src/lib/local/config.ts";
 import { adminPool, createIdentity, provisioner } from "./lib/local-admin.mjs";
 
 // Real loopback Next/PostgreSQL acceptance. Requires empty identity/business data.
 // Credentials, cookies, traces and account IDs are never written to evidence.
+assert.equal(
+  localTarget().name,
+  "test",
+  "Acceptance checks run only in the separate Test environment.",
+);
 const config = localConfig();
 const admin = await adminPool();
 const app = new Pool({ ...config.database, ...config.app, max: 1 });
@@ -46,8 +51,17 @@ async function check(name, run) {
 function databaseAction(action) {
   const result = spawnSync(
     "powershell.exe",
-    ["-NoProfile", "-File", "scripts/local-db.ps1", "-Action", action],
-    { encoding: "utf8", timeout: 30000, windowsHide: true },
+    [
+      "-NoProfile",
+      "-File",
+      "scripts/local-db.ps1",
+      "-Action",
+      action,
+      "-Environment",
+      "Test",
+    ],
+    // Started postgres would inherit and hold open a stdout pipe.
+    { stdio: "ignore", timeout: 30000, windowsHide: true },
   );
   assert.equal(result.status, 0, `Database ${action} failed.`);
 }
@@ -396,12 +410,15 @@ try {
   await check(
     "DB denies business writes and allowlist/session access",
     async () => {
-      for (const table of [
-        "categories",
-        "products",
-        "stock_movements",
-        "allowed_users",
-      ]) {
+      // D5 opens category writes to the permitted admin only: no session, no row.
+      await deniedSql(app, "insert into public.categories(name) values ('x')");
+      await deniedSql(app, "truncate public.categories");
+      for (const sql of [
+        "delete from public.categories",
+        "update public.categories set name = 'x'",
+      ])
+        assert.equal((await app.query(sql)).rowCount, 0);
+      for (const table of ["products", "stock_movements", "allowed_users"]) {
         for (const sql of [
           `delete from public.${table}`,
           `truncate public.${table}`,
@@ -690,15 +707,11 @@ try {
     scope: "local Next.js and real PostgreSQL only",
     node: process.version,
     browser: browser?.version(),
-    database: "PostgreSQL 17.12 / stockmind_dev / loopback:54329",
+    database: `PostgreSQL 17.12 / separate Test cluster / loopback:${config.database.port}`,
     checks,
     failure: failure ?? null,
     permanentAdminCreated: false,
-    notRun: [
-      "Supabase Auth/remote DB",
-      "T03-T27 complete application tests",
-      "Phase 5",
-    ],
+    notRun: ["Supabase Auth/remote DB", "T03-T27 complete application tests"],
   };
   await writeFile(
     `${output}/sonuclar.json`,

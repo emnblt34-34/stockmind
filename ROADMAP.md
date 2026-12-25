@@ -9,7 +9,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 | A | [Proje dosyası, künye ve GitHub](asamalar/A.md) | Hazırlık; faz değil | TAMAMLANDI |
 | B | [Proje makalesi ve kapsam](asamalar/B.md) | Hazırlık; faz değil | TAMAMLANDI (belge); öğrenci anlatımı bekliyor |
 | C | [Yol haritası, sürümler ve AI kuralları](asamalar/C.md) | Hazırlık; faz değil | TAMAMLANDI |
-| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | DEVAM_EDIYOR; Faz 1–4 TAMAMLANDI, Faz 5–15 PLANLANDI |
+| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | DEVAM_EDIYOR; Faz 1–5 TAMAMLANDI, Faz 6–15 PLANLANDI |
 | E | [Üretim ortamına hazırlık](asamalar/E.md) | D sonrasında; faz değil | PLANLANDI |
 | F | [Canlı yayın ve final teslim](asamalar/F.md) | E sonrasında; faz değil | PLANLANDI |
 
@@ -21,7 +21,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 | 2 | [Yerelde çalışan uygulama iskeleti](roadmap/faz-2.md) | D | TAMAMLANDI |
 | 3 | [Veritabanı modeli ve migration](roadmap/faz-3.md) | D | TAMAMLANDI — gerçek yerel PostgreSQL 17.12 |
 | 4 | [Yerel PostgreSQL bağlantısı ve yönetici girişi](roadmap/faz-4.md) | D | TAMAMLANDI — yerel T01–T02 |
-| 5 | [Kategori yönetimi](roadmap/faz-5.md) | D | PLANLANDI |
+| 5 | [Kategori yönetimi](roadmap/faz-5.md) | D | TAMAMLANDI — yerel T24 |
 | 6 | [Ürün yönetimi](roadmap/faz-6.md) | D | PLANLANDI |
 | 7 | [Açılış stoğu ve stok girişi](roadmap/faz-7.md) | D | PLANLANDI |
 | 8 | [Stok çıkışı ve eş zamanlılık](roadmap/faz-8.md) | D | PLANLANDI |
@@ -49,6 +49,8 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 18 Aralık 2026 Faz 2 tamamlandı: C ile aynı tam sürümler, yeni npm kilidi, temiz kurulum, Biome lint, TypeScript kontrolü ve Next build doğrulandı. Dört sayfa için 1440/768/390/320 px genişliklerde 16 açılış/taşma kontrolü; gezinme, klavye ve mobil menü kontrolleri geçti. [Faz 2 devir kaydı](docs/devir/faz-2.md). O kapanışta Faz 3–15 başlatılmamıştı.
 
 18 Aralık 2026 Faz 3 yerelde tamamlandı. İlk uzak bağlantı denemesi ertelendi. PostgreSQL 17.12 üzerinde migration, 270 SQL kontrolü, erişim reddi, geri alma ve yeniden başlatma doğrulandı. [Faz 3 devri](docs/devir/faz-3.md), [model](docs/VERITABANI_MODELI.md).
+
+25 Aralık 2026 Faz 5 yerelde tamamlandı. Kategori ekleme, düzenleme ve korumalı silme; ayrı test ortamı. T24 için 18, T01–T02 tekrarı için 25 kontrol geçti. [Faz 5 devri](docs/devir/faz-5.md).
 
 ### Fazlar arası geçiş
 

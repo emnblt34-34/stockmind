@@ -2,7 +2,16 @@
 
 18 Aralık 2026 kullanıcı kararı: önce uygulama yerelde çalışacak; bulut sunucusu ve Supabase hesap bağlantısı sonraya bırakıldı. D Faz 3 ve Faz 4 gerçek yerel PostgreSQL kapsamında tamamlandı. İnternete yayın yapılmadı.
 
-**Güncel D4 rehberi:** [Yerel oturum ve erişim](D4_YEREL_OTURUM.md). `local-auth.ps1 -Action Setup` kimlik şemasını/kısıtlı rolleri kurar; `-Action CreateAdmin` kullanıcının gizli parola girişiyle kalıcı hesabını oluşturur. Kullanıcının tercihiyle kalıcı hesap kurulmadı. T01–T02 geçti; D5 henüz başlatılmadı.
+**Güncel D4 rehberi:** [Yerel oturum ve erişim](D4_YEREL_OTURUM.md). `local-auth.ps1 -Action Setup` kimlik şemasını/kısıtlı rolleri kurar; `-Action CreateAdmin` kullanıcının gizli parola girişiyle kalıcı hesabını oluşturur. Kullanıcının tercihiyle kalıcı hesap kurulmadı. T01–T02 geçti; kategori yönetimi D5'te eklendi.
+
+## Geliştirme ve test ortamları (D5)
+
+| Ortam | PostgreSQL | Uygulama | Kullanım |
+|---|---|---|---|
+| Geliştirme | `127.0.0.1:54329` | http://127.0.0.1:3000 | Kalıcı hesabınız ve verileriniz |
+| Test | `127.0.0.1:54330` | http://127.0.0.1:3100 | Yalnız `.\scripts\local-test.ps1`; geçici veriler silinir |
+
+Test ortamı ilk çalıştırmada kendiliğinden kurulur ve iş bitince durur. Verileri `%LOCALAPPDATA%\StockMind\postgresql-17.12-test`, ayarları `auth-test` içindedir. PostgreSQL, başlatan terminal kapansa da çalışmayı sürdürür; durdurmak için `local-db.ps1 -Action Stop` kullanın.
 
 ## Faz 3'te doğrulanan temel ortam (tarihsel)
 

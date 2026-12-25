@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash, randomBytes } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
-import { join } from "node:path";
-import { localConfig } from "../src/lib/local/config.ts";
+import { localConfig, localTarget } from "../src/lib/local/config.ts";
 import { adminPool, createIdentity, provisioner } from "./lib/local-admin.mjs";
 
 const action = process.argv[2];
@@ -25,23 +24,18 @@ try {
       localConfig();
       console.log("Local identity schema already applied; config retained.");
     } else {
-      const path = join(
-        process.env.LOCALAPPDATA,
-        "StockMind",
-        "auth-local",
-        "runtime.json",
-      );
+      const target = localTarget();
       let config;
       try {
         config = localConfig();
       } catch (error) {
         if (error.code !== "ENOENT") throw error;
         config = {
-          origin: "http://127.0.0.1:3000",
+          origin: target.origin,
           secret: randomBytes(48).toString("base64url"),
           database: {
             host: "127.0.0.1",
-            port: 54329,
+            port: target.port,
             database: "stockmind_dev",
           },
           auth: {
@@ -53,7 +47,7 @@ try {
             password: randomBytes(32).toString("hex"),
           },
         };
-        await writeFile(path, JSON.stringify(config), {
+        await writeFile(target.configPath, JSON.stringify(config), {
           flag: "wx",
           mode: 0o600,
         });
@@ -137,7 +131,7 @@ try {
       allowed: true,
     });
     console.log(
-      "Yerel yonetici olusturuldu. http://127.0.0.1:3000/giris adresini acin.",
+      `Yerel yonetici olusturuldu. ${localTarget().origin}/giris adresini acin.`,
     );
   } else if (action === "RevokeSessions") {
     const result = await pool.query("delete from stockmind_auth.session");

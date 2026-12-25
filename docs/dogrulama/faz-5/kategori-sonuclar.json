@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-12-25T14:34:41.050Z",
+  "scope": "local production build and real PostgreSQL, separate Test cluster",
+  "node": "v24.23.0",
+  "browser": "159.0.4402.78",
+  "database": "PostgreSQL 17.12 / loopback:54330",
+  "checks": [
+    {
+      "name": "empty separate Test database",
+      "result": "PASS"
+    },
+    {
+      "name": "anonymous page visit goes to login",
+      "result": "PASS"
+    },
+    {
+      "name": "empty state reached from the products page",
+      "result": "PASS"
+    },
+    {
+      "name": "create normalizes, persists and reports success",
+      "result": "PASS"
+    },
+    {
+      "name": "blank and invisible-character names are rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "over-long name bypassing the input limit is rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "duplicates differing in Turkish case or spacing",
+      "result": "PASS"
+    },
+    {
+      "name": "rename: success, own case change, duplicate refusal",
+      "result": "PASS"
+    },
+    {
+      "name": "delete asks first; cancel keeps, confirm deletes",
+      "result": "PASS"
+    },
+    {
+      "name": "category with a product cannot be deleted",
+      "result": "PASS"
+    },
+    {
+      "name": "editing a category removed elsewhere is explained",
+      "result": "PASS"
+    },
+    {
+      "name": "direct mutation requests need a permitted session",
+      "result": "PASS"
+    },
+    {
+      "name": "PostgreSQL enforces roles without the application",
+      "result": "PASS"
+    },
+    {
+      "name": "two simultaneous equal names create one category",
+      "result": "PASS"
+    },
+    {
+      "name": "loading state and locked form while saving",
+      "result": "PASS"
+    },
+    {
+      "name": "read failure shows an error inside the app and recovers",
+      "result": "PASS"
+    },
+    {
+      "name": "keyboard-only add and layout at four widths",
+      "result": "PASS"
+    },
+    {
+      "name": "no browser exceptions or external requests",
+      "result": "PASS"
+    }
+  ],
+  "failure": null,
+  "notRun": [
+    "Supabase/remote DB",
+    "screen readers",
+    "browsers besides Edge"
+  ]
+}

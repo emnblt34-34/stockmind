@@ -1,7 +1,7 @@
 # Faz 5 - Kategori yönetimi
 
 - Resmî değerlendirme: D
-- Teknik durum: PLANLANDI
+- Teknik durum: TAMAMLANDI (yerel kapsam); [devir](../docs/devir/faz-5.md)
 - Danışman değerlendirmesi: INCELENMEDI
 
 ## Hedef
@@ -19,17 +19,17 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 
 ## Yapılacaklar
 
-- [ ] Basit kategori listeleme, ekleme ve ad düzenleme işlemlerini oluştur.
-- [ ] Boş ve tekrar kategori adlarını tutarlı normalleştirmeyle denetle.
-- [ ] İşlemleri izinli yöneticiyle sınırla; doğrudan veri isteğinde de kontrol et.
-- [ ] Ürün bağlı kategorinin silinmesinin ilişkileri bozmasını engelle.
-- [ ] Boş, yükleniyor ve hata durumlarını ortak bileşenlerle göster.
+- [x] Basit kategori listeleme, ekleme ve ad düzenleme işlemlerini oluştur.
+- [x] Boş ve tekrar kategori adlarını tutarlı normalleştirmeyle denetle.
+- [x] İşlemleri izinli yöneticiyle sınırla; doğrudan veri isteğinde de kontrol et.
+- [x] Ürün bağlı kategorinin silinmesinin ilişkileri bozmasını engelle.
+- [x] Boş, yükleniyor ve hata durumlarını ortak bileşenlerle göster.
 
 ## Kabul ölçütleri
 
-- [ ] Geçerli kategori kaydediliyor ve düzenleniyor.
-- [ ] Boş/tekrar ad ve yetkisiz değişiklik reddediliyor.
-- [ ] İlişkili ürünleri bozan silme engelleniyor.
+- [x] Geçerli kategori kaydediliyor ve düzenleniyor.
+- [x] Boş/tekrar ad ve yetkisiz değişiklik reddediliyor.
+- [x] İlişkili ürünleri bozan silme engelleniyor.
 
 ## Dört kalite odağı
 

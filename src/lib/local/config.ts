@@ -9,21 +9,38 @@ export type LocalConfig = {
   app: { user: string; password: string };
 };
 
-export function localConfig(): LocalConfig {
+// Test uses its own cluster, port, secrets and origin, never the Dev data.
+const targets = {
+  dev: { folder: "auth-local", origin: "http://127.0.0.1:3000", port: 54329 },
+  test: { folder: "auth-test", origin: "http://127.0.0.1:3100", port: 54330 },
+};
+
+export function localTarget() {
+  const name = process.env.STOCKMIND_LOCAL_ENV || "dev";
+  if (name !== "dev" && name !== "test")
+    throw new Error("Yerel ortam adı geçersiz.");
   const directory = process.env.LOCALAPPDATA;
   if (!directory) throw new Error("Yerel çalışma dizini bulunamadı.");
+  const { folder, origin, port } = targets[name];
+  return {
+    name,
+    origin,
+    port,
+    configPath: join(directory, "StockMind", folder, "runtime.json"),
+  };
+}
+
+export function localConfig(): LocalConfig {
+  const target = localTarget();
   const value = JSON.parse(
-    readFileSync(
-      join(directory, "StockMind", "auth-local", "runtime.json"),
-      "utf8",
-    ),
+    readFileSync(target.configPath, "utf8"),
   ) as LocalConfig;
   if (
-    value.origin !== "http://127.0.0.1:3000" ||
+    value.origin !== target.origin ||
     typeof value.secret !== "string" ||
     value.secret.length < 32 ||
     value.database?.host !== "127.0.0.1" ||
-    value.database?.port !== 54329 ||
+    value.database?.port !== target.port ||
     value.database?.database !== "stockmind_dev" ||
     value.auth?.user !== "stockmind_auth" ||
     value.app?.user !== "stockmind_app" ||

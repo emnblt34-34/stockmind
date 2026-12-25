@@ -41,13 +41,13 @@ Mevcut Supabase yardımcıları ve `config.toml` taslağı korundu; aktif yerel 
 
 ## Gerçek testlerin tekrarı
 
-Uygulama açıkken, **kimlik ve iş tabloları boş geliştirme DB'sinde**:
+**D5'ten sonra:** testler ayrı Test ortamında çalışır; geliştirme hesabı ve verisi etkilenmez.
 
 ```powershell
-.\scripts\local-auth.ps1 -Action Test
+.\scripts\local-test.ps1 -Suite TestAuth
 ```
 
-Betiğin başında dolu ortam reddedilir; mevcut hesap/veri sıfırlanmaz. Gerçek Better Auth ile geçici hesaplar ve sıfır stoklu bir ürün oluşturur; Playwright/Edge ve gerçek DB rolleriyle kontrol eder, kendi fixture'larını temizler. DB kesintisi kontrolünde yerel DB bir kez durdurulur/başlatılır. Parola/token/trace/state kaydedilmez; temiz JSON/PNG çıktıları `test-results/faz-4/` altındadır. Kalıcı hesabı kurduktan sonra bu testi çalıştırmak amacıyla hesabı silmeyin; ayrı test ortamı sonraki ilgili işte hazırlanmalıdır.
+Betiğin başında dolu ortam reddedilir; mevcut hesap/veri sıfırlanmaz. Gerçek Better Auth ile geçici hesaplar ve sıfır stoklu bir ürün oluşturur; Playwright/Edge ve gerçek DB rolleriyle kontrol eder, kendi fixture'larını temizler. DB kesintisi kontrolünde yerel DB bir kez durdurulur/başlatılır. Parola/token/trace/state kaydedilmez; temiz JSON/PNG çıktıları `test-results/faz-4/` altındadır. Kalıcı hesabı silmeniz gerekmez.
 
 D3 `Test/Inspect` betikleri eski kapalı izin şemasını, eski `check:shell` ise giriş öncesi açık sayfaları varsayar. D4 kabulünde bunların yerine yukarıdaki güncel betik kullanılır. D3'ün 270 SQL kontrolü bu geçişten **önce** tekrar geçti. [T01–T02 kanıtı](dogrulama/faz-4/sonuclar.json), [devir](devir/faz-4.md).
 
