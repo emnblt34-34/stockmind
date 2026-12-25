@@ -57,7 +57,7 @@ Görüntüler: [boş](../dogrulama/faz-5/bos-1280.png), [masaüstü](../dogrulam
 
 ## Git kaydı
 
-Başlangıç: `c16f5d6`, main, temiz çalışma ağacı. İçerik commit'i ve gönderim sonucu ayrı kapanış commit'inde kaydedilir.
+Başlangıç: `c16f5d6`, main, temiz çalışma ağacı. İçerik commit'i: **`3676de012a8a7ea9dd8ff790d474bc86ed5ac3d2`**, 40 dosya. `git push origin main` başarılı; uzak kimlik eşleşti. Bu bilgi ayrı kapanış commit'inde tutulur.
 
 ## Anlama sorusu ve sonraki iş
 
