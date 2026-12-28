@@ -91,9 +91,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="preview-notice">
             <Icon name="info" />
             <p>
-              StockMind önizlemesi. Kategori, ürün, açılış stoğu, stok girişi ve
-              çıkışı kullanıma açık; hareket geçmişi, panel ve analiz henüz açık
-              değil.
+              StockMind önizlemesi. Kategori, ürün ve stok hareketleri kullanıma
+              açık; panel ve analiz henüz açık değil.
             </p>
           </div>
           {children}

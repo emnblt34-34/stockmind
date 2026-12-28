@@ -60,7 +60,7 @@ export default async function DashboardPage() {
           <Link className="card shortcut" href="/hareketler">
             <Icon name="arrows" />
             <h3>Stok hareketleri</h3>
-            <p>Açılış stoğu, stok girişi ve çıkışı kaydı.</p>
+            <p>Stok girişi, çıkışı, düzeltme ve hareket geçmişi.</p>
             <span>Hareketlere git →</span>
           </Link>
           <Link className="card shortcut" href="/analiz">

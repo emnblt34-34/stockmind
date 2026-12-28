@@ -1,7 +1,7 @@
 # Faz 9 - Hareket geçmişi ve gerekçeli düzeltme
 
 - Resmî değerlendirme: D
-- Teknik durum: PLANLANDI
+- Teknik durum: TAMAMLANDI — gerçek yerel kapsam ([devir](../docs/devir/faz-9.md))
 - Danışman değerlendirmesi: INCELENMEDI
 
 ## Hedef
@@ -19,17 +19,17 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 
 ## Yapılacaklar
 
-- [ ] Hareket listesinde ürün, tür, miktar, zaman, kullanıcı ve açıklamayı göster.
-- [ ] Gerekçesi zorunlu düzeltme girişi/çıkışını mevcut atomik işlem modülüne ekle.
-- [ ] Düzeltmelerde yetki, pozitif miktar, yetersiz stok ve tekrar istek kurallarını koru.
-- [ ] Geçmiş kaydı sessizce değiştirme/silme; düzeltmeyi yeni hareket olarak kaydet.
-- [ ] Türleri veride ve arayüzde ayır; sayım düzeltmelerini sonraki tüketim analizine dahil etme.
+- [x] Hareket listesinde ürün, tür, miktar, zaman, kullanıcı ve açıklamayı göster.
+- [x] Gerekçesi zorunlu düzeltme girişi/çıkışını mevcut atomik işlem modülüne ekle.
+- [x] Düzeltmelerde yetki, pozitif miktar, yetersiz stok ve tekrar istek kurallarını koru.
+- [x] Geçmiş kaydı sessizce değiştirme/silme; düzeltmeyi yeni hareket olarak kaydet.
+- [x] Türleri veride ve arayüzde ayır; sayım düzeltmelerini sonraki tüketim analizine dahil etme.
 
 ## Kabul ölçütleri
 
-- [ ] Stok 13 iken gerekçeli 2 düzeltme çıkışı sonucu 11 ve yeni kayıt.
-- [ ] Geçmiş korunuyor; gerekçesiz düzeltme yapılamıyor.
-- [ ] Düzeltme negatife düşüremiyor ve tekrar istek çift kayıt üretmiyor.
+- [x] Stok 13 iken gerekçeli 2 düzeltme çıkışı sonucu 11 ve yeni kayıt.
+- [x] Geçmiş korunuyor; gerekçesiz düzeltme yapılamıyor.
+- [x] Düzeltme negatife düşüremiyor ve tekrar istek çift kayıt üretmiyor.
 
 ## Dört kalite odağı
 

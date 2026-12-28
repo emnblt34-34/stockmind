@@ -6,17 +6,20 @@ import { Pool } from "pg";
 import { localConfig, localTarget } from "../src/lib/local/config.ts";
 import { adminPool, createIdentity, provisioner } from "./lib/local-admin.mjs";
 
-// D7-D8: opening stock, receipts and issues (T05-T11) against real
-// Next.js/PostgreSQL in the separate Test cluster. Credentials and cookies never enter evidence.
+// D7-D9: opening stock, receipts, issues, corrections and history (T05-T11, T25)
+// against real Next.js/PostgreSQL in the separate Test cluster.
+// Credentials and cookies never enter evidence.
 assert.equal(localTarget().name, "test", "Run through scripts/local-test.ps1.");
 const config = localConfig();
 const admin = await adminPool();
 const app = new Pool({ ...config.database, ...config.app, max: 10 });
-const output = "test-results/faz-8";
+const output = "test-results/faz-9";
 await mkdir(output, { recursive: true });
 const url = `${config.origin}/hareketler`;
 const MAX = 2147483647;
+const LONG = "W".repeat(1000);
 const checks = [];
+const measurements = {};
 const identities = [];
 let browser;
 let failure;
@@ -171,7 +174,7 @@ try {
     product: page.getByLabel("Ürün", { exact: true }),
     type: page.getByLabel("Hareket türü"),
     quantity: page.getByLabel("Miktar (adet)"),
-    reason: page.getByLabel("Açıklama (isteğe bağlı)"),
+    reason: page.locator("#hareket-aciklama"),
   };
   const save = page.getByRole("button", { name: "Hareketi kaydet" });
   const notice = page.locator("#hareket-sonuc");
@@ -183,9 +186,29 @@ try {
       .locator(".summary-list > div")
       .filter({ hasText: label })
       .locator("dd");
-  async function shot(name) {
+  // One history row as [product, SKU, type, quantity, stock, reason, actor].
+  const historyRows = page.locator(".data-table tbody tr");
+  const history = (limit = 25) =>
+    historyRows.evaluateAll(
+      (rows, count) =>
+        rows.slice(0, count).map((row) => {
+          const cells = [...row.querySelectorAll("td")];
+          const [, type, , reason, actor] = cells.map((c) => c.textContent);
+          const [quantity, stock] = [...cells[2].querySelectorAll("span")].map(
+            (part) => part.textContent,
+          );
+          const sku = row.querySelector(".sku").textContent;
+          const product = row
+            .querySelector("th")
+            .textContent.slice(0, -sku.length)
+            .trim();
+          return [product, sku, type, quantity, stock, reason, actor];
+        }),
+      limit,
+    );
+  async function shot(name, fullPage = true) {
     await page.evaluate(() => scrollTo(0, 0));
-    await page.screenshot({ path: `${output}/${name}.png`, fullPage: true });
+    await page.screenshot({ path: `${output}/${name}.png`, fullPage });
   }
   async function fill({ product, type, quantity, reason }) {
     if (product !== undefined) await field.product.selectOption(product);
@@ -216,6 +239,7 @@ try {
     await page.goto(url);
     await expect(page.getByText("Etkin ürün yok")).toBeVisible();
     await expect(save).toHaveCount(0);
+    await expect(page.getByText("Hareket geçmişi")).toHaveCount(0);
   });
   await admin.query("insert into public.categories(name) values ('Çevre')");
   const mouse = await addProduct("SM-1001", "Kablosuz Mouse");
@@ -224,13 +248,172 @@ try {
   const archived = await addProduct("SM-9000", "Eski Ürün");
   await setArchived(archived, true);
 
+  const headset = await addProduct("SM-1004", "Bluetooth Kulaklık");
+  const camera = await addProduct("SM-1006", "Web Kamerası");
+  let corrected;
+  await check("D9 stock 13 minus correction 2 gives 11", async () => {
+    await page.goto(`${url}?urun=${camera}`);
+    await expect(page.getByText("Henüz hareket yok")).toBeVisible();
+    await fill({ type: "opening", quantity: "22" });
+    await save.click();
+    await expect(notice).toContainText("yeni stok 22 adet");
+    await fill({ product: headset, type: "in", quantity: "20" });
+    await fill({ reason: "Tedarikçi teslimatı" });
+    await save.click();
+    await expect(notice).toContainText("yeni stok 20 adet");
+    await fill({ type: "out", quantity: "7", reason: "Mağazaya sevk" });
+    await save.click();
+    await expect(notice).toContainText("yeni stok 13 adet");
+    const earlier = await movements(headset);
+
+    await fill({ type: "adjustment_out", quantity: "2" });
+    await expect(page.locator(".section-heading .badge")).toHaveText(
+      "Düzeltme çıkışı",
+    );
+    await expect(
+      page.getByLabel("Düzeltme gerekçesi (zorunlu)"),
+    ).toHaveAttribute("required", "");
+    await expect(preview("Mevcut stok")).toHaveText("13 adet");
+    await expect(preview("Çıkarılacak miktar")).toHaveText("−2 adet");
+    await expect(preview("Tahmini yeni stok")).toHaveText("11 adet");
+    // Without a reason nothing is stored and the entered values stay.
+    for (const reason of ["", "   "]) {
+      await fill({ reason });
+      await save.click();
+      await expect(problem(field.reason)).toContainText(
+        "Düzeltmenin gerekçesini yazın.",
+      );
+      await expect(field.reason).toBeFocused();
+      await expect(field.quantity).toHaveValue("2");
+      await expectState(headset, 13, 2);
+    }
+    for (const width of [1440, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await shot(`gerekce-hata-${width}`);
+    }
+    await page.setViewportSize({ width: 1280, height: 720 });
+    // Another type does not need a reason, so the message disappears.
+    await fill({ type: "out" });
+    await expect(problem(field.reason)).toHaveCount(0);
+    await fill({ type: "adjustment_out", reason: " Yıl sonu  sayım farkı " });
+
+    corrected = { product: headset, id: await requestId.inputValue() };
+    const posted = page.waitForRequest(
+      (request) => request.method() === "POST",
+    );
+    await save.click();
+    const request = await posted;
+    corrected.body = request.postDataBuffer().toString("latin1");
+    corrected.type = (await request.allHeaders())["content-type"];
+    await expect(notice).toContainText(
+      "Düzeltme çıkışı kaydedildi: “Bluetooth Kulaklık” (SM-1004), −2 adet. Önceki stok 13 adet, yeni stok 11 adet.",
+    );
+    await expectState(headset, 11, 3);
+    const saved = await movements(headset);
+    assert.deepEqual(saved.slice(0, 2), earlier);
+    assert.equal(saved[2].movement_type, "adjustment_out");
+    assert.equal(saved[2].quantity, "2");
+    assert.equal(saved[2].reason, "Yıl sonu sayım farkı");
+    assert.equal(saved[2].created_by, identities[0]);
+    assert.equal(saved[2].request_id, corrected.id);
+
+    await fill({ product: camera, type: "adjustment_in", quantity: "3" });
+    await expect(preview("Tahmini yeni stok")).toHaveText("25 adet");
+    await fill({ reason: "Rafta bulunan ürünler" });
+    await save.click();
+    await expect(notice).toContainText("Düzeltme girişi kaydedildi");
+    await expectState(camera, 25, 2);
+  });
+  await check("D9 history shows every field of each movement", async () => {
+    const expected = [
+      [
+        "Web Kamerası",
+        "SM-1006",
+        "Düzeltme girişi",
+        "+3 adet",
+        "22 → 25 adet",
+        "Rafta bulunan ürünler",
+      ],
+      [
+        "Bluetooth Kulaklık",
+        "SM-1004",
+        "Düzeltme çıkışı",
+        "−2 adet",
+        "13 → 11 adet",
+        "Yıl sonu sayım farkı",
+      ],
+      [
+        "Bluetooth Kulaklık",
+        "SM-1004",
+        "Stok çıkışı",
+        "−7 adet",
+        "20 → 13 adet",
+        "Mağazaya sevk",
+      ],
+      [
+        "Bluetooth Kulaklık",
+        "SM-1004",
+        "Stok girişi",
+        "+20 adet",
+        "0 → 20 adet",
+        "Tedarikçi teslimatı",
+      ],
+      [
+        "Web Kamerası",
+        "SM-1006",
+        "Açılış stoğu",
+        "+22 adet",
+        "0 → 22 adet",
+        "—",
+      ],
+    ].map((row) => [...row, email]);
+    // The list is already updated by the save itself, without a reload.
+    await expect(historyRows).toHaveCount(5);
+    assert.deepEqual(await history(), expected);
+    await page.goto(url);
+    await expect(historyRows).toHaveCount(5);
+    assert.deepEqual(await history(), expected);
+    await expect(page.getByText("5 hareket", { exact: true })).toBeVisible();
+    // Times are shown in Türkiye time, whatever the computer uses.
+    const [newest] = (await movements(camera)).slice(-1);
+    const shown = historyRows.first().locator("time");
+    assert.equal(
+      await shown.getAttribute("datetime"),
+      newest.occurred_at.toISOString(),
+    );
+    const { rows } = await admin.query(
+      "select to_char($1::timestamptz at time zone 'Europe/Istanbul', 'FMDD YYYY HH24:MI') as text",
+      [newest.occurred_at],
+    );
+    const [day, year, clock] = rows[0].text.split(" ");
+    assert.match(
+      await shown.textContent(),
+      new RegExp(`^${day} \\p{L}+ ${year},? ${clock}$`, "u"),
+    );
+    // Nothing in the list can change or remove a stored movement.
+    await expect(
+      page.locator(".data-table").locator("a, button, input, select"),
+    ).toHaveCount(0);
+    for (const width of [1440, 1024, 768, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`${url}?urun=${headset}`);
+      await expect(historyRows).toHaveCount(5);
+      await fill({ type: "adjustment_out", quantity: "2" });
+      await fill({ reason: "Yıl sonu sayım farkı" });
+      await shot(`gecmis-${width}`);
+    }
+    await page.setViewportSize({ width: 1280, height: 720 });
+  });
+
   await check("every empty field is explained beside it", async () => {
     await page.goto(url);
-    await expect(field.product.locator("option")).toHaveCount(4);
+    await expect(field.product.locator("option")).toHaveCount(6);
     await expect(field.type.locator("option")).toHaveText([
       "Tür seçin",
       "Stok girişi",
       "Stok çıkışı",
+      "Düzeltme girişi",
+      "Düzeltme çıkışı",
       "Açılış stoğu",
     ]);
     await save.click();
@@ -700,7 +883,7 @@ try {
       // The preview only informs; the refusal comes from the server.
       await save.click();
       await expect(notice).toContainText(
-        "Yetersiz stok. Çıkış kaydedilmedi; mevcut stok 5 adet.",
+        "Yetersiz stok. Stok çıkışı kaydedilmedi; mevcut stok 5 adet.",
       );
       await expect(problem(field.quantity)).toContainText(
         "Mevcut stok 5 adet olduğundan 8 adet çıkış yapılamaz.",
@@ -1038,6 +1221,330 @@ try {
     await expectState(id, 5, 2);
   });
 
+  // D9: corrections use the same path, so they must meet the same rules.
+  const reasonRequired = "stock_movements_adjustment_reason_required";
+  const recorrect = (headers, change = (body) => body) =>
+    replay({ "content-type": corrected.type, ...headers }, () =>
+      change(corrected.body),
+    );
+  await check("T25 correction without a reason is refused", async () => {
+    const id = await withStock(13);
+    for (const type of ["adjustment_in", "adjustment_out"])
+      for (const [reason, constraint] of [
+        [null, reasonRequired],
+        ["", "stock_movements_reason_valid"],
+        ["  ", "stock_movements_reason_valid"],
+      ])
+        assert.deepEqual(
+          await record(adminToken, randomUUID(), id, type, 2, reason),
+          { code: "23514", constraint },
+        );
+    await expectState(id, 13, 1);
+    // The browser's own request, with the reason emptied on the way.
+    const request = randomUUID();
+    const text = Buffer.from("Yıl sonu  sayım farkı").toString("latin1");
+    const emptied = corrected.body
+      .replaceAll(corrected.id, request)
+      .replace(text, "");
+    assert.ok(!emptied.includes(text));
+    const before = await movements(corrected.product);
+    assert.match(
+      await recorrect(asAdmin, () => emptied),
+      /Düzeltmenin gerekçesini yazın/,
+    );
+    assert.deepEqual(await movements(corrected.product), before);
+  });
+  await check("T25 stored movements cannot be changed or removed", async () => {
+    const before = (
+      await admin.query("select * from public.stock_movements order by id")
+    ).rows;
+    for (const sql of [
+      "update public.stock_movements set quantity = 1",
+      "update public.stock_movements set reason = 'x'",
+      "update public.stock_movements set movement_type = 'in'",
+      "delete from public.stock_movements",
+      "truncate public.stock_movements",
+    ]) {
+      // The application role has no permission at all ...
+      assert.equal((await asApp(adminToken, sql)).code, "42501", sql);
+      // ... and the trigger stops even the database owner.
+      await assert.rejects(admin.query(sql), { code: "23514" }, sql);
+    }
+    assert.deepEqual(
+      (await admin.query("select * from public.stock_movements order by id"))
+        .rows,
+      before,
+    );
+  });
+  await check("correction cannot make the stock negative", async () => {
+    const id = await withStock(5, "Sayım Ürünü");
+    await page.goto(`${url}?urun=${id}`);
+    await fill({ type: "adjustment_out", quantity: "8", reason: "Sayım" });
+    await expect(preview("Tahmini yeni stok")).toHaveText("Yetersiz stok");
+    await save.click();
+    await expect(notice).toContainText(
+      "Yetersiz stok. Düzeltme çıkışı kaydedilmedi; mevcut stok 5 adet.",
+    );
+    await expect(field.quantity).toBeFocused();
+    await expect(field.reason).toHaveValue("Sayım");
+    for (const quantity of [6, MAX])
+      assert.deepEqual(
+        await record(
+          adminToken,
+          randomUUID(),
+          id,
+          "adjustment_out",
+          quantity,
+          "Sayım",
+        ),
+        { code: "23514", constraint: sufficient },
+      );
+    await expectState(id, 5, 1);
+    // A correction and a normal issue compete for the same last items.
+    const results = await whileLocked(id, 2, () =>
+      Promise.all(
+        ["adjustment_out", "out"].map((type) =>
+          record(adminToken, randomUUID(), id, type, 4, "Sayım"),
+        ),
+      ),
+    );
+    assert.deepEqual(outcomes(results), ["ok", sufficient]);
+    await expectState(id, 1, 2);
+    // Down to exactly 0 is allowed.
+    await record(adminToken, randomUUID(), id, "adjustment_out", 1, "Sayım");
+    await expectState(id, 0, 3);
+  });
+  await check("T08 repeated correction counts once", async () => {
+    for (let i = 0; i < 2; i++)
+      assert.match(await recorrect(asAdmin), /daha önce kaydedilmişti/);
+    await expectState(corrected.product, 11, 3);
+    const id = randomUUID();
+    const answers = await Promise.all(
+      Array.from({ length: 5 }, () =>
+        recorrect(asAdmin, (body) => body.replaceAll(corrected.id, id)),
+      ),
+    );
+    assert.equal(
+      answers.filter((text) => /Düzeltme çıkışı kaydedildi/.test(text)).length,
+      1,
+    );
+    assert.equal(
+      answers.filter((text) => /daha önce kaydedilmişti/.test(text)).length,
+      4,
+    );
+    await expectState(corrected.product, 9, 4);
+  });
+  await check("T09 same id with another correction is refused", async () => {
+    const before = await movements(corrected.product);
+    const reason = "Yıl sonu sayım farkı";
+    for (const args of [
+      [headset, "adjustment_out", 3, reason],
+      [headset, "adjustment_in", 2, reason],
+      [headset, "out", 2, reason],
+      [headset, "adjustment_out", 2, "Başka"],
+      [headset, "adjustment_out", 2, null],
+      [camera, "adjustment_out", 2, reason],
+    ])
+      assert.deepEqual(await record(adminToken, corrected.id, ...args), {
+        code: "23505",
+        constraint: "stock_movements_request_key",
+      });
+    assert.deepEqual(await movements(corrected.product), before);
+    assert.equal(await stock(corrected.product), 9);
+  });
+  await check("T04/T10 correction with bad quantity or product", async () => {
+    const id = await withStock(5);
+    const types = ["adjustment_in", "adjustment_out"];
+    for (const type of types)
+      for (const quantity of [0, -5, "1.5", "NaN", "Infinity", MAX + 1])
+        assert.equal(
+          (await record(adminToken, randomUUID(), id, type, quantity, "Sayım"))
+            .constraint,
+          "stock_movements_quantity_valid",
+          `${type} ${quantity}`,
+        );
+    assert.equal(
+      (
+        await record(
+          adminToken,
+          randomUUID(),
+          id,
+          "adjustment_in",
+          MAX,
+          "Sayım",
+        )
+      ).constraint,
+      "products_stock_valid",
+    );
+    await page.goto(`${url}?urun=${id}`);
+    await fill({ type: "adjustment_in", reason: "Sayım" });
+    for (const quantity of ["0", "-2", "1,5"]) {
+      await fill({ quantity });
+      await save.click();
+      await expect(problem(field.quantity)).toBeVisible();
+      await expect(field.quantity).toHaveValue(quantity);
+    }
+    await fill({ quantity: "2" });
+    await setArchived(id, true);
+    await save.click();
+    await expect(problem(field.product)).toContainText("Bu ürün arşivlenmiş");
+    for (const type of types)
+      assert.equal(
+        (await record(adminToken, randomUUID(), id, type, 2, "Sayım"))
+          .constraint,
+        "stock_movements_product_active",
+      );
+    await expectState(id, 5, 1);
+  });
+  await check("T11 corrections and history need a permission", async () => {
+    const id = await withStock(5);
+    for (const token of ["", outsiderToken]) {
+      assert.equal(
+        (await record(token, randomUUID(), id, "adjustment_in", 1, "Sayım"))
+          .code,
+        "42501",
+      );
+      for (const source of [
+        "public.stock_movements",
+        "public.list_movement_actors()",
+      ])
+        assert.equal(
+          (await asApp(token, `select * from ${source}`)).rowCount,
+          0,
+          source,
+        );
+    }
+    assert.equal(
+      (
+        await asApp(
+          adminToken,
+          `insert into public.stock_movements(request_id, product_id, created_by, movement_type, quantity, reason)
+            values (gen_random_uuid(), '${id}', '${identities[0]}', 'adjustment_in', 5, 'x')`,
+        )
+      ).code,
+      "42501",
+    );
+    const request = randomUUID();
+    const fresh = (body) => body.replaceAll(corrected.id, request);
+    const before = await stock(corrected.product);
+    await recorrect({}, fresh);
+    await recorrect({ cookie: outsiderCookie }, fresh);
+    await recorrect({ ...asAdmin, origin: "http://evil.example" }, fresh);
+    assert.equal(await stock(corrected.product), before);
+    await expectState(id, 5, 1);
+    // Positive control: the same request does work for the permitted admin.
+    assert.match(await recorrect(asAdmin, fresh), /Düzeltme çıkışı kaydedildi/);
+    assert.equal(await stock(corrected.product), before - 2);
+    for (const cookie of ["", outsiderCookie]) {
+      const answer = await fetch(url, {
+        headers: { cookie },
+        redirect: "manual",
+      });
+      assert.doesNotMatch(await answer.text(), /SM-1004|Hareket geçmişi/);
+    }
+    // Only the names of permitted accounts, past ones included, are readable.
+    assert.equal(
+      (await asApp(adminToken, "select * from auth.users")).code,
+      "42501",
+    );
+    const actors = async () =>
+      (
+        await asApp(
+          adminToken,
+          "select array_agg(email order by email) as list from public.list_movement_actors()",
+        )
+      ).row.list;
+    assert.deepEqual(await actors(), [email]);
+    await admin.query(
+      "insert into public.allowed_users(user_id, is_active) values ($1, false)",
+      [identities[1]],
+    );
+    assert.deepEqual(await actors(), [email, outsiderEmail].sort());
+    await admin.query("delete from public.allowed_users where user_id = $1", [
+      identities[1],
+    ]);
+    const { rows } = await admin.query(`select proname, prosecdef, proconfig,
+        array(select grantee::regrole::text from aclexplode(proacl)
+              where privilege_type = 'EXECUTE' and grantee <> proowner) as callers
+      from pg_proc where proname in ('list_movement_actors', 'stock_movement_sign')
+      order by proname`);
+    assert.deepEqual(
+      rows,
+      [
+        ["list_movement_actors", true],
+        ["stock_movement_sign", false],
+      ].map(([proname, prosecdef]) => ({
+        proname,
+        prosecdef,
+        proconfig: ['search_path=""'],
+        callers: ["authenticated"],
+      })),
+    );
+  });
+  await check("failed or unanswered correction stays consistent", async () => {
+    const id = await withStock(9);
+    await page.goto(`${url}?urun=${id}`);
+    await fill({ type: "adjustment_in", quantity: "4", reason: "Sayım" });
+    await page.route("**/hareketler*", async (route) => {
+      if (route.request().method() !== "POST") return route.continue();
+      await route.fetch();
+      await route.abort("connectionreset");
+    });
+    await save.click();
+    await expect(notice).toContainText("sonucu doğrulanamadı");
+    await expectState(id, 13, 2);
+    await page.unroute("**/hareketler*");
+    await save.click();
+    await expect(notice).toContainText("ikinci kez eklenmedi");
+    await expectState(id, 13, 2);
+  });
+  await check("history: newest 25, archived product, plain text", async () => {
+    const id = await withStock(50, "Arşiv Geçmişi");
+    const reason = '<b>Sayım</b> & "fark"';
+    await record(adminToken, randomUUID(), id, "adjustment_out", 6, reason);
+    await record(adminToken, randomUUID(), id, "adjustment_in", 1, "Sayım");
+    await setArchived(id, true);
+    await page.goto(url);
+    await expect(historyRows).toHaveCount(25);
+    const rows = await history();
+    assert.deepEqual(
+      rows.slice(0, 3).map((row) => [row[0], row[2], row[4], row[5]]),
+      [
+        ["Arşiv Geçmişi", "Düzeltme girişi", "44 → 45 adet", "Sayım"],
+        ["Arşiv Geçmişi", "Düzeltme çıkışı", "50 → 44 adet", reason],
+        ["Arşiv Geçmişi", "Stok girişi", "0 → 50 adet", "—"],
+      ],
+    );
+    const { rows: stored } = await admin.query(
+      `select p.sku, m.reason, count(*) over ()::integer as total
+       from public.stock_movements m join public.products p on p.id = m.product_id
+       order by m.occurred_at desc, m.id desc limit 25`,
+    );
+    assert.deepEqual(
+      rows.map((row) => [row[1], row[5]]),
+      stored.map((row) => [row.sku, row.reason ?? "—"]),
+    );
+    await expect(
+      page.getByText(
+        `Toplam ${stored[0].total.toLocaleString("tr-TR")} hareketin en yeni 25 kaydı`,
+      ),
+    ).toBeVisible();
+  });
+  await check("corrections stay separate from consumption", async () => {
+    // T19's data rule only; the analysis itself belongs to D12.
+    const id = await withStock(20);
+    await record(adminToken, randomUUID(), id, "out", 7);
+    await record(adminToken, randomUUID(), id, "adjustment_out", 2, "Sayım");
+    await record(adminToken, randomUUID(), id, "adjustment_in", 1, "Sayım");
+    const { row } = await asApp(
+      adminToken,
+      "select sum(quantity) as used from public.stock_movements where product_id = $1 and movement_type = 'out'",
+      [id],
+    );
+    assert.equal(row.used, "7");
+    await expectState(id, 12, 4);
+  });
+
   const permit = (active) =>
     admin.query(
       "update public.allowed_users set is_active = $2 where user_id = $1",
@@ -1126,11 +1633,11 @@ try {
       "42501",
     );
     await permit(true);
-    for (const type of ["adjustment_in", "adjustment_out", "", null])
+    for (const type of ["adjustment", "IN", "", null])
       assert.equal(
         (await record(adminToken, randomUUID(), mouse, type, 1, "x"))
           .constraint,
-        "stock_movements_type_open",
+        "stock_movements_type_valid",
       );
     for (const quantity of [0, -5, "1.5", "NaN", "Infinity", MAX + 1])
       assert.equal(
@@ -1234,7 +1741,7 @@ try {
       await expectState(mouse, before[0] + 2, before[1] + 1);
     },
   );
-  await check("keyboard-only receipt and issue", async () => {
+  await check("keyboard-only receipt, issue and correction", async () => {
     const before = await stock(mouse);
     await page.goto(url);
     await expect(field.product).toBeVisible();
@@ -1259,8 +1766,20 @@ try {
     await page.keyboard.press("Enter");
     await expect(notice).toContainText("−3 adet");
     assert.equal(await stock(mouse), before + 5);
+    await field.type.focus();
+    for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowDown");
+    await expect(field.type).toHaveValue("adjustment_out");
+    await page.keyboard.press("Tab");
+    await page.keyboard.type("1");
+    await page.keyboard.press("Enter");
+    // The missing reason is reported and receives the focus.
+    await expect(field.reason).toBeFocused();
+    await page.keyboard.type("Klavye");
+    await page.keyboard.press("Enter");
+    await expect(notice).toContainText("−1 adet");
+    assert.equal(await stock(mouse), before + 4);
   });
-  await check("layout at four widths, including longest names", async () => {
+  await check("layout at five widths, including longest texts", async () => {
     // Measure the finished page, not the streamed loading state.
     const open = async () => {
       await page.goto(`${url}?urun=${mouse}`);
@@ -1273,28 +1792,36 @@ try {
       await page.setViewportSize({ width, height: 900 });
       await open();
       await fill({ type: "in", quantity: "5", reason: "Tedarikçi teslimatı" });
-      await shot(`hareket-${width}`);
+      await shot(`hareket-${width}`, false);
       await save.click();
       await expect(notice).toContainText("+5 adet");
-      await shot(`sonuc-${width}`);
+      await shot(`sonuc-${width}`, false);
       await fill({ type: "out", quantity: "7", reason: "Mağazaya sevk" });
-      await shot(`cikis-${width}`);
+      await shot(`cikis-${width}`, false);
       await save.click();
       await expect(notice).toContainText("−7 adet");
-      await shot(`cikis-sonuc-${width}`);
+      await shot(`cikis-sonuc-${width}`, false);
     }
     await admin.query(
       "update public.products set name = $1, sku = $2 where id = $3",
       ["Ş".repeat(200), "W".repeat(64), mouse],
     );
-    for (const width of [1440, 768, 390, 320]) {
+    for (const width of [1440, 1024, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
       await open();
-      await fill({ type: "in", quantity: String(MAX) });
+      await fill({ type: "in", quantity: String(MAX), reason: LONG });
       await save.click();
       await expect(problem(field.quantity)).toBeVisible();
       const fits = () =>
-        page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+        page.evaluate(() => {
+          // The card hides what overflows it, so the table is measured too.
+          const table = document.querySelector(".data-table");
+          return (
+            document.documentElement.scrollWidth <= innerWidth &&
+            table.getBoundingClientRect().right <=
+              table.parentElement.getBoundingClientRect().right
+          );
+        });
       assert.ok(await fits(), `${width} refusal`);
       await fill({ quantity: "1" });
       await save.click();
@@ -1305,13 +1832,40 @@ try {
       await save.click();
       await expect(problem(field.quantity)).toContainText("çıkış yapılamaz");
       assert.ok(await fits(), `${width} insufficient`);
+      // The longest reason is now in the history as well.
+      await expect(historyRows.first()).toContainText(LONG);
     }
+  });
+  await check("page stays quick with 20,000 stored movements", async () => {
+    // Synthetic old rows in one product; written by the Test superuser.
+    const id = await addProduct("SM-7000", "Yoğun Ürün");
+    await admin.query(
+      `insert into public.stock_movements
+         (request_id, product_id, created_by, movement_type, quantity, occurred_at, created_at)
+       select gen_random_uuid(), $1, $2, 'in', 1, at, at
+       from generate_series(1, 20000) i, lateral (select now() - i * interval '1 minute' as at) t`,
+      [id, identities[0]],
+    );
+    await admin.query(
+      "update public.products set current_stock = 20000 where id = $1",
+      [id],
+    );
+    await admin.query("analyze public.stock_movements");
+    const times = [];
+    for (let i = 0; i < 6; i++) {
+      const start = performance.now();
+      const answer = await fetch(url, { headers: asAdmin });
+      assert.match(await answer.text(), /hareketin en yeni/);
+      times.push(Math.round(performance.now() - start));
+    }
+    measurements.historyPageMs = times;
+    assert.ok(Math.max(...times.slice(1)) < 1000, times.join(", "));
   });
   await check("every balance equals its movement history", async () => {
     const { rows } = await admin.query(`select p.sku
       from public.products p left join public.stock_movements m on m.product_id = p.id
       group by p.id having p.current_stock <> coalesce(sum(
-        case when m.movement_type = 'out' then -m.quantity else m.quantity end), 0)`);
+        case when m.movement_type in ('out', 'adjustment_out') then -m.quantity else m.quantity end), 0)`);
     assert.deepEqual(rows, []);
   });
   await check("no browser exceptions or external requests", async () => {
@@ -1358,9 +1912,10 @@ try {
     browser: browser?.version(),
     database: `PostgreSQL 17.12 / loopback:${config.database.port}`,
     checks,
+    measurements,
     failure: failure ?? null,
     notRun: [
-      "Corrections and movement history (D9)",
+      "History filters and paging (D10)",
       "Supabase/remote DB",
       "screen readers",
       "browsers besides Edge",

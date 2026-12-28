@@ -14,7 +14,9 @@ Bu belge [iş kurallarının](IS_KURALLARI.md) veritabanı karşılığını tan
 
 **D7 ek sonucu:** Hareket ve bakiye yalnız `record_stock_movement` işleviyle, aynı işlemde yazılır. Tablolara doğrudan yazma izni verilmedi. İşlev `SECURITY DEFINER` çalışır, izni içeride denetler ve `search_path` değeri boştur; `EXECUTE` yalnız `authenticated` rolündedir. D7'de yalnız `opening` ve `in` açıldı; [D7 devir](devir/faz-7.md).
 
-**D8 ek sonucu:** Aynı işlev `out` türünü de kaydeder. Stok, ürün satırı kilitliyken karşılaştırılır; yetersizse `stock_movements_stock_sufficient` hatası hareketi de geri alır. `products_stock_valid` kısıtı ikinci güvencedir. Düzeltme türleri kapalıdır; [D8 devir](devir/faz-8.md).
+**D8 ek sonucu:** Aynı işlev `out` türünü de kaydeder. Stok, ürün satırı kilitliyken karşılaştırılır; yetersizse `stock_movements_stock_sufficient` hatası hareketi de geri alır. `products_stock_valid` kısıtı ikinci güvencedir. D8'de düzeltme türleri kapalıydı; [D8 devir](devir/faz-8.md).
+
+**D9 ek sonucu:** Aynı işlev `adjustment_in` ve `adjustment_out` türlerini de kaydeder; gerekçesiz düzeltmeyi `stock_movements_adjustment_reason_required` kısıtı reddeder. Türün yönü tek yerde, `stock_movement_sign` işlevindedir. `list_movement_actors`, izin listesindeki hesapların e-postasını yalnız etkin yöneticiye verir; `auth.users` ve `allowed_users` istemciye kapalı kalır. Geçmişteki önceki/yeni stok saklanmaz; güncel stoktan sonraki hareketler çıkarılarak hesaplanır; [D9 devir](devir/faz-9.md).
 
 ```mermaid
 erDiagram

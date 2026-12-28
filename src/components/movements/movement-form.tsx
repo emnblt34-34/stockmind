@@ -12,7 +12,7 @@ import {
   type MovementState,
   saveMovement,
 } from "@/app/(protected)/hareketler/actions";
-import { Badge } from "@/components/ui/badge";
+import { MovementBadge } from "@/components/movements/movement-badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
@@ -21,6 +21,7 @@ import { Notice } from "@/components/ui/notice";
 import type { MovementProduct } from "@/lib/movements/data";
 import {
   adet,
+  isAdjustment,
   type MovementType,
   movementSigns,
   movementTypes,
@@ -75,6 +76,7 @@ export function MovementForm({
   const product = products.find((item) => item.id === productId);
   const amount = parseWholeNumber(quantity, 1);
   const issue = type !== "" && movementSigns[type] < 0;
+  const adjustment = isAdjustment(type);
   const estimate =
     product && type && amount.ok
       ? product.currentStock + movementSigns[type] * amount.value
@@ -143,9 +145,11 @@ export function MovementForm({
                 id="hareket-tur"
                 label="Hareket türü"
                 help={
-                  product?.hasMovements
-                    ? "Bu ürünün hareketi olduğu için açılış stoğu girilemez."
-                    : "Açılış stoğu, ürünün ilk hareketidir: takibe başlarken eldeki adet."
+                  adjustment
+                    ? "Sayım ile kayıtlı stok farklıysa kullanın. Tüketim sayılmaz."
+                    : product?.hasMovements
+                      ? "Bu ürünün hareketi olduğu için açılış stoğu girilemez."
+                      : "Açılış stoğu, ürünün ilk hareketidir: takibe başlarken eldeki adet."
                 }
                 error={errors.type}
               >
@@ -176,7 +180,11 @@ export function MovementForm({
               <Field
                 id="hareket-miktar"
                 label="Miktar (adet)"
-                help="1 veya daha büyük tam sayı."
+                help={
+                  adjustment
+                    ? "Sayılan adedi değil, farkı yazın. Örnek: kayıtta 13, sayımda 11 ise 2."
+                    : "1 veya daha büyük tam sayı."
+                }
                 error={errors.quantity}
               >
                 {(control) => (
@@ -195,9 +203,14 @@ export function MovementForm({
             </div>
             <Field
               id="hareket-aciklama"
-              label="Açıklama (isteğe bağlı)"
-              help={`Örnek: ${issue ? "Mağazaya sevk" : "Tedarikçi teslimatı"}. En fazla ${REASON_MAX} karakter.`}
-              error={errors.reason}
+              label={
+                adjustment
+                  ? "Düzeltme gerekçesi (zorunlu)"
+                  : "Açıklama (isteğe bağlı)"
+              }
+              help={`Örnek: ${adjustment ? "Sayım farkı" : issue ? "Mağazaya sevk" : "Tedarikçi teslimatı"}. En fazla ${REASON_MAX} karakter.`}
+              // An empty explanation stops being wrong with another type.
+              error={adjustment || reason.trim() ? errors.reason : undefined}
             >
               {(control) => (
                 <input
@@ -205,6 +218,7 @@ export function MovementForm({
                   name="reason"
                   autoComplete="off"
                   maxLength={REASON_MAX}
+                  required={adjustment}
                   value={reason}
                   onChange={(event) => setReason(event.target.value)}
                   disabled={pending}
@@ -221,11 +235,7 @@ export function MovementForm({
         <Card>
           <div className="section-heading">
             <h2>İşlem önizlemesi</h2>
-            {type && (
-              <Badge tone={issue ? "info" : "success"}>
-                {movementTypes[type]}
-              </Badge>
-            )}
+            {type && <MovementBadge type={type} />}
           </div>
           <div className="form-section">
             <dl className="summary-list">

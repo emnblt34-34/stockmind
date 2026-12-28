@@ -42,8 +42,8 @@ describe("parseMovement", () => {
       },
     });
   });
-  it.each(["adjustment_in", "adjustment_out", "toString", "IN", null])(
-    "keeps type %j closed",
+  it.each(["adjustment", "toString", "IN", null])(
+    "refuses the unknown type %j",
     (type) => {
       const result = parseMovement({ ...valid, type });
       expect(result).toEqual({
@@ -61,10 +61,28 @@ describe("parseMovement", () => {
     for (const quantity of ["0", "-7", "1,5"])
       expect(parseMovement({ ...issue, quantity }).ok).toBe(false);
   });
+  it.each(["adjustment_in", "adjustment_out"])(
+    "needs a reason for %s",
+    (type) => {
+      for (const reason of ["", "   ", "\u00a0", null])
+        expect(parseMovement({ ...valid, type, reason })).toEqual({
+          ok: false,
+          errors: { reason: "Düzeltmenin gerekçesini yazın." },
+        });
+      expect(
+        parseMovement({ ...valid, type, reason: " Sayım  farkı " }),
+      ).toMatchObject({ ok: true, movement: { type, reason: "Sayım farkı" } });
+      expect(
+        parseMovement({ ...valid, type, reason: "Sayım", quantity: "-2" }).ok,
+      ).toBe(false);
+    },
+  );
   it("shows the direction as text", () => {
     expect(signedAdet("in", 1200)).toBe("+1.200 adet");
     expect(signedAdet("opening", 5)).toBe("+5 adet");
     expect(signedAdet("out", 7)).toBe("−7 adet");
+    expect(signedAdet("adjustment_in", 2)).toBe("+2 adet");
+    expect(signedAdet("adjustment_out", 2)).toBe("−2 adet");
   });
   it("counts characters, not UTF-16 units", () => {
     expect(parseMovement({ ...valid, reason: "📦".repeat(1000) }).ok).toBe(

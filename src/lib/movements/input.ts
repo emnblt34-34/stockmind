@@ -8,10 +8,12 @@ export const REASON_MAX = 1000;
 export const UNKNOWN_RESULT =
   "İşlemin sonucu doğrulanamadı. Bilgileri değiştirmeden yeniden kaydedin; hareket zaten kaydedildiyse ikinci kez eklenmez.";
 
-/** Types open in D8. The database function refuses every other type too. */
+/** The database function refuses every other type too. */
 export const movementTypes = {
   in: "Stok girişi",
   out: "Stok çıkışı",
+  adjustment_in: "Düzeltme girişi",
+  adjustment_out: "Düzeltme çıkışı",
   opening: "Açılış stoğu",
 };
 export type MovementType = keyof typeof movementTypes;
@@ -20,8 +22,14 @@ export type MovementType = keyof typeof movementTypes;
 export const movementSigns: Record<MovementType, 1 | -1> = {
   in: 1,
   out: -1,
+  adjustment_in: 1,
+  adjustment_out: -1,
   opening: 1,
 };
+
+/** Corrections of a count. They need a reason and are not consumption. */
+export const isAdjustment = (type: unknown) =>
+  type === "adjustment_in" || type === "adjustment_out";
 
 export const adet = (value: number) => `${value.toLocaleString("tr-TR")} adet`;
 
@@ -62,7 +70,9 @@ export function parseMovement(
     : // PostgreSQL counts code points, not UTF-16 units.
       [...reason].length > REASON_MAX
       ? `Açıklama en fazla ${REASON_MAX} karakter olabilir.`
-      : undefined;
+      : !reason && isAdjustment(type)
+        ? "Düzeltmenin gerekçesini yazın."
+        : undefined;
 
   if (productOk && typeOk && quantity.ok && !reasonError)
     return {

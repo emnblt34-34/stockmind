@@ -647,6 +647,10 @@ body:has(.mobile-drawer[open]) {
   background: #eef0ff;
   color: #1e40af;
 }
+.badge-warning {
+  background: #ffede3;
+  color: #6e3900;
+}
 .field select {
   width: 100%;
   min-width: 0;
@@ -737,7 +741,8 @@ body:has(.mobile-drawer[open]) {
 .data-table tbody th {
   font-weight: 600;
 }
-.data-table th:first-child {
+.data-table th:first-child,
+.data-table td:first-child {
   padding-left: 24px;
 }
 .data-table td:last-child {
@@ -774,9 +779,14 @@ body:has(.mobile-drawer[open]) {
     gap: 8px;
     padding: 16px;
   }
+  /* The row's name is the card title, whichever column it is in. */
+  .data-table tbody th {
+    order: -1;
+  }
   .data-table tbody th,
   .data-table tbody td,
   .data-table td:last-child,
+  .data-table td:first-child,
   .data-table th:first-child {
     padding: 0;
   }
@@ -844,10 +854,10 @@ body:has(.mobile-drawer[open]) {
   color: var(--color-primary);
   font-size: 20px;
 }
-.summary-list .stock-in {
+.stock-in {
   color: var(--color-primary);
 }
-.summary-list .stock-out {
+.stock-out {
   color: #1d4ed8;
 }
 .summary-list .stock-short {

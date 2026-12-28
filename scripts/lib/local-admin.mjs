@@ -87,8 +87,8 @@ export async function createIdentity(auth, pool, { email, password, allowed }) {
     try {
       await client.query("begin");
       await client.query(
-        "insert into auth.users(id, aud, role) values ($1, 'authenticated', 'authenticated')",
-        [id],
+        "insert into auth.users(id, aud, role, email) values ($1, 'authenticated', 'authenticated', $2)",
+        [id, email.trim().toLowerCase()],
       );
       if (allowed) {
         await client.query("lock table public.allowed_users in exclusive mode");

@@ -101,7 +101,7 @@ export async function saveMovement(
       // The earlier content is stored, so this id is settled.
       return {
         ...fail(
-          "Bu hareket kaydedilmedi. Önceki gönderiminiz farklı bilgilerle zaten kaydedilmiş. Güncel stoğu kontrol edin; bu bilgileri ayrı bir hareket olarak eklemek istiyorsanız yeniden kaydedin.",
+          "Bu hareket kaydedilmedi. Önceki gönderiminiz farklı bilgilerle zaten kaydedilmiş. Hareket geçmişini kontrol edin; bu bilgileri ayrı bir hareket olarak eklemek istiyorsanız yeniden kaydedin.",
         ),
         requestId: randomUUID(),
       };
@@ -111,7 +111,7 @@ export async function saveMovement(
       revalidatePath("/", "layout");
       const current = Number(detail);
       return fail(
-        `Yetersiz stok. Çıkış kaydedilmedi; mevcut stok ${adet(current)}.`,
+        `Yetersiz stok. ${movementTypes[movement.type]} kaydedilmedi; mevcut stok ${adet(current)}.`,
         {
           quantity:
             current > 0
