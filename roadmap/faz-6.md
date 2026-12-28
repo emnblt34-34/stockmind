@@ -1,7 +1,7 @@
 # Faz 6 - Ürün yönetimi
 
 - Resmî değerlendirme: D
-- Teknik durum: PLANLANDI
+- Teknik durum: TAMAMLANDI — gerçek yerel kapsam ([devir](../docs/devir/faz-6.md))
 - Danışman değerlendirmesi: INCELENMEDI
 
 ## Hedef
@@ -19,18 +19,18 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 
 ## Yapılacaklar
 
-- [ ] Ürün listeleme, ekleme ve düzenleme ekranlarını mevcut kategori seçimiyle oluştur.
-- [ ] Üründe SKU, ad, kategori, minimum stok, tedarik süresi ve güvenlik günü alanlarını doğrula; maliyet gösterilecekse negatif olmayan kesin para temsili kullan.
-- [ ] SKU için trim ve büyük/küçük harf politikasını belirle; veritabanında benzersizliği de uygula.
-- [ ] Hareket geçmişi bulunan ürünü silmek yerine arşivle; arşivli ürünün yeni hareketini engelle.
-- [ ] Stok miktarını ürün düzenleme formundan serbestçe değiştirilebilir yapma; açılış stoğu D'nin 7. fazında hareketle girilecek.
+- [x] Ürün listeleme, ekleme ve düzenleme ekranlarını mevcut kategori seçimiyle oluştur.
+- [x] Üründe SKU, ad, kategori, minimum stok, tedarik süresi ve güvenlik günü alanlarını doğrula; maliyet gösterilecekse negatif olmayan kesin para temsili kullan. (Maliyet gösterilmiyor; alan eklenmedi.)
+- [x] SKU için trim ve büyük/küçük harf politikasını belirle; veritabanında benzersizliği de uygula.
+- [x] Hareket geçmişi bulunan ürünü silmek yerine arşivle; arşivli ürünün yeni hareketini engelle.
+- [x] Stok miktarını ürün düzenleme formundan serbestçe değiştirilebilir yapma; açılış stoğu D'nin 7. fazında hareketle girilecek.
 
 ## Kabul ölçütleri
 
-- [ ] Geçerli ürün ekleniyor, düzenleniyor ve arşivleniyor.
-- [ ] Boş ad, yinelenen SKU, negatif eşik ve geçersiz miktarlar reddediliyor.
-- [ ] Yetkisiz ürün değişikliği API/veritabanında engelleniyor.
-- [ ] Arşivleme geçmişi kaybettirmiyor.
+- [x] Geçerli ürün ekleniyor, düzenleniyor ve arşivleniyor.
+- [x] Boş ad, yinelenen SKU, negatif eşik ve geçersiz miktarlar reddediliyor.
+- [x] Yetkisiz ürün değişikliği API/veritabanında engelleniyor.
+- [x] Arşivleme geçmişi kaybettirmiyor.
 
 ## Dört kalite odağı
 

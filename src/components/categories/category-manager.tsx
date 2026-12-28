@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState } from "react";
 import {
   type CategoryState,
   changeCategory,
@@ -9,6 +9,7 @@ import { CategoryRow } from "@/components/categories/category-row";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Notice } from "@/components/ui/notice";
 import type { Category } from "@/lib/categories/data";
 import { CATEGORY_NAME_MAX } from "@/lib/categories/name";
 
@@ -23,24 +24,14 @@ const initial: CategoryState = {
 export function CategoryManager({ categories }: { categories: Category[] }) {
   // One action for the whole page: a pending change locks every other form.
   const [state, action, pending] = useActionState(changeCategory, initial);
-  const notice = useRef<HTMLParagraphElement>(null);
-  useEffect(() => {
-    if (state.message) notice.current?.focus();
-  }, [state]);
   const createFailed = state.intent === "create" && !state.ok;
 
   return (
     <>
       {state.message && (
-        <p
-          ref={notice}
-          id="kategori-sonuc"
-          role="status"
-          tabIndex={-1}
-          className={`notice ${state.ok ? "notice-success" : "notice-error"}`}
-        >
+        <Notice id="kategori-sonuc" ok={state.ok} focusKey={state}>
           {state.message}
-        </p>
+        </Notice>
       )}
       <Card>
         <form action={action} className="inline-form" aria-busy={pending}>

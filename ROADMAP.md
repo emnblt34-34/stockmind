@@ -9,7 +9,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 | A | [Proje dosyası, künye ve GitHub](asamalar/A.md) | Hazırlık; faz değil | TAMAMLANDI |
 | B | [Proje makalesi ve kapsam](asamalar/B.md) | Hazırlık; faz değil | TAMAMLANDI (belge); öğrenci anlatımı bekliyor |
 | C | [Yol haritası, sürümler ve AI kuralları](asamalar/C.md) | Hazırlık; faz değil | TAMAMLANDI |
-| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | DEVAM_EDIYOR; Faz 1–5 TAMAMLANDI, Faz 6–15 PLANLANDI |
+| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | DEVAM_EDIYOR; Faz 1–6 TAMAMLANDI, Faz 7–15 PLANLANDI |
 | E | [Üretim ortamına hazırlık](asamalar/E.md) | D sonrasında; faz değil | PLANLANDI |
 | F | [Canlı yayın ve final teslim](asamalar/F.md) | E sonrasında; faz değil | PLANLANDI |
 
@@ -22,7 +22,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 | 3 | [Veritabanı modeli ve migration](roadmap/faz-3.md) | D | TAMAMLANDI — gerçek yerel PostgreSQL 17.12 |
 | 4 | [Yerel PostgreSQL bağlantısı ve yönetici girişi](roadmap/faz-4.md) | D | TAMAMLANDI — yerel T01–T02 |
 | 5 | [Kategori yönetimi](roadmap/faz-5.md) | D | TAMAMLANDI — yerel T24 |
-| 6 | [Ürün yönetimi](roadmap/faz-6.md) | D | PLANLANDI |
+| 6 | [Ürün yönetimi](roadmap/faz-6.md) | D | TAMAMLANDI — yerel T03 ve ürün T04 |
 | 7 | [Açılış stoğu ve stok girişi](roadmap/faz-7.md) | D | PLANLANDI |
 | 8 | [Stok çıkışı ve eş zamanlılık](roadmap/faz-8.md) | D | PLANLANDI |
 | 9 | [Hareket geçmişi ve gerekçeli düzeltme](roadmap/faz-9.md) | D | PLANLANDI |
@@ -51,6 +51,8 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 18 Aralık 2026 Faz 3 yerelde tamamlandı. İlk uzak bağlantı denemesi ertelendi. PostgreSQL 17.12 üzerinde migration, 270 SQL kontrolü, erişim reddi, geri alma ve yeniden başlatma doğrulandı. [Faz 3 devri](docs/devir/faz-3.md), [model](docs/VERITABANI_MODELI.md).
 
 25 Aralık 2026 Faz 5 yerelde tamamlandı. Kategori ekleme, düzenleme ve korumalı silme; ayrı test ortamı. T24 için 18, T01–T02 tekrarı için 25 kontrol geçti. [Faz 5 devri](docs/devir/faz-5.md).
+
+28 Aralık 2026 Faz 6 yerelde tamamlandı. Ürün listeleme, ekleme, düzenleme ve arşivleme; stok formdan değiştirilemez. Ürün için 24, T24 tekrarı için 18, T01–T02 tekrarı için 25 kontrol geçti. [Faz 6 devri](docs/devir/faz-6.md).
 
 ### Fazlar arası geçiş
 

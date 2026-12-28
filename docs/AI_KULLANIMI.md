@@ -11,6 +11,7 @@ Bu hazırlık paketinin taslağı 7 Aralık 2026'da yapay zekâ yardımıyla haz
 | C sürüm/yol haritası hazırlığı | Codex, resmî dokümantasyon, npm/Git/Supabase CLI; kullanıcı panel doğrulaması | Paket çözümlemesi ve belge incelemesi yapıldı; kullanıcı SQL çıktısı ve proje adresiyle Supabase erişimi/PostgreSQL 17.12 doğrulandı; asistan CLI oturumu tamamlanmadı |
 | Uygulama kodu, D Faz 1–4 | Codex (GPT-6 tabanlı) | Tamamlandı; devir kayıtlarında |
 | Uygulama kodu ve testler, D Faz 5 | Claude Code (Claude Opus 5.6) | Tamamlandı; [devir](devir/faz-5.md). Kullanıcı 25 Aralık 2026'da geliştirmeyi Claude'a aldı |
+| Uygulama kodu ve testler, D Faz 6 | Claude Code (Claude Opus 5.6) | Tamamlandı; [devir](devir/faz-6.md) |
 | Arayüz tasarımı | Stitch önerildi | Henüz üretilmedi |
 | İkinci kod incelemesi | Claude Opus 5.5 isteğe bağlı | Henüz yapılmadı |
 | Fonksiyonel testler | İlgili fazda seçilen araç | Henüz çalıştırılmadı |

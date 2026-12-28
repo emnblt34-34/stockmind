@@ -318,7 +318,7 @@ try {
       "update public.categories set id = gen_random_uuid()",
       "insert into public.categories(id, name) values (gen_random_uuid(), 'x')",
       "truncate public.categories",
-      "insert into public.products(category_id, sku, name) select id, 'X', 'x' from public.categories",
+      "insert into public.products(category_id, sku, name, current_stock) select id, 'X', 'x', 5 from public.categories",
       "update public.products set current_stock = 5",
       "delete from public.products",
     ])

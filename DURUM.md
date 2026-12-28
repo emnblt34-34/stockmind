@@ -1,13 +1,14 @@
 # Güncel proje durumu
 
-- Güncelleme: 25 Aralık 2026.
-- Son yapılan iş: D Faz 5 kategori yönetimi yerelde tamamlandı; T24 ayrı test ortamında geçti. [Devir](docs/devir/faz-5.md), [kanıt](docs/dogrulama/faz-5/kategori-sonuclar.json).
+- Güncelleme: 28 Aralık 2026.
+- Son yapılan iş: D Faz 6 ürün yönetimi yerelde tamamlandı; T03 ve T04'ün ürün alanları ayrı test ortamında geçti. [Devir](docs/devir/faz-6.md), [kanıt](docs/dogrulama/faz-6/urun-sonuclar.json).
+- Önceki iş: D Faz 5 kategori yönetimi yerelde tamamlandı; T24 ayrı test ortamında geçti. [Devir](docs/devir/faz-5.md), [kanıt](docs/dogrulama/faz-5/kategori-sonuclar.json).
 - Geliştirme aracı: Kullanıcı 25 Aralık 2026'da geliştirmeyi Codex'ten Claude'a aldı. Sıra değişmedi: önce yerel, sonra test, en son sunucu.
 - Önceki iş: D Faz 4 yerel giriş, çıkış, oturum iptali ve PostgreSQL erişim denetimi tamamlandı. T01–T02 gerçek yerel uygulama/DB üzerinde geçti; [devir](docs/devir/faz-4.md), [kanıt](docs/dogrulama/faz-4/sonuclar.json).
-- Aktif ana aşama: D — DEVAM_EDIYOR; Faz 1–5 TAMAMLANDI.
-- Aktif D faz numarası: 5 — TAMAMLANDI (yerel kapsam). Faz 6 başlamadı.
-- Teknik olarak tamamlanan D fazları: 1, 2, 3, 4, 5.
-- Sonraki iş: Yalnız yeni sohbette [Faz 6 komutu](prompts/faz-6-baslat.txt). Supabase Auth/uzak DB geçişi E'de; canlı yayın F'de.
+- Aktif ana aşama: D — DEVAM_EDIYOR; Faz 1–6 TAMAMLANDI.
+- Aktif D faz numarası: 6 — TAMAMLANDI (yerel kapsam). Faz 7 başlamadı.
+- Teknik olarak tamamlanan D fazları: 1, 2, 3, 4, 5, 6.
+- Sonraki iş: Yalnız yeni sohbette [Faz 7 komutu](prompts/faz-7-baslat.txt). Supabase Auth/uzak DB geçişi E'de; canlı yayın F'de.
 - Yerel yönetici hesabı: Kullanıcı kalıcı hesabını terminalden kendisi kurmayı seçti. Geçici test hesapları/oturumları temizlendi; hazır hesap veya otomatik giriş yok. [Gizli parola ile kurulum](docs/D4_YEREL_OTURUM.md).
 - Plan revizyonu: Codex (GPT-6), Python ve Git ile D4, D15 ve E kapsamları, ilgili komutlar ve teknik belgeler güncellendi. 14 belgede 106 yerel bağlantı, 15 fazın sırası ve durumları, D4/D15/E geçiş komutları ve Git biçim kontrolü geçti. Bu düzenleme sırasında uygulama kodu değiştirilmedi, DB veya oturum testi çalıştırılmadı.
 - GitHub hesabı: Kullanıcının verdiği emnblt34-34.
@@ -30,7 +31,7 @@
 | A | TAMAMLANDI | INCELENMEDI |
 | B | TAMAMLANDI (belge); öğrenci anlatımı bekliyor | INCELENMEDI |
 | C | TAMAMLANDI | INCELENMEDI |
-| D (Faz 1-15) | DEVAM_EDIYOR; Faz 1–5 TAMAMLANDI, Faz 6–15 PLANLANDI | INCELENMEDI |
+| D (Faz 1-15) | DEVAM_EDIYOR; Faz 1–6 TAMAMLANDI, Faz 7–15 PLANLANDI | INCELENMEDI |
 | E | PLANLANDI | INCELENMEDI |
 | F | PLANLANDI | INCELENMEDI |
 
@@ -63,4 +64,4 @@ C teslim kaydı (11 Aralık 2026): StockMind_C_Bolumu_Teslim.zip, İndirilenler 
 
 Depo görünürlük kaydı (8 Aralık 2026): Codex, Git/GitHub CLI ve Python kullanıldı. Uzak depo emnblt34-34/stockmind, başlangıç görünürlüğü PRIVATE ve yetki ADMIN olarak doğrulandı. Git geçmişindeki 121 dosya nesnesinde denetlenen token, özel anahtar, parolalı bağlantı, oturum bağlantısı ve JWT örüntüleri bulunmadı; GitHub Actions çalışması yoktu. Kullanıcının talebiyle görünürlük PUBLIC yapıldı. GitHub CLI PUBLIC, kimlik doğrulamasız API isteği HTTP 200 / private=false döndürdü. README.md, 00_BASLA.md, docs/DAGITIM.md ve bu dosya güncellendi; görünürlük değişikliği GitHub ayarıdır, belge değişiklikleri ayrı Git commit'iyle kaydedilir. Önceki aşama devirlerindeki private ifadeleri o tarihteki durumu anlatır.
 
-D Faz 4 yerel kapsamda tamamlandı. [Gerçek devir](docs/devir/faz-4.md), [kanıt](docs/dogrulama/faz-4/sonuclar.json), [yerel oturum rehberi](docs/D4_YEREL_OTURUM.md). T01–T02 yerel kabulü geçti; D Faz 5'te T24 de geçti; T03–T23 ve T25–T27 tamamlanmış sayılmaz. Öğrenci cevabı ve danışman değerlendirmesi bekliyor. Sonraki iş yalnız yeni sohbette Faz 6'dır.
+D Faz 4 yerel kapsamda tamamlandı. [Gerçek devir](docs/devir/faz-4.md), [kanıt](docs/dogrulama/faz-4/sonuclar.json), [yerel oturum rehberi](docs/D4_YEREL_OTURUM.md). T01–T02 yerel kabulü geçti; D Faz 5'te T24, D Faz 6'da T03 ve T04'ün ürün alanları geçti; T05–T23, T25–T27 ve T04'ün hareket miktarı tamamlanmış sayılmaz. Öğrenci cevabı ve danışman değerlendirmesi bekliyor. Sonraki iş yalnız yeni sohbette Faz 7'dir.
