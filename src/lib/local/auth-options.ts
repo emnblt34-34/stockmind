@@ -26,7 +26,10 @@ export function authOptions(config: LocalConfig, pool: Pool) {
       storage: "database",
       window: 60,
       max: 60,
-      customRules: { "/sign-in/email": { window: 60, max: 5 } },
+      customRules: {
+        "/sign-in/email": { window: 60, max: 5 },
+        "/change-password": { window: 60, max: 5 },
+      },
     },
     advanced: {
       database: { generateId: "uuid" },

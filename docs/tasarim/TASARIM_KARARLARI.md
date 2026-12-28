@@ -4,6 +4,17 @@
 
 Bu belge, kaynak çıktıyla çelişen iş kuralı ve erişilebilirlik ayrıntılarında önceliklidir. Erişim engelinde hazırlanan taslak gerçek ekranlarla karşılaştırılarak güncellendi. Öğretmen veya kullanıcı adına görsel onay verilmedi.
 
+## D sonrası yeni görünüm (28 Aralık 2026)
+
+Kullanıcı sade arayüzün değişmesini, ama insanların neyi nerede yapacağını bilmesini istedi. Aşağıdakiler önceki kararların yerine geçer; gerisi aynen geçerlidir.
+
+- **Menü:** Koyu yeşil yan menü, işleri başlıklarla gruplar. Telefonda açılır menü olur.
+- **Yön bulma:** Her sayfanın başında ne işe yaradığını söyleyen kısa bir açıklama vardır. Panelde “Hızlı işlemler”, “Bugün yapılacaklar” ve boş kurulumda “İlk adımlar” bulunur. Ctrl+K araması ürün, barkod ve yapılacak işi bulur. Yardım sayfası “Ne yapmak istiyorsunuz?” sorusundan ilgili sayfaya götürür.
+- **Renk:** Her iş alanının bir rengi vardır; anlam hiçbir zaman yalnız renkle verilmez.
+- **Koyu tema:** Açık, koyu ve cihaz ayarı seçilebilir. Bütün renkler tek yerde, `globals.css` içindeki `light-dark()` değerlerindedir.
+- **Ölçüler:** En az 44 piksel hedef, 4,5 karşıtlık ve 320 piksele kadar taşmasız görünüm korunur.
+- **Yazdırma:** Sipariş ve raporlar menüsüz yazdırılır.
+
 ## Kapsam ve ortak görünüm
 
 Tek işletme, tek depo, tek izinli yönetici; adet bazlı stok. Temel gezinme Kontrol paneli, Ürünler, Stok hareketleri ve Analiz'dir. Stitch menüsündeki Kategoriler basit ürün/kategori formuna, Raporlar analiz/CSV alanına gider; ek işletme, depo veya muhasebe modülü oluşturmaz.

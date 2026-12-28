@@ -20,12 +20,20 @@ Bu belge [iş kurallarının](IS_KURALLARI.md) veritabanı karşılığını tan
 
 **D10 ek sonucu:** `search_text`, aranan metni ve kaydı aynı sade biçime çevirir: küçük harf, Türkçe harflerin karşılığı. Kayıtlı adı değiştirmez ve veritabanının diline bağlı değildir. Yeni indeks eklenmedi: 5.000 ürün ve 20.000 hareketle ölçüldü, mevcut hareket indeksleri yeterli, denenen ürün indeksi ise yararsızdı; [D10 devir](devir/faz-10.md).
 
+**D sonrası geliştirme:** [business_tools.sql](../supabase/migrations/20261228050000_business_tools.sql) tedarikçi, satın alma siparişi, çoklu hareket, sayım ve işletme bilgisini ekler. Çoklu işlemler tek transaction'da çalışır, ürünleri kimlik sırasıyla kilitler ve stoku yalnız `record_stock_movement` ile değiştirir. `stock_batches` istek kimliğini ve içeriğini tutar; istemciye kapalıdır. Sipariş tabloları istemciye yalnız okunur, işlevlerle değişir. [Geliştirme kaydı](devir/gelistirme-1.md).
+
 ```mermaid
 erDiagram
     AUTH_USERS ||--o| ALLOWED_USERS : izin
     ALLOWED_USERS ||--o{ STOCK_MOVEMENTS : yapan
     CATEGORIES ||--o{ PRODUCTS : gruplar
     PRODUCTS ||--o{ STOCK_MOVEMENTS : gecmis
+    SUPPLIERS ||--o{ PRODUCTS : saglar
+    SUPPLIERS ||--o{ PURCHASE_ORDERS : alir
+    PURCHASE_ORDERS ||--o{ PURCHASE_ORDER_LINES : icerir
+    PRODUCTS ||--o{ PURCHASE_ORDER_LINES : istenir
+    ALLOWED_USERS ||--o{ PURCHASE_ORDERS : hazirlayan
+    ALLOWED_USERS ||--o{ STOCK_BATCHES : yapan
 ```
 
 | Tablo | Alanlar ve sorumluluk |
@@ -34,6 +42,12 @@ erDiagram
 | `categories` | UUID `id`, `name`, `created_at`. Boş ad ve `lower(name)` karşılaştırmasına göre tekrar ad reddedilir. |
 | `products` | UUID `id`, zorunlu `category_id`, benzersiz `sku`, `name`, `current_stock`, `minimum_stock`, `lead_time_days`, `safety_days`, `tracking_started_at`, `archived_at`, `created_at`. |
 | `stock_movements` | UUID `id`, benzersiz UUID `request_id`, `product_id`, `created_by`, `movement_type`, `quantity`, `reason`, `occurred_at`, `created_at`. |
+| `suppliers` | Benzersiz `name`; isteğe bağlı `contact`, `phone`, `email`, `note`. |
+| `products` ek alanları | İsteğe bağlı `supplier_id`, benzersiz `barcode`, `shelf`, kuruş olarak `purchase_price` ve `sale_price`. |
+| `purchase_orders` | `id`, sıra `number`, `supplier_id`, `status`, `expected_on`, `note`, `created_by` ve durum zamanları. |
+| `purchase_order_lines` | `order_id` + `product_id` anahtarı, `quantity`, `received_quantity`, `unit_price`. |
+| `stock_batches` | `request_id`, `kind`, `content`, `created_by`. Tekrar gönderimi tanır. |
+| `business_settings` | Tek satır: işletme adı, telefon, adres. |
 
 Tüm FK'ler `ON DELETE RESTRICT` kullanır. Ürünü olan kategori, hareketi olan ürün/izin satırı ve izin listesine bağlı Auth kullanıcısı silinemez. Hareket geçmişi `UPDATE`, `DELETE` ve `TRUNCATE` trigger'ıyla korunur. İzinli hesabı devre dışı bırakmak geçmişteki aktörü silmez.
 

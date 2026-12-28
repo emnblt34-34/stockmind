@@ -1,7 +1,9 @@
 # Güncel proje durumu
 
 - Güncelleme: 28 Aralık 2026.
-- Son yapılan iş: D Faz 15 yerel bütünleşik test tamamlandı; T20, uygulama ve PostgreSQL ortada yeniden başlatılarak geçti. On paketin 232 kontrolü geçti. Kesintide çift kayda yol açabilecek bir hata düzeltildi. [Devir](docs/devir/faz-15.md), [kanıt](docs/dogrulama/faz-15/butunlesik-sonuclar.json).
+- Son yapılan iş: **D sonrası geliştirme 1** yerelde tamamlandı. Kullanıcının isteğiyle hızlı işlem, sayım, sipariş, tedarikçi, rapor, toplu ekleme, arama, yardım, ayarlar ve yeni görünüm eklendi; güvenlik denemesi yapıldı ve bulunanlar düzeltildi. Numaralı bir faz değildir. [Kayıt](docs/devir/gelistirme-1.md), [güvenlik kanıtı](docs/dogrulama/gelistirme-1/guvenlik-sonuclar.json).
+- Yerel veri: Kullanıcının kendi hesabı kuruldu. 28 Aralık 2026'da isteğiyle geliştirme veritabanına 10 ürünlük, 44 günlük **yapay örnek veri** yüklendi; önce yedek alındı.
+- Önceki iş: D Faz 15 yerel bütünleşik test tamamlandı; T20, uygulama ve PostgreSQL ortada yeniden başlatılarak geçti. On paketin 232 kontrolü geçti. Kesintide çift kayda yol açabilecek bir hata düzeltildi. [Devir](docs/devir/faz-15.md), [kanıt](docs/dogrulama/faz-15/butunlesik-sonuclar.json).
 - Önceki iş: D Faz 14 kullanılabilirlik ve performans iyileştirmeleri yerelde tamamlandı; T21 ayrı test ortamında geçti, hareket sayfasının hızı önce ve sonra ölçüldü. [Devir](docs/devir/faz-14.md), [kanıt](docs/dogrulama/faz-14/kullanilabilirlik-sonuclar.json).
 - Önceki iş: D Faz 13 CSV raporu yerelde tamamlandı; T13 ayrı test ortamında geçti, örnek dosyalar gerçek Excel'de açıldı. [Devir](docs/devir/faz-13.md), [kanıt](docs/dogrulama/faz-13/rapor-sonuclar.json).
 - Önceki iş: D Faz 12 açıklanabilir stok önerileri yerelde tamamlandı; T16–T19, T26–T27 ve T15'in analiz bölümü ayrı test ortamında geçti. [Devir](docs/devir/faz-12.md), [kanıt](docs/dogrulama/faz-12/analiz-sonuclar.json).
@@ -19,7 +21,7 @@
 - Teknik olarak tamamlanan D fazları: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15.
 - Sonraki iş: [E aşaması komutu](prompts/asama-E-baslat.txt). Önce kullanıcının erişim ve ücret kararları gerekir: [liste](docs/devir/faz-15.md#eden-önce-kullanıcıdan-gerekenler). Supabase Auth/uzak DB geçişi E'de; canlı yayın F'de.
 - Fazların yürütülüşü: Faz 1–4 ayrı Codex, Faz 5–10 ayrı Claude sohbetleri. Faz 11–15, kullanıcının 28 Aralık 2026 tarihli isteğiyle tek ana sohbetten başlatılan ayrı yardımcı ajanlarla yapıldı. Öğretmenin “her faz ayrı sohbet” şartına uygunluğunu öğretmen değerlendirir.
-- Yerel yönetici hesabı: Kullanıcı kalıcı hesabını terminalden kendisi kurmayı seçti. Geçici test hesapları/oturumları temizlendi; hazır hesap veya otomatik giriş yok. [Gizli parola ile kurulum](docs/D4_YEREL_OTURUM.md).
+- Yerel yönetici hesabı: Kullanıcı kalıcı hesabını terminalden kendisi kurdu. Geçici test hesapları/oturumları temizlendi; otomatik giriş yok. [Gizli parola ile kurulum](docs/D4_YEREL_OTURUM.md).
 - Plan revizyonu: Codex (GPT-6), Python ve Git ile D4, D15 ve E kapsamları, ilgili komutlar ve teknik belgeler güncellendi. 14 belgede 106 yerel bağlantı, 15 fazın sırası ve durumları, D4/D15/E geçiş komutları ve Git biçim kontrolü geçti. Bu düzenleme sırasında uygulama kodu değiştirilmedi, DB veya oturum testi çalıştırılmadı.
 - GitHub hesabı: Kullanıcının verdiği emnblt34-34.
 - GitHub görünürlüğü: emnblt34-34/stockmind herkese açık (public). Başlangıçtaki private tercih, kullanıcının 8 Aralık 2026 tarihli açık talebiyle değiştirildi.

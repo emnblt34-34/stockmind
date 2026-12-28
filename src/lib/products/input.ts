@@ -1,8 +1,12 @@
+import { parsePrice, priceText } from "../validation/money";
 import { normalizeName } from "../validation/name";
+import { parseOptionalText } from "../validation/text";
 import { parseWholeNumber } from "../validation/whole-number";
 
 export const PRODUCT_NAME_MAX = 200;
 export const SKU_MAX = 64;
+export const BARCODE_MAX = 48;
+export const SHELF_MAX = 40;
 
 export const productFields = [
   "name",
@@ -11,6 +15,12 @@ export const productFields = [
   "minimumStock",
   "leadTimeDays",
   "safetyDays",
+  // Optional from here on.
+  "supplierId",
+  "barcode",
+  "shelf",
+  "purchasePrice",
+  "salePrice",
 ] as const;
 export type ProductField = (typeof productFields)[number];
 export type ProductErrors = Partial<Record<ProductField, string>>;
@@ -21,6 +31,12 @@ export type ProductInput = {
   minimumStock: number;
   leadTimeDays: number;
   safetyDays: number;
+  supplierId: string | null;
+  barcode: string | null;
+  shelf: string | null;
+  /** Kuruş. */
+  purchasePrice: number | null;
+  salePrice: number | null;
 };
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -45,8 +61,21 @@ export function normalizeSku(input: unknown): Result<string> {
   return { ok: true, value: sku };
 }
 
+/** What a scanner types, without spaces and in upper case; empty means none. */
+export function normalizeBarcode(input: unknown): Result<string | null> {
+  const text = typeof input === "string" ? input.replace(/\s/g, "") : "";
+  if (!text) return { ok: true, value: null };
+  const barcode = text.replace(/[a-z]/g, (letter) => letter.toUpperCase());
+  return /^[A-Z0-9-]{4,48}$/.test(barcode)
+    ? { ok: true, value: barcode }
+    : {
+        ok: false,
+        message: `Barkod 4-${BARCODE_MAX} karakter olmalı; yalnız rakam, İngilizce harf ve tire içerebilir.`,
+      };
+}
+
 export function parseProduct(
-  raw: Record<ProductField, unknown>,
+  raw: Partial<Record<ProductField, unknown>>,
 ): { ok: true; product: ProductInput } | { ok: false; errors: ProductErrors } {
   const name = normalizeName(raw.name, "Ürün", PRODUCT_NAME_MAX);
   const sku = normalizeSku(raw.sku);
@@ -55,6 +84,14 @@ export function parseProduct(
   const safetyDays = parseWholeNumber(raw.safetyDays);
   const categoryId = raw.categoryId;
   const categoryOk = typeof categoryId === "string" && isUuid(categoryId);
+  const supplierId = raw.supplierId || null;
+  const supplierOk =
+    supplierId === null ||
+    (typeof supplierId === "string" && isUuid(supplierId));
+  const barcode = normalizeBarcode(raw.barcode);
+  const shelf = parseOptionalText(raw.shelf, "Raf yeri", SHELF_MAX);
+  const purchasePrice = parsePrice(raw.purchasePrice);
+  const salePrice = parsePrice(raw.salePrice);
 
   if (
     name.ok &&
@@ -62,7 +99,12 @@ export function parseProduct(
     categoryOk &&
     minimumStock.ok &&
     leadTimeDays.ok &&
-    safetyDays.ok
+    safetyDays.ok &&
+    supplierOk &&
+    barcode.ok &&
+    shelf.ok &&
+    purchasePrice.ok &&
+    salePrice.ok
   )
     return {
       ok: true,
@@ -73,6 +115,11 @@ export function parseProduct(
         minimumStock: minimumStock.value,
         leadTimeDays: leadTimeDays.value,
         safetyDays: safetyDays.value,
+        supplierId,
+        barcode: barcode.value,
+        shelf: shelf.value,
+        purchasePrice: purchasePrice.value,
+        salePrice: salePrice.value,
       },
     };
 
@@ -83,5 +130,27 @@ export function parseProduct(
   if (!minimumStock.ok) errors.minimumStock = minimumStock.message;
   if (!leadTimeDays.ok) errors.leadTimeDays = leadTimeDays.message;
   if (!safetyDays.ok) errors.safetyDays = safetyDays.message;
+  if (!supplierOk) errors.supplierId = "Listeden bir tedarikçi seçin.";
+  if (!barcode.ok) errors.barcode = barcode.message;
+  if (!shelf.ok) errors.shelf = shelf.message;
+  if (!purchasePrice.ok) errors.purchasePrice = purchasePrice.message;
+  if (!salePrice.ok) errors.salePrice = salePrice.message;
   return { ok: false, errors };
 }
+
+/** The stored product as the texts of its form. */
+export const productTexts = (
+  product: ProductInput,
+): Record<ProductField, string> => ({
+  name: product.name,
+  sku: product.sku,
+  categoryId: product.categoryId,
+  minimumStock: String(product.minimumStock),
+  leadTimeDays: String(product.leadTimeDays),
+  safetyDays: String(product.safetyDays),
+  supplierId: product.supplierId ?? "",
+  barcode: product.barcode ?? "",
+  shelf: product.shelf ?? "",
+  purchasePrice: priceText(product.purchasePrice),
+  salePrice: priceText(product.salePrice),
+});

@@ -15,6 +15,7 @@ import {
   type ProductField,
   parseProduct,
   productFields,
+  productTexts,
 } from "@/lib/products/input";
 
 export type ProductState = {
@@ -79,20 +80,26 @@ export async function saveProduct(
         ok: true,
         message: `“${product.name}” (${product.sku}) kaydedildi.`,
         errors: {},
-        values: {
-          name: product.name,
-          sku: product.sku,
-          categoryId: product.categoryId,
-          minimumStock: String(product.minimumStock),
-          leadTimeDays: String(product.leadTimeDays),
-          safetyDays: String(product.safetyDays),
-        },
+        values: productTexts(product),
       };
     }
     createdId = await createProduct(token, product);
   } catch (error) {
     if (error instanceof AccessDenied) redirect("/giris?durum=yetki");
-    const code = (error as { code?: string }).code;
+    const { code, constraint } = error as {
+      code?: string;
+      constraint?: string;
+    };
+    if (constraint === "products_barcode_key")
+      return fail("Ürün kaydedilmedi. İşaretli alanları düzeltin.", {
+        barcode: "Bu barkod başka bir üründe kullanılıyor.",
+      });
+    if (constraint === "products_supplier_id_fkey") {
+      refresh();
+      return fail("Ürün kaydedilmedi. İşaretli alanları düzeltin.", {
+        supplierId: "Seçilen tedarikçi silinmiş. Başka bir tedarikçi seçin.",
+      });
+    }
     if (code === "23505")
       return fail("Ürün kaydedilmedi. İşaretli alanları düzeltin.", {
         sku: `${product.sku} kodu başka bir üründe kullanılıyor. Arşivdeki ürünlerin kodu da yeniden kullanılamaz.`,

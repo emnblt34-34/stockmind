@@ -124,6 +124,17 @@ export function auditPage() {
     if (visible(item) && item.getBoundingClientRect().right > innerWidth + 1)
       problems.push(`outside the screen: ${name(item)}`);
 
+  // Something fixed over the page hides a heading without moving anything.
+  const heading = document.querySelector("h1");
+  if (heading && visible(heading) && !document.querySelector("dialog[open]")) {
+    const box = heading.getBoundingClientRect();
+    if (box.top >= 0 && box.top + 5 < innerHeight) {
+      const top = document.elementFromPoint(box.left + 5, box.top + 5);
+      if (top && !heading.contains(top) && !top.contains(heading))
+        problems.push(`the title is covered by ${name(top)}`);
+    }
+  }
+
   let level = 0;
   for (const item of document.querySelectorAll("h1, h2, h3, h4")) {
     if (!visible(item)) continue;

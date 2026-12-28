@@ -1,44 +1,13 @@
 "use server";
 
-import { parseSetCookieHeader, toCookieOptions } from "better-auth/cookies";
 import { revalidatePath } from "next/cache";
-import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { getAuth } from "@/lib/auth/server";
+import { applyCookies, authRequest } from "@/lib/auth/request";
 import { AccessDenied, withAdminTransaction } from "@/lib/db/admin-transaction";
 import { pools } from "@/lib/db/pools";
-import { localConfig } from "@/lib/local/config";
 
 /** `email` refills the form, which React empties after every answer. */
 export type AuthFormState = { message: string; email?: string };
-
-async function authRequest(path: string, body: object) {
-  const incoming = await headers();
-  const { origin } = localConfig();
-  if (incoming.get("origin") !== origin) throw new AccessDenied();
-  // The library's HTTP handler also enforces its rate limiter.
-  return getAuth().handler(
-    new Request(`${origin}/api/auth/${path}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        origin,
-        cookie: incoming.get("cookie") ?? "",
-        "x-stockmind-local-ip": "127.0.0.1",
-      },
-      body: JSON.stringify(body),
-    }),
-  );
-}
-
-async function applyCookies(response: Response) {
-  const jar = await cookies();
-  for (const [name, cookie] of parseSetCookieHeader(
-    response.headers.get("set-cookie") ?? "",
-  )) {
-    jar.set(name, cookie.value, toCookieOptions(cookie));
-  }
-}
 
 export async function signIn(
   _previous: AuthFormState,

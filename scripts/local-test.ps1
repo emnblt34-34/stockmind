@@ -1,8 +1,8 @@
 # Builds the app and runs acceptance checks against the separate Test cluster.
 # Dev data (127.0.0.1:54329) and the Dev server (port 3000) are never used.
 param(
-    [ValidateSet('TestAuth', 'TestCategories', 'TestProducts', 'TestMovements', 'TestLists', 'TestDashboard', 'TestAnalysis', 'TestReports', 'TestUsability', 'TestIntegration')]
-    [string[]]$Suite = @('TestAuth', 'TestCategories', 'TestProducts', 'TestMovements', 'TestLists', 'TestDashboard', 'TestAnalysis', 'TestReports', 'TestUsability', 'TestIntegration'),
+    [ValidateSet('TestAuth', 'TestCategories', 'TestProducts', 'TestMovements', 'TestLists', 'TestDashboard', 'TestAnalysis', 'TestReports', 'TestUsability', 'TestBusiness', 'TestSecurity', 'TestIntegration')]
+    [string[]]$Suite = @('TestAuth', 'TestCategories', 'TestProducts', 'TestMovements', 'TestLists', 'TestDashboard', 'TestAnalysis', 'TestReports', 'TestUsability', 'TestBusiness', 'TestSecurity', 'TestIntegration'),
     [switch]$SkipBuild
 )
 $ErrorActionPreference = 'Stop'

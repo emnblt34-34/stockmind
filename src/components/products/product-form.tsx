@@ -10,10 +10,13 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
 import { Notice } from "@/components/ui/notice";
-import type { CategoryOption } from "@/lib/products/data";
+import type { CategoryOption, SupplierOption } from "@/lib/products/data";
 import {
+  BARCODE_MAX,
   PRODUCT_NAME_MAX,
   type ProductField,
+  productFields,
+  SHELF_MAX,
   SKU_MAX,
 } from "@/lib/products/input";
 
@@ -23,14 +26,9 @@ const initial: ProductState = {
   errors: {},
   values: null,
 };
-const empty: Record<ProductField, string> = {
-  name: "",
-  sku: "",
-  categoryId: "",
-  minimumStock: "",
-  leadTimeDays: "",
-  safetyDays: "",
-};
+const empty = Object.fromEntries(
+  productFields.map((field) => [field, ""]),
+) as Record<ProductField, string>;
 const numbers: { field: ProductField; label: string; help: string }[] = [
   {
     field: "minimumStock",
@@ -48,15 +46,51 @@ const numbers: { field: ProductField; label: string; help: string }[] = [
     help: "Gecikmeye karşı eklenen gün payı.",
   },
 ];
+const extras: {
+  field: ProductField;
+  label: string;
+  help: string;
+  max: number;
+  decimal?: boolean;
+}[] = [
+  {
+    field: "purchasePrice",
+    label: "Alış fiyatı (₺)",
+    help: "Örnek: 149,90. Stok değeri bununla hesaplanır.",
+    max: 14,
+    decimal: true,
+  },
+  {
+    field: "salePrice",
+    label: "Satış fiyatı (₺)",
+    help: "Hızlı satışta toplam tutarı gösterir.",
+    max: 14,
+    decimal: true,
+  },
+  {
+    field: "barcode",
+    label: "Barkod",
+    help: "Kutuyu seçip barkodu okutabilirsiniz.",
+    max: BARCODE_MAX,
+  },
+  {
+    field: "shelf",
+    label: "Raf yeri",
+    help: "Örnek: A-3. Sayımda ürünü bulmayı kolaylaştırır.",
+    max: SHELF_MAX,
+  },
+];
 
 export function ProductForm({
   id = "",
   product = empty,
   categories,
+  suppliers,
 }: {
   id?: string;
   product?: Record<ProductField, string>;
   categories: CategoryOption[];
+  suppliers: SupplierOption[];
 }) {
   const [state, action, pending] = useActionState(saveProduct, initial);
   const form = useRef<HTMLFormElement>(null);
@@ -190,6 +224,67 @@ export function ProductForm({
               )}
             </Field>
           ))}
+        </div>
+      </Card>
+      <Card>
+        <div className="section-heading">
+          <h2>Ek bilgiler</h2>
+          <span className="muted">İsteğe bağlı; sonra da yazabilirsiniz</span>
+        </div>
+        <div className="form-section field-row">
+          {extras.map(({ field, label, help, max, decimal }) => (
+            <Field
+              key={field}
+              id={`urun-${field}`}
+              label={label}
+              help={help}
+              error={errors[field]}
+            >
+              {(control) => (
+                <input
+                  {...control}
+                  name={field}
+                  inputMode={decimal ? "decimal" : undefined}
+                  autoComplete="off"
+                  maxLength={max}
+                  defaultValue={values[field]}
+                  disabled={pending}
+                  onKeyDown={(event) => {
+                    // A scanner ends with Enter; the form is not finished yet.
+                    if (field === "barcode" && event.key === "Enter")
+                      event.preventDefault();
+                  }}
+                />
+              )}
+            </Field>
+          ))}
+          <Field
+            id="urun-tedarikci"
+            label="Tedarikçi"
+            help={
+              suppliers.length > 0
+                ? "Sipariş önerileri tedarikçiye göre ayrılır."
+                : "Önce Tedarikçiler sayfasından ekleyin."
+            }
+            error={errors.supplierId}
+          >
+            {(control) => (
+              <select
+                key={values.supplierId}
+                {...control}
+                name="supplierId"
+                defaultValue={values.supplierId}
+                disabled={pending}
+              >
+                <option value="">Belirtilmedi</option>
+                {suppliers.map((supplier) => (
+                  <option key={supplier.id} value={supplier.id}>
+                    {supplier.name}
+                  </option>
+                ))}
+              </select>
+            )}
+          </Field>
         </div>
       </Card>
       <div className="form-actions">

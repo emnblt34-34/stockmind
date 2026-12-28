@@ -48,8 +48,49 @@ describe("parseProduct", () => {
         minimumStock: 15,
         leadTimeDays: 7,
         safetyDays: 0,
+        supplierId: null,
+        barcode: null,
+        shelf: null,
+        purchasePrice: null,
+        salePrice: null,
       },
     });
+  });
+  it("reads the optional fields and refuses wrong ones", () => {
+    const supplierId = "33333333-3333-4333-8333-333333333333";
+    const result = parseProduct({
+      ...valid,
+      supplierId,
+      barcode: " 869 000-abc ",
+      shelf: " A  3 ",
+      purchasePrice: "149,90",
+      salePrice: "0",
+    });
+    expect(result).toMatchObject({
+      ok: true,
+      product: {
+        supplierId,
+        barcode: "869000-ABC",
+        shelf: "A 3",
+        purchasePrice: 14_990,
+        salePrice: 0,
+      },
+    });
+    const wrong = parseProduct({
+      ...valid,
+      supplierId: "x",
+      barcode: "İ12",
+      shelf: "r".repeat(41),
+      purchasePrice: "1.000",
+      salePrice: "-1",
+    });
+    expect(!wrong.ok && Object.keys(wrong.errors).sort()).toEqual([
+      "barcode",
+      "purchasePrice",
+      "salePrice",
+      "shelf",
+      "supplierId",
+    ]);
   });
   it("reports every wrong field at once", () => {
     const result = parseProduct({

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { type KeyboardEvent, type ReactNode, useEffect, useRef } from "react";
 import { LogoutForm } from "@/components/auth/logout-form";
+import { FindBox } from "@/components/layout/find-box";
 import { Navigation } from "@/components/layout/navigation";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -18,7 +19,13 @@ function Brand() {
   );
 }
 
-export function AppShell({ children }: { children: ReactNode }) {
+export function AppShell({
+  business,
+  children,
+}: {
+  business: string;
+  children: ReactNode;
+}) {
   const menu = useRef<HTMLDialogElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
 
@@ -58,12 +65,13 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
       <aside className="desktop-sidebar">
         <Brand />
-        <p className="nav-caption">ÇALIŞMA ALANI</p>
         <Navigation />
         <div className="sidebar-footer">
-          <span className="workspace-mark">SM</span>
-          <div>
-            <strong>Stok yönetimi</strong>
+          <span className="workspace-mark" aria-hidden="true">
+            {[...business][0].toLocaleUpperCase("tr")}
+          </span>
+          <div className="sidebar-business">
+            <strong>{business}</strong>
             <p>Tek depo · Adet bazlı stok</p>
           </div>
         </div>
@@ -82,7 +90,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           >
             <Icon name="menu" />
           </button>
-          <span className="topbar-title">Stok yönetimi ve analiz</span>
+          <FindBox />
           <LogoutForm />
         </header>
         <main id="ana-icerik" tabIndex={-1} className="main-content">
@@ -111,9 +119,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Icon name="close" />
           </Button>
         </div>
-        <p className="nav-caption">ÇALIŞMA ALANI</p>
         <Navigation onNavigate={closeMenu} />
-        <p className="drawer-note">Tek depo · Adet bazlı stok</p>
+        <p className="drawer-note">{business} · Tek depo</p>
       </dialog>
     </div>
   );

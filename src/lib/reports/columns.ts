@@ -7,6 +7,7 @@ import {
 import { explain, stockStatus } from "../analysis/view";
 import type { MovementRow } from "../movements/data";
 import { movementSigns, movementTypes } from "../movements/input";
+import type { ValuedProduct } from "../overview/valuation";
 import type { ProductRow } from "../products/data";
 import { productStatus } from "../products/status";
 import type { Column } from "./csv";
@@ -79,4 +80,25 @@ export const analysisColumns = (
   ["Önerilen sipariş (adet)", (row) => calculated(row)?.order ?? null],
   ["Analiz sonucu", (row) => outcomes[outcomeOf(row)]],
   ["Gerekçe", (row) => explain(row).join(" ")],
+];
+
+const lira = (kurus: number | null) => (kurus === null ? null : kurus / 100);
+
+export const valuationColumns = (
+  classes: Map<string, string>,
+): Column<ValuedProduct>[] => [
+  ["Ürün adı", (row) => row.name],
+  ["Ürün kodu (SKU)", (row) => row.sku],
+  ["Kategori", (row) => row.category],
+  ["Mevcut stok (adet)", (row) => row.stock],
+  ["Alış fiyatı (TL)", (row) => lira(row.purchasePrice)],
+  ["Satış fiyatı (TL)", (row) => lira(row.salePrice)],
+  [
+    "Stok maliyeti (TL)",
+    (row) =>
+      lira(row.purchasePrice === null ? null : row.stock * row.purchasePrice),
+  ],
+  ["Son 90 gün stok çıkışı (adet)", (row) => row.issued],
+  ["Son çıkış günü", (row) => row.lastIssue],
+  ["ABC sınıfı", (row) => classes.get(row.id) ?? null],
 ];

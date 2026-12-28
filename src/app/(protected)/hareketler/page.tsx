@@ -26,6 +26,11 @@ export default async function MovementsPage({
       <PageHeading
         title="Stok hareketleri"
         description="Stok girişi, çıkışı, açılış stoğu ve sayım düzeltmelerini kaydedin."
+        guide={[
+          "Tek bir ürün için türü ve adedi seçip kaydedin. Yeni ürünün elinizdeki stoğu “Açılış stoğu” ile girilir.",
+          "Yanlış kayıt silinmez; “Düzeltme girişi” veya “Düzeltme çıkışı” ile gerekçesini yazarak düzeltilir.",
+          "Birden çok ürün için “Hızlı işlem”, raf sayımı için “Stok sayımı” daha hızlıdır.",
+        ]}
       />
       {products.every((product) => product.archived) ? (
         <Card>

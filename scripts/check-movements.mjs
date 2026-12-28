@@ -1476,7 +1476,7 @@ try {
       ].map(([proname, prosecdef]) => ({
         proname,
         prosecdef,
-        proconfig: ['search_path=""'],
+        proconfig: ["search_path=pg_catalog, pg_temp"],
         callers: ["authenticated"],
       })),
     );
@@ -1672,16 +1672,28 @@ try {
     assert.deepEqual(rows, [
       {
         prosecdef: true,
-        proconfig: ['search_path=""'],
+        proconfig: ["search_path=pg_catalog, pg_temp"],
         owner: "postgres",
         callers: ["authenticated"],
         everyone: false,
       },
     ]);
-    // Real decoy tables placed earlier in the caller's path are not used.
+    // The app may not create temporary objects at all. Even if it could, real
+    // decoys placed earlier in the caller's path are not used.
+    await assert.rejects(app.query("create temp table tuzak (id integer)"), {
+      code: "42501",
+    });
+    await admin.query(
+      "grant temporary on database stockmind_dev to stockmind_app",
+    );
     const client = await app.connect();
     try {
       await client.query("begin");
+      // A cast to it inside a function would fail.
+      for (const type of ["uuid", "numeric", "text"])
+        await client.query(
+          `create domain pg_temp.${type} as pg_catalog.${type} check (false)`,
+        );
       await client.query(
         "create temp table products (like public.products) on commit drop",
       );
@@ -1700,12 +1712,17 @@ try {
       assert.equal(answer[0].stock_after, String(before[0] + 1));
       const decoy = await client.query("select from pg_temp.stock_movements");
       assert.equal(decoy.rowCount, 0);
+      for (const type of ["uuid", "numeric", "text"])
+        await client.query(`drop domain pg_temp.${type}`);
       await client.query("commit");
     } catch (error) {
       await client.query("rollback");
       throw error;
     } finally {
       client.release();
+      await admin.query(
+        "revoke temporary on database stockmind_dev from stockmind_app",
+      );
     }
     await expectState(mouse, before[0] + 1, before[1] + 1);
   });

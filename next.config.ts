@@ -6,6 +6,25 @@ const nextConfig: NextConfig = {
   // Projenin mevcut AI kurallarını ve C'deki sürüm kararını koru.
   agentRules: false,
   experimental: { agentUpgrade: false },
+  // The content policy is in src/proxy.ts, because it changes with each answer.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "same-origin" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+          { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=(), payment=()",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

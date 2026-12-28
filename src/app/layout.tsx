@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Source_Code_Pro } from "next/font/google";
+import { cookies } from "next/headers";
+import { parseTheme, THEME_COOKIE } from "@/lib/settings/theme";
 import "./globals.css";
 
 const inter = Inter({
@@ -19,11 +21,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  // On the server, so that no page flashes in the other colours first.
+  const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
   return (
-    <html lang="tr">
+    <html lang="tr" data-theme={theme}>
       <body className={`${inter.variable} ${sourceCode.variable}`}>
         {children}
       </body>

@@ -1,5 +1,7 @@
 # Anlamlı doğrulama planı
 
+**D sonrası geliştirme (28 Aralık 2026):** T28–T35 eklendi ve yerelde geçti. On iki paketin hepsi son kodla tek koşuda çalıştı; sayılar ve kanıtlar [geliştirme kaydında](devir/gelistirme-1.md).
+
 **Durum (28 Aralık 2026):** T01–T21 ve T24–T27 yerelde geçti. **T22 E'de, T23 F'de çalıştırılacak; ikisi de henüz yapılmadı.** D15'te on kabul paketi son kodla tek koşuda yeniden çalıştırıldı: 232 kontrol geçti. Bütün sonuçlar yerel Next.js ve PostgreSQL içindir; uzak ortam kanıtı değildir. Ayrıntı: [D15 devri](devir/faz-15.md).
 
 | Test | İlk kabul | Ne denendi | D15'teki kanıt |
@@ -65,6 +67,14 @@ D Faz 3, kullanıcının yerel öncelik kararıyla gerçek PostgreSQL 17.12 üze
 | T25 | Gerekçesiz düzeltme veya eski hareketi doğrudan değiştirme/silme | Geçmiş korunur; yalnız gerekçeli yeni düzeltme işlenir | D9 |
 | T26 | 30 günde 90 normal çıkış, stok 40, tedarik7/güvenlik3 | max(0, ceil(30−40)) = 0; negatif sipariş önerilmez | D12 |
 | T27 | Bugünkü çıkış, işlemsiz gün ve izleme başlangıcı sınırı | Bugün hariç son 30 tamamlanmış Europe/Istanbul günü kullanılır; payda 30, kısa geçmişte veri yetersiz | D12 |
+| T28 | Çoklu satış/giriş: bir satırda stok yetersiz, yanıt kayboluyor | Ya hepsi ya hiçbiri; tekrar ikinci kez sayılmaz | Geliştirme 1 |
+| T29 | Sayım sürerken başka satış yapılıyor | Sayım reddedilir, yeni stok gösterilir | Geliştirme 1 |
+| T30 | Sipariş: taslak, verildi, parça parça teslim, fazla teslim | Stok yalnız teslimde artar; fazlası reddedilir | Geliştirme 1 |
+| T31 | Aynı taslak iki sekmede | Eski sekme yenisini ezemez | Geliştirme 1 |
+| T32 | Türkçe Excel CSV'siyle toplu ürün ekleme | Hatalı satırda hiçbiri eklenmez; başlangıç stoğu hareket olur | Geliştirme 1 |
+| T33 | Stok değeri raporu ve CSV'si | Elle hesaplanan değerle aynı | Geliştirme 1 |
+| T34 | Şifre değiştirme, diğer oturumları kapatma | Eski oturumlar kapanır, bu oturum açık kalır | Geliştirme 1 |
+| T35 | Güvenlik denemesi: yetkisiz erişim, sahte istek, enjeksiyon, doğrudan veritabanı | Hepsi reddedilir; kayıtlar değişmez | Geliştirme 1 |
 
 D4–D15 boyunca uygulama yerel PostgreSQL ile çalışır. T01–T02'yi Supabase anahtarları ve hizmeti olmadan uygula. Yanlış giriş, süresi dolmuş oturum, çıkış sonrası erişim ve etkin izni kaldırılmış kullanıcıyı dene. Gerçek DB yetkilerini ve uygulama sonuçlarını ayrı kaydet. D15'te T20'yi yerel uygulama ve DB yeniden başlatıldıktan sonra tekrarla.
 

@@ -1,0 +1,110 @@
+{
+  "checkedAt": "2026-12-28T16:14:18.791Z",
+  "scope": "local production build and real PostgreSQL, separate Test cluster",
+  "node": "v24.23.0",
+  "browser": "159.0.4402.78",
+  "database": "PostgreSQL 17.12 / loopback:54330",
+  "checks": [
+    {
+      "name": "empty separate Test database",
+      "result": "PASS"
+    },
+    {
+      "name": "no records at all",
+      "result": "PASS"
+    },
+    {
+      "name": "a period with receipts only",
+      "result": "PASS"
+    },
+    {
+      "name": "T14 cards match the hand calculation",
+      "result": "PASS"
+    },
+    {
+      "name": "T14 seven days match the hand calculation",
+      "result": "PASS"
+    },
+    {
+      "name": "T14 thirty days match the hand calculation",
+      "result": "PASS"
+    },
+    {
+      "name": "newest movements, every type",
+      "result": "PASS"
+    },
+    {
+      "name": "T15 critical stock includes equality, as the list does",
+      "result": "PASS"
+    },
+    {
+      "name": "a ranked product leads to exactly its issues",
+      "result": "PASS"
+    },
+    {
+      "name": "a saved movement is on the panel at once",
+      "result": "PASS"
+    },
+    {
+      "name": "figures belong together during simultaneous saves",
+      "result": "PASS"
+    },
+    {
+      "name": "300 mixed movements match a separate calculation",
+      "result": "PASS"
+    },
+    {
+      "name": "keyboard: period, table and focus",
+      "result": "PASS"
+    },
+    {
+      "name": "loading and read failure",
+      "result": "PASS"
+    },
+    {
+      "name": "the panel needs a permitted session",
+      "result": "PASS"
+    },
+    {
+      "name": "layout at five widths, including longest values",
+      "result": "PASS"
+    },
+    {
+      "name": "5,000 products and 20,000 movements stay quick",
+      "result": "PASS"
+    },
+    {
+      "name": "no browser exceptions or external requests",
+      "result": "PASS"
+    }
+  ],
+  "measurements": {
+    "unit": "ms, six local page responses each; 5,000 synthetic products and 20,000 movements",
+    "sevenDays": [
+      66,
+      40,
+      39,
+      34,
+      34,
+      41
+    ],
+    "sevenDaysCharacters": 69109,
+    "thirtyDays": [
+      53,
+      52,
+      55,
+      55,
+      53,
+      52
+    ],
+    "thirtyDaysCharacters": 111319
+  },
+  "failure": null,
+  "notRun": [
+    "analysis and order suggestions (D12)",
+    "days in another time zone than Europe/Istanbul",
+    "Supabase/remote DB",
+    "screen readers",
+    "browsers besides Edge"
+  ]
+}

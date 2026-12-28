@@ -27,7 +27,15 @@ export function ProductTable({ products }: { products: ProductRow[] }) {
       <tbody>
         {products.map((product) => (
           <tr key={product.id} className={product.archived ? "archived" : ""}>
-            <th scope="row">{product.name}</th>
+            <th scope="row">
+              <Link
+                href={`/urunler/${product.id}/ozet`}
+                prefetch={false}
+                className="name-link"
+              >
+                {product.name}
+              </Link>
+            </th>
             <td data-label="SKU" className="sku">
               {product.sku}
             </td>

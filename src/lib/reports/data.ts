@@ -5,10 +5,17 @@ import { selectAnalysis, WINDOW_DAYS } from "@/lib/analysis/suggestion";
 import { type RawParams, readParam } from "@/lib/lists/params";
 import { listMovementProducts, listMovements } from "@/lib/movements/data";
 import { parseMovementFilter } from "@/lib/movements/filter";
+import { readValuation } from "@/lib/overview/data";
+import { classify } from "@/lib/overview/valuation";
 import { listCategoryOptions, listProducts } from "@/lib/products/data";
 import { parseProductFilter } from "@/lib/products/filter";
 import { isUuid } from "@/lib/products/input";
-import { analysisColumns, movementColumns, productColumns } from "./columns";
+import {
+  analysisColumns,
+  movementColumns,
+  productColumns,
+  valuationColumns,
+} from "./columns";
 import { type Column, REPORT_MAX_ROWS, toCsv } from "./csv";
 
 export type Report =
@@ -75,6 +82,17 @@ export const reports = {
       analysisColumns(today, WINDOW_DAYS),
       rows,
       rows.length <= REPORT_MAX_ROWS,
+    );
+  },
+  async degerleme(token: string, _raw: RawParams) {
+    const { products } = await readValuation(token);
+    const classes = new Map(
+      classify(products).map(({ product, abc }) => [product.id, abc]),
+    );
+    return build(
+      valuationColumns(classes),
+      products,
+      products.length <= REPORT_MAX_ROWS,
     );
   },
 };

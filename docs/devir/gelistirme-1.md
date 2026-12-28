@@ -1,0 +1,86 @@
+# D sonrası geliştirme 1: yeni özellikler, yeni görünüm, güvenlik denemesi
+
+- Tarih: 28 Aralık 2026, Europe/Istanbul.
+- Bu bir D fazı değildir; D'nin 15 fazı tamamlanmıştı. Kullanıcı uygulamanın kapsamlı geliştirilmesini, arayüzün değişmesini, test edilmesini ve açık aranmasını istedi.
+- Kapsam: yalnız yerel. **E ve F başlamadı; proje veya final bitmiş değildir.**
+- Danışman değerlendirmesi: **INCELENMEDI**; öğrenci cevabı bekleniyor.
+- Araç/model: Claude Code (Claude Opus 5.6). Güvenlik için kodu ayrıca, yazan sohbeti görmeyen bir yardımcı ajan yalnız okuyarak inceledi. Bu, bağımsız bir uzmanın sızma testi değildir.
+
+## Yenilikler
+
+| Nerede | Ne yapar |
+|---|---|
+| Hızlı işlem | Barkod okutarak veya arayarak birden çok ürünün satışını ya da girişini tek seferde kaydeder |
+| Stok sayımı | Sayılan miktarı yazınca farkı gerekçeli düzeltme olarak işler |
+| Siparişler | Önerilerden taslak, sipariş verildi, parça parça teslim alma, gecikme uyarısı, yazdırma |
+| Tedarikçiler | İletişim bilgisi ve ürünlerle bağlantı |
+| Raporlar | Stok değeri, ABC sınıfları, hareketsiz ürünler; “Stok değeri” CSV'si |
+| Ürünler | Fiyat, barkod, raf, tedarikçi; Excel/CSV'den toplu ekleme; ürün özeti ve stok grafiği |
+| Kontrol paneli | Hızlı işlem düğmeleri, “Bugün ne yapmalısınız?”, boş kurulumda ilk üç adım |
+| Ctrl+K araması | Ürünü, barkodu veya yapılacak işi bulur |
+| Yardım, Ayarlar | “Ne yapmak istiyorsunuz?” listesi; işletme bilgisi, koyu tema, şifre değiştirme, diğer oturumları kapatma |
+
+Kurallar [iş kurallarında](../IS_KURALLARI.md#d-sonrası-geliştirme-kuralları-28-aralık-2026), görünüm [tasarım kararlarında](../tasarim/TASARIM_KARARLARI.md). Yeni paket eklenmedi. İki yeni migration var: [business_tools](../../supabase/migrations/20261228050000_business_tools.sql), [order_revision_hardening](../../supabase/migrations/20261228060000_order_revision_hardening.sql).
+
+## Testlerin ve incelemenin bulduğu, düzeltilen hatalar
+
+| Sorun | Düzeltme |
+|---|---|
+| “Tedarikçiyi sil”e ilk basış onay sormadan siliyordu. | Onay düğmesi ayrı bir düğme oldu; test ilk basışta silinmediğini de kontrol eder. |
+| Şifre değişince kullanıcı mesajı görmeden panele atılıyordu. | Ayarlar'da kalır ve “Şifreniz değişti” yazar. |
+| Aynı sipariş taslağı iki sekmede açıkken eski sekme yenisini sessizce eziyordu. | Taslağın sürümü tutulur; eski sekmenin kaydı reddedilir. |
+| “Siparişi verildi olarak kaydet” iki ayrı veritabanı işlemiydi. | Kayıt ve işaret tek işlemde yazılır. |
+| Veritabanına doğrudan SQL yazabilen biri, geçici bir türle işlevlerin yetkisini ele geçirebilirdi. Uygulama üzerinden kullanılamıyordu. | Geçici nesne izni kaldırıldı, işlevlerin arama yolu sabitlendi. |
+| Arama kutusunun etiketi ürün formunun alan adlarıyla karışıyordu. | Etiket “Ne arıyorsunuz?” oldu. |
+| Analiz tablosunda durum etiketi 768 ve 1024 pikselde iki satıra bölünüyordu. | Sütunlar yeniden ölçülendi. |
+
+## Güvenlik denemesi
+
+Derlenmiş uygulamaya ve gerçek PostgreSQL'e, yalnız ayrı test ortamında saldırı denendi. Her saldırıdan sonra kayıtların özeti karşılaştırıldı ve değişmediği görüldü.
+
+- **Girişsiz erişim:** 20 sayfa ve 6 veri adresi; oturumsuz, sahte, bozulmuş, süresi dolmuş, izinsiz ve çıkış yapılmış oturumla.
+- **Doğrudan işlem çağırma:** 18 sunucu işleminin hepsi, bozuk içeriklerle.
+- **Başka siteden istek ve çerçeve:** Yabancı kaynak reddedildi, uygulama başka sitede çerçeveye girmedi.
+- **Sayı oyunları:** Eksi, ondalık, dev ve yinelenen satırlar; aynı kaydın 20 kez, 30 satışın aynı anda gönderilmesi.
+- **Enjeksiyon:** SQL metinleri, saklanan HTML/JavaScript, CSV formülü.
+- **Veritabanı:** Uygulama hesabıyla stok, hareket, sipariş ve yetki tablolarını doğrudan değiştirme denemeleri.
+- **Şifre tahmini:** Beş denemeden sonra bir dakika bekletir.
+- **Gizli dosyalar:** Ayar dosyaları, kaynak kod ve parolalar tarayıcıya gitmiyor. `npm audit`: çalışan paketlerde bilinen açık 0.
+
+**Denenmeyenler:** HTTPS, yük altında çökertme, Supabase, canlı sunucu ve bağımsız uzman testi.
+
+**Yayından önce E'de değişmesi gerekenler:** Oturum çerezi yalnız HTTPS'te gönderilmeli (`Secure`). Giriş deneme sınırı bugün herkes için ortaktır; canlıda gerçek ziyaretçi adresine göre ayrılmalıdır, yoksa bir yabancı yöneticinin girişini kilitleyebilir.
+
+## Gerçek doğrulama
+
+On iki paket son kodla tek koşuda çalıştı: **280 kontrol geçti**, 12 dakika 55 saniye. Ayrıca 236 birim testi, lint, typecheck, build ve `check:versions` geçti; paketler değişmedi.
+
+| Paket | Kontrol |
+|---|---|
+| [Giriş](../dogrulama/gelistirme-1/giris-sonuclar.json) | 25 |
+| [Kategori](../dogrulama/gelistirme-1/kategori-sonuclar.json) | 18 |
+| [Ürün](../dogrulama/gelistirme-1/urun-sonuclar.json) | 24 |
+| [Hareket](../dogrulama/gelistirme-1/hareket-sonuclar.json) | 55 |
+| [Liste](../dogrulama/gelistirme-1/liste-sonuclar.json) | 19 |
+| [Panel](../dogrulama/gelistirme-1/panel-sonuclar.json) | 18 |
+| [Analiz](../dogrulama/gelistirme-1/analiz-sonuclar.json) | 20 |
+| [Rapor](../dogrulama/gelistirme-1/rapor-sonuclar.json) | 20 |
+| [Kullanılabilirlik](../dogrulama/gelistirme-1/kullanilabilirlik-sonuclar.json) | 16 |
+| [**Yeni özellikler**](../dogrulama/gelistirme-1/yeni-ozellikler-sonuclar.json) | 24 |
+| [**Güvenlik**](../dogrulama/gelistirme-1/guvenlik-sonuclar.json) | 24 |
+| [Bütünleşik](../dogrulama/gelistirme-1/butunlesik-sonuclar.json) | 17 |
+
+Sayfaların tamamı açık ve koyu temada, 320–1440 piksel arasında altı genişlikte taşma, karşıtlık, etiket ve dokunma alanı için ölçüldü; sorun kalmadı. İki eski kontrol yeni davranışa uyarlandı: biri artık yasak olan geçici tabloyu, diğeri satırdaki yeni ürün bağlantısını hesaba katıyor.
+
+Görüntüler yapay veriyle alındı: [panel](../dogrulama/gelistirme-1/panel-acik-1440.png), [koyu tema](../dogrulama/gelistirme-1/panel-koyu-1440.png), [hızlı işlem](../dogrulama/gelistirme-1/hizli-acik-1440.png), [telefon](../dogrulama/gelistirme-1/panel-acik-390.png).
+
+## Bilinen sınırlar
+
+- Örnek veri yapaydır. Gerçek işletme verisi veya ölçümü değildir.
+- Gerçek barkod okuyucu, telefon, ekran okuyucu ve Edge dışındaki tarayıcılar denenmedi.
+- Sipariş tedarikçiye gönderilmez; kullanıcı yazdırır veya telefonla iletir.
+- Biome'un `noDescendingSpecificity` kuralı kapatıldı: tema ve yazdırma stilleri bilerek sonra gelir.
+
+## Anlama sorusu
+
+Sipariş verildiğinde stok neden hemen artmaz? Hangi adımda, hangi kayıtla artar?

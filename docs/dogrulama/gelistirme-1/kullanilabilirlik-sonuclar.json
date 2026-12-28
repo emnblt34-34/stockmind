@@ -1,0 +1,112 @@
+{
+  "checkedAt": "2026-12-28T16:18:09.940Z",
+  "scope": "local production build and real PostgreSQL, separate Test cluster",
+  "node": "v24.23.0",
+  "browser": "159.0.4402.78",
+  "database": "PostgreSQL 17.12 / loopback:54330",
+  "checks": [
+    {
+      "name": "empty separate Test database",
+      "result": "PASS"
+    },
+    {
+      "name": "wrong password keeps the address and says why",
+      "result": "PASS"
+    },
+    {
+      "name": "daily work with the keyboard only, 1440 px",
+      "result": "PASS"
+    },
+    {
+      "name": "daily work with the keyboard only, 320 px",
+      "result": "PASS"
+    },
+    {
+      "name": "empty states say what to do next",
+      "result": "PASS"
+    },
+    {
+      "name": "contrast, targets, labels and width on every screen",
+      "result": "PASS"
+    },
+    {
+      "name": "narrow table rows stay a table for assistive tools",
+      "result": "PASS"
+    },
+    {
+      "name": "filters: no result and unusable values look alike",
+      "result": "PASS"
+    },
+    {
+      "name": "loading is announced and keeps the navigation",
+      "result": "PASS"
+    },
+    {
+      "name": "after a failure “Tekrar dene” brings the page back",
+      "result": "PASS"
+    },
+    {
+      "name": "a double click or double Enter saves once",
+      "result": "PASS"
+    },
+    {
+      "name": "menu: focus stays inside, Escape and resize close it",
+      "result": "PASS"
+    },
+    {
+      "name": "nothing moves, also with reduced motion",
+      "result": "PASS"
+    },
+    {
+      "name": "pictures of the finished screens",
+      "result": "PASS"
+    },
+    {
+      "name": "5,000 products: movement form and filter stay usable",
+      "result": "PASS"
+    },
+    {
+      "name": "no browser exceptions or external requests",
+      "result": "PASS"
+    }
+  ],
+  "measurements": {
+    "screens": 27,
+    "widths": [
+      1440,
+      1024,
+      768,
+      720,
+      390,
+      320
+    ],
+    "lowestTextContrast": 5.03,
+    "lowestControlBorderContrast": 4.55,
+    "movementPage": {
+      "products": 5034,
+      "milliseconds": [
+        168,
+        162,
+        168,
+        155,
+        149,
+        166,
+        143,
+        174,
+        154,
+        141,
+        168,
+        144
+      ],
+      "kilobytes": 2227
+    }
+  },
+  "failure": null,
+  "notRun": [
+    "screen readers",
+    "forced colours, hover and disabled contrast",
+    "real phones and touch",
+    "browsers besides Edge",
+    "Supabase/remote DB"
+  ]
+}

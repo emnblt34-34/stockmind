@@ -29,6 +29,11 @@ export default async function ProductsPage({
       <PageHeading
         title="Ürünler"
         description="Ürün, SKU, kategori ve stok bilgilerini tek yerde izleyin."
+        guide={[
+          "“Yeni ürün ekle” ile tek tek, “Excel'den ekle” ile listenizi topluca girin.",
+          "Ürünün adına tıklayınca stok geçmişini ve sipariş durumunu görürsünüz.",
+          "Fiyat, barkod veya eşik değiştirmek için “Düzenle”yi kullanın.",
+        ]}
       />
       {added && (
         <Notice id="urun-eklendi" ok focusKey={addedId}>
@@ -44,6 +49,9 @@ export default async function ProductsPage({
       <div className="page-actions">
         <Link href="/urunler/yeni" className="button button-primary">
           Yeni ürün ekle
+        </Link>
+        <Link href="/urunler/ice-aktar" className="button button-secondary">
+          Excel'den ekle
         </Link>
         <Link href="/urunler/kategoriler" className="text-link">
           Kategorileri yönet →

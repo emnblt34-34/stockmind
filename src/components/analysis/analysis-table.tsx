@@ -65,7 +65,13 @@ export function AnalysisTable({
           <tbody key={product.id}>
             <tr>
               <th scope="rowgroup">
-                {product.name}{" "}
+                <Link
+                  href={`/urunler/${product.id}/ozet`}
+                  prefetch={false}
+                  className="name-link"
+                >
+                  {product.name}
+                </Link>{" "}
                 <span className="sku muted block">{product.sku}</span>
               </th>
               <td data-label="Durum">

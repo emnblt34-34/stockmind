@@ -111,6 +111,14 @@ try {
         client.release();
       }
     }
+    // Nobody but the owner may create temporary objects: a temporary type could
+    // stand in for a built-in one inside the functions of the owner.
+    await pool.query("revoke temporary on database stockmind_dev from public");
+    // And if they could, these would still use the built-in types.
+    for (const name of ["jwt", "uid"])
+      await pool.query(
+        `alter function auth.${name}() set search_path = pg_catalog, pg_temp`,
+      );
   } else if (action === "CreateAdmin") {
     const email = process.env.STOCKMIND_NEW_ADMIN_EMAIL;
     const password = process.env.STOCKMIND_NEW_ADMIN_PASSWORD;
@@ -139,7 +147,10 @@ try {
   } else throw new Error("Unknown local auth action.");
 } catch (error) {
   // No SQL, parameters, credentials or identity data in console output.
-  console.error("Local auth operation failed:", error.code ?? error.name);
+  console.error(
+    "Local auth operation failed:",
+    error.code ?? error.body?.code ?? error.name,
+  );
   process.exitCode = 1;
 } finally {
   await pool.end();

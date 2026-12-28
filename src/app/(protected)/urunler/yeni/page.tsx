@@ -5,13 +5,16 @@ import { ProductForm } from "@/components/products/product-form";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { requireAdmin } from "@/lib/auth/access";
-import { listCategoryOptions } from "@/lib/products/data";
+import { listCategoryOptions, listSupplierOptions } from "@/lib/products/data";
 
 export const metadata: Metadata = { title: "Yeni ürün" };
 
 export default async function NewProductPage() {
   const { token } = await requireAdmin();
-  const categories = await listCategoryOptions(token);
+  const [categories, suppliers] = await Promise.all([
+    listCategoryOptions(token),
+    listSupplierOptions(token),
+  ]);
   return (
     <div className="page-stack">
       <Link href="/urunler" className="text-link">
@@ -33,7 +36,7 @@ export default async function NewProductPage() {
           </EmptyState>
         </Card>
       ) : (
-        <ProductForm categories={categories} />
+        <ProductForm categories={categories} suppliers={suppliers} />
       )}
     </div>
   );

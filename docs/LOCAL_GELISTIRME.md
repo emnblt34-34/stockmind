@@ -2,7 +2,7 @@
 
 18 Aralık 2026 kullanıcı kararı: önce uygulama yerelde çalışacak; bulut sunucusu ve Supabase hesap bağlantısı sonraya bırakıldı. D'nin 15 fazı gerçek yerel PostgreSQL ile yürütüldü; güncel sonuç [DURUM.md](../DURUM.md) içindedir. İnternete yayın yapılmadı.
 
-**Güncel D4 rehberi:** [Yerel oturum ve erişim](D4_YEREL_OTURUM.md). `local-auth.ps1 -Action Setup` kimlik şemasını/kısıtlı rolleri kurar; `-Action CreateAdmin` kullanıcının gizli parola girişiyle kalıcı hesabını oluşturur. Kullanıcının tercihiyle kalıcı hesap kurulmadı. Kategori, ürün, stok, panel, analiz ve CSV sonraki fazlarda eklendi.
+**Güncel D4 rehberi:** [Yerel oturum ve erişim](D4_YEREL_OTURUM.md). `local-auth.ps1 -Action Setup` kimlik şemasını/kısıtlı rolleri kurar; `-Action CreateAdmin` kullanıcının gizli parola girişiyle kalıcı hesabını oluşturur. Kullanıcı kalıcı hesabını kendisi kurdu. Kategori, ürün, stok, panel, analiz ve CSV sonraki fazlarda eklendi.
 
 ## Geliştirme ve test ortamları (D5)
 
@@ -60,6 +60,14 @@ Güncel kabul testleri `.\scripts\local-test.ps1` ile çalışır. `local-db.ps1
 DB durdurulup yeniden başlatıldı; migration geçmişi korundu ve yeniden `Migrate` çağrısı uygulanmış dosyayı doğru biçimde atladı. Var olan migration'ın içeriği değişirse SHA-256 uyuşmazlığıyla durur; yeni değişiklik yeni migration olmalıdır. Bootstrap/iş şeması ve migration kaydı transaction'larla kurulur.
 
 Depodaki mevcut `.gitattributes` metinlerde LF satır sonunu ve PDF'lerde binary davranışını korur; Windows Git'in CRLF dönüşümü migration hash'ini değiştirmez.
+
+**Örnek veri:** Sunum için yapay ürün, tedarikçi, sipariş ve 44 günlük yapay hareket yükler:
+
+```powershell
+.\scripts\local-auth.ps1 -Action Demo
+```
+
+Önce yönetici hesabı kurulmuş olmalıdır. Var olan kayıtları değiştirmez ve ikinci kez çalışmaz. Hareketler silinemediği için gerçek veri girilecek veritabanında kullanmayın veya önce yedek alın. Sunumda bunun gerçek satış olmadığı söylenmelidir.
 
 ## Dosyalar ve kimlik bilgileri
 

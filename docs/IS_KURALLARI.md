@@ -26,7 +26,20 @@ Bakiye kontrolü, hareket ekleme ve bakiye güncelleme aynı atomik veritabanı 
 
 Her işlem isteğinin benzersiz kimliği vardır. Aynı kimlik ve aynı içerik tekrar gönderilirse yeni hareket yaratılmaz. Aynı kimlikle farklı içerik gönderilirse çakışma hatası verilir. Bunu yalnız butonu devre dışı bırakarak çözmüş sayma.
 
-Geçmiş hareketler sessizce değiştirilmez/silinmez. Sayım farkları gerekçeli düzeltme hareketiyle kaydedilir. İade, sipariş ve muhasebe süreçleri bu ilk sürümün ayrı modülleri değildir.
+Geçmiş hareketler sessizce değiştirilmez/silinmez. Sayım farkları gerekçeli düzeltme hareketiyle kaydedilir. İade ve muhasebe süreçleri bu sürümün modülleri değildir. Satın alma siparişi D sonrası geliştirmeyle eklendi; kuralları aşağıdadır.
+
+## D sonrası geliştirme kuralları (28 Aralık 2026)
+
+Kullanıcının isteğiyle kapsam genişledi. Bakiye kuralı değişmedi: aşağıdaki bütün işlemler stoku aynı `record_stock_movement` işleviyle değiştirir.
+
+- **Hızlı işlem:** Bir kayıtta en fazla 200 ürün bulunur ve aynı ürün bir kez yer alır. Ya bütün satırlar kaydedilir ya da hiçbiri.
+- **Sayım:** Ekranda görülen stok ile sayılan miktarın farkı gerekçeli düzeltme olarak yazılır. Stok, sayım sürerken değiştiyse kayıt reddedilir ve yeni stok gösterilir.
+- **Tedarikçi:** Adı benzersizdir. Ürünü veya siparişi olan tedarikçi silinemez.
+- **Sipariş:** Taslak → Sipariş verildi → Teslim alındı. Taslak veya verilmiş sipariş iptal edilebilir. Yalnız taslak düzenlenir. Sipariş vermek stoku değiştirmez ve tedarikçiye mesaj göndermez; yalnız teslim alınan miktar stoka girer. Parça parça teslim alınabilir, sipariş edilenden fazlası alınamaz.
+- **Para:** Alış ve satış fiyatı isteğe bağlıdır, kuruş tamsayısı olarak saklanır. Stok değeri “mevcut adet × alış fiyatı” göstergesidir; kâr veya muhasebe kaydı değildir. Fiyatı olmayan ürün değere katılmaz ve sayısı ayrıca yazılır.
+- **Barkod:** İsteğe bağlı ve benzersizdir. Okuyucu klavye gibi yazdığı için ek donanım desteği gerekmez; kamera ile okuma yoktur.
+- **İçe aktarma:** CSV önce denetlenir ve önizlenir. Hatalı satır varsa hiçbir ürün eklenmez. Başlangıç stoğu açılış hareketi olarak yazılır.
+- **Örnek veri:** `Demo` komutu yapay ürün ve 44 günlük yapay geçmiş ekler. Her hareketin gerekçesinde “Örnek veri” yazar; gerçek satış değildir.
 
 ## Tarih ve raporlama
 

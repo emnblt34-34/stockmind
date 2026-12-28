@@ -377,7 +377,11 @@ try {
       );
       // The same product on its own page and in the movement form.
       await page.goto(
-        pageUrl(await row.getByRole("link").getAttribute("href")),
+        pageUrl(
+          await row
+            .getByRole("link", { name: /ürününü düzenle/ })
+            .getAttribute("href"),
+        ),
       );
       await expect(page.getByRole("main")).toContainText(
         `Mevcut stok${stock[sku]} adet`,

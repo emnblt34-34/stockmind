@@ -1,0 +1,112 @@
+{
+  "checkedAt": "2026-12-28T16:20:21.008Z",
+  "scope": "attacks on the local production build and its real PostgreSQL",
+  "node": "v24.23.0",
+  "browser": "159.0.4402.78",
+  "database": "PostgreSQL 17.12 / loopback:54330",
+  "checks": [
+    {
+      "name": "empty separate Test database",
+      "result": "PASS"
+    },
+    {
+      "name": "the list of pages is complete",
+      "result": "PASS"
+    },
+    {
+      "name": "without a session no page or API shows anything",
+      "result": "PASS"
+    },
+    {
+      "name": "forged, altered and expired sessions are refused",
+      "result": "PASS"
+    },
+    {
+      "name": "a real session without permission sees nothing",
+      "result": "PASS"
+    },
+    {
+      "name": "all 18 server actions refuse everyone else",
+      "result": "PASS"
+    },
+    {
+      "name": "the captured save fails without its session",
+      "result": "PASS"
+    },
+    {
+      "name": "another website cannot send a save",
+      "result": "PASS"
+    },
+    {
+      "name": "tampered quantities and lists change nothing",
+      "result": "PASS"
+    },
+    {
+      "name": "junk to every action as administrator tells nothing",
+      "result": "PASS"
+    },
+    {
+      "name": "the same save sent 20 times counts once",
+      "result": "PASS"
+    },
+    {
+      "name": "30 sales at once cannot sell what is not there",
+      "result": "PASS"
+    },
+    {
+      "name": "SQL in every search and filter stays text",
+      "result": "PASS"
+    },
+    {
+      "name": "stored HTML and scripts never run on any page",
+      "result": "PASS"
+    },
+    {
+      "name": "formulas in the valuation report are text",
+      "result": "PASS"
+    },
+    {
+      "name": "security headers on every kind of answer",
+      "result": "PASS"
+    },
+    {
+      "name": "another website cannot show the app in a frame",
+      "result": "PASS"
+    },
+    {
+      "name": "no address leads to another website",
+      "result": "PASS"
+    },
+    {
+      "name": "no secret file, source or library endpoint",
+      "result": "PASS"
+    },
+    {
+      "name": "unusual requests are refused without details",
+      "result": "PASS"
+    },
+    {
+      "name": "the database refuses what the app never does",
+      "result": "PASS"
+    },
+    {
+      "name": "guessing passwords is stopped after five tries",
+      "result": "PASS"
+    },
+    {
+      "name": "a stolen cookie is useless after signing out",
+      "result": "PASS"
+    },
+    {
+      "name": "the app still works and no browser error appeared",
+      "result": "PASS"
+    }
+  ],
+  "failure": null,
+  "notRun": [
+    "HTTPS, HSTS and network attacks (local HTTP only)",
+    "denial of service",
+    "Supabase and the public server, which do not exist yet",
+    "an independent professional penetration test"
+  ]
+}

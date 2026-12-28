@@ -7,7 +7,7 @@ import { ProductForm } from "@/components/products/product-form";
 import { Card } from "@/components/ui/card";
 import { requireAdmin } from "@/lib/auth/access";
 import { getProductForEdit } from "@/lib/products/data";
-import { isUuid } from "@/lib/products/input";
+import { isUuid, productTexts } from "@/lib/products/input";
 
 export const metadata: Metadata = { title: "Ürünü düzenle" };
 
@@ -26,7 +26,7 @@ export default async function EditProductPage({
   const { id } = await params;
   const found = isUuid(id) ? await getProductForEdit(token, id) : null;
   if (!found) notFound();
-  const { product, categories } = found;
+  const { product, categories, suppliers } = found;
   return (
     <div className="page-stack">
       <Link href="/urunler" className="text-link">
@@ -35,18 +35,19 @@ export default async function EditProductPage({
       <PageHeading
         title="Ürünü düzenle"
         description={`${product.name} · ${product.sku}`}
-      />
+      >
+        <Link
+          href={`/urunler/${product.id}/ozet`}
+          className="button button-secondary"
+        >
+          Ürün özeti
+        </Link>
+      </PageHeading>
       <ProductForm
         id={product.id}
-        product={{
-          name: product.name,
-          sku: product.sku,
-          categoryId: product.categoryId,
-          minimumStock: String(product.minimumStock),
-          leadTimeDays: String(product.leadTimeDays),
-          safetyDays: String(product.safetyDays),
-        }}
+        product={productTexts(product)}
         categories={categories}
+        suppliers={suppliers}
       />
       <Card>
         <div className="section-heading">

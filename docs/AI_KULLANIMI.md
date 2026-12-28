@@ -26,10 +26,12 @@ Bu proje yapay zekâ yardımıyla geliştirildi. Planlama ChatGPT, arayüz tasar
 | Uygulama kodu ve testler, D Faz 14 | Claude Code (Claude Opus 5.6); ana sohbetten başlatılan yardımcı ajan | Tamamlandı; [devir](devir/faz-14.md) |
 | Bütünleşik test ve düzeltmeler, D Faz 15 | Claude Code (Claude Opus 5.6); ana sohbetten başlatılan yardımcı ajan | Tamamlandı; [devir](devir/faz-15.md) |
 | Arayüz tasarımı | Stitch; kullanıcı dışa aktardı, Codex inceledi | Tamamlandı; [tasarım kaydı](tasarim/README.md) |
+| D sonrası geliştirme: yeni özellikler, görünüm, güvenlik denemesi | Claude Code (Claude Opus 5.6) | Tamamlandı; [kayıt](devir/gelistirme-1.md) |
+| Güvenlik incelemesi, yalnız okuma | Claude Code (Claude Opus 5.6); kodu yazan sohbeti görmeyen yardımcı ajan | Tamamlandı; iki düşük öncelikli bulgu düzeltildi |
 | İkinci kod incelemesi | Claude Opus 5.5 isteğe bağlı | Henüz yapılmadı |
-| Fonksiyonel testler | Fazı yürüten araç yazdı ve çalıştırdı; Playwright, PostgreSQL, Vitest | T01–T21 ve T24–T27 yerelde geçti; [test planı](TEST_PLANI.md) |
+| Fonksiyonel testler | Fazı yürüten araç yazdı ve çalıştırdı; Playwright, PostgreSQL, Vitest | T01–T21 ve T24–T35 yerelde geçti; [test planı](TEST_PLANI.md) |
 
-Testleri kodu yazan yapay zekâ hazırladı; bağımsız bir inceleme yapılmadı. Öğrenci, kullandığı desteği saklamadan yazmalı; yapmadığı test/saha çalışmasını veya anlamadığı kodu açıklamış gibi göstermemelidir. Öğretmen imzası ve özgünlük beyanı otomatik doldurulmaz.
+Testleri kodu yazan yapay zekâ hazırladı. Güvenlik incelemesi de aynı modelin ayrı bir ajanıyla yapıldı; bağımsız bir insan incelemesi yapılmadı. Öğrenci, kullandığı desteği saklamadan yazmalı; yapmadığı test/saha çalışmasını veya anlamadığı kodu açıklamış gibi göstermemelidir. Öğretmen imzası ve özgünlük beyanı otomatik doldurulmaz.
 
 İki kodlama asistanı aynı dal ve aynı dosyalarda eş zamanlı yazmamalıdır. İkinci inceleme görevinde yalnız okuma kullanılır; düzeltme ana geliştirme akışında yapılır.
 
