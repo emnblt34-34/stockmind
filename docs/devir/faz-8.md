@@ -71,7 +71,7 @@ Yeni migration'da aynı işlev genişletilir: `v_sign` hesabına `adjustment_in`
 
 ## Git kaydı
 
-Başlangıç: `bfe0987`, main, temiz çalışma ağacı. İçerik commit'i ve gönderim sonucu ayrı kapanış commit'inde yazılır.
+Başlangıç: `bfe0987`, main, temiz çalışma ağacı. İçerik commit'i: **`be875ee7b12e8486b47efbeedfd12beb0fa56ac9`**, 28 dosya. `git push origin main` başarılı; uzak kimlik eşleşti. Bu bilgi ayrı kapanış commit'inde tutulur.
 
 ## Anlama sorusu ve sonraki iş
 
