@@ -73,7 +73,7 @@ Panel (Faz 11) kritik ürünleri `/urunler?stok=kritik` adresine bağlayabilir; 
 
 ## Git kaydı
 
-Başlangıç: `b74a37d`, main, temiz çalışma ağacı. İçerik commit bilgisi kapanış commit'inde yazılır.
+Başlangıç: `b74a37d`, main, temiz çalışma ağacı. İçerik commit'i: **`ec278df7e9ee4d1f7160b024901fad0a5da01fc4`**, 47 dosya. `git push origin main` başarılı; uzak kimlik eşleşti. Bu bilgi ayrı kapanış commit'inde tutulur.
 
 ## Anlama sorusu ve sonraki iş
 
