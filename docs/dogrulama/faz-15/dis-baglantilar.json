@@ -1,0 +1,36 @@
+{
+  "checkedAt": "2026-12-28",
+  "scope": "Yeni ve geçici bir proje kopyasında, .next silinerek. Node bağlantıları scripts/lib/record-connections.mjs ile, dev sırasında bütün işlem ağacı ayrıca 100 ms aralıkla işletim sistemi bağlantı listesinden izlendi.",
+  "runs": [
+    {
+      "command": "npm run start (kabul paketi içinde)",
+      "external": [],
+      "method": "Node kaydı; tarayıcı istekleri ayrıca izlendi"
+    },
+    {
+      "command": "next dev, düzeltmeden önceki ayar",
+      "external": ["telemetry.nextjs.org:443", "yazı tipi indirmesi, 443"],
+      "result": "Next.js kullanım bildirimi açıktı"
+    },
+    {
+      "command": "next dev, NEXT_TELEMETRY_DISABLED=1",
+      "external": ["yazı tipi indirmesi, 443"],
+      "result": "Bildirim yok; yazı tipi yalnız önbellek boşken"
+    },
+    {
+      "command": "next dev, dışarıya erişim kapalı (HTTP_PROXY/HTTPS_PROXY kapalı porta)",
+      "external": [],
+      "result": "/giris 200"
+    },
+    {
+      "command": "npm run build, düzeltmeden önceki ayar",
+      "external": ["telemetry.nextjs.org:443"],
+      "result": "Geçti; yerel derleyicinin yazı tipi indirmesi bu kayıtta görünmez"
+    },
+    {
+      "command": "npm run build, dışarıya erişim kapalı ve önbellek boş",
+      "external": [],
+      "result": "HATA: Inter ve Source Code Pro fonts.googleapis.com adresinden alınamadı"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/auth/access";
+import { requireAdminForForm } from "@/lib/auth/access";
 import {
   createCategory,
   deleteCategory,
@@ -21,6 +21,9 @@ export type CategoryState = {
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const MISSING = "Kategori bulunamadı. Başka bir pencerede silinmiş olabilir.";
+// The connection may drop after commit, so do not claim nothing changed.
+const UNKNOWN =
+  "İşlemin sonucu doğrulanamadı. Sayfayı yenileyip listeyi kontrol edin.";
 
 // Callable directly over HTTP: every call checks the session here and the
 // permission again inside its own database transaction.
@@ -28,7 +31,7 @@ export async function changeCategory(
   _previous: CategoryState,
   form: FormData,
 ): Promise<CategoryState> {
-  const { token } = await requireAdmin();
+  const access = await requireAdminForForm();
   const text = (key: string) => {
     const value = form.get(key);
     return typeof value === "string" ? value : "";
@@ -44,6 +47,8 @@ export async function changeCategory(
     value: ok ? "" : value,
   });
 
+  if (!access) return reply(false, UNKNOWN);
+  const { token } = access;
   if (intent !== "create" && !UUID.test(id)) return reply(false, MISSING);
   try {
     if (intent === "delete") {
@@ -80,10 +85,6 @@ export async function changeCategory(
         "Kategori silinmedi. Bu kategoriye bağlı ürün var; önce ürünlerin kategorisini değiştirin.",
       );
     }
-    // The connection may drop after commit, so do not claim nothing changed.
-    return reply(
-      false,
-      "İşlemin sonucu doğrulanamadı. Sayfayı yenileyip listeyi kontrol edin.",
-    );
+    return reply(false, UNKNOWN);
   }
 }

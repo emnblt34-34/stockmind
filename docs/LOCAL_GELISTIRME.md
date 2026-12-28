@@ -1,8 +1,8 @@
 # Yerelde geliştirme
 
-18 Aralık 2026 kullanıcı kararı: önce uygulama yerelde çalışacak; bulut sunucusu ve Supabase hesap bağlantısı sonraya bırakıldı. D Faz 3 ve Faz 4 gerçek yerel PostgreSQL kapsamında tamamlandı. İnternete yayın yapılmadı.
+18 Aralık 2026 kullanıcı kararı: önce uygulama yerelde çalışacak; bulut sunucusu ve Supabase hesap bağlantısı sonraya bırakıldı. D'nin 15 fazı gerçek yerel PostgreSQL ile yürütüldü; güncel sonuç [DURUM.md](../DURUM.md) içindedir. İnternete yayın yapılmadı.
 
-**Güncel D4 rehberi:** [Yerel oturum ve erişim](D4_YEREL_OTURUM.md). `local-auth.ps1 -Action Setup` kimlik şemasını/kısıtlı rolleri kurar; `-Action CreateAdmin` kullanıcının gizli parola girişiyle kalıcı hesabını oluşturur. Kullanıcının tercihiyle kalıcı hesap kurulmadı. T01–T02 geçti; kategori yönetimi D5'te eklendi.
+**Güncel D4 rehberi:** [Yerel oturum ve erişim](D4_YEREL_OTURUM.md). `local-auth.ps1 -Action Setup` kimlik şemasını/kısıtlı rolleri kurar; `-Action CreateAdmin` kullanıcının gizli parola girişiyle kalıcı hesabını oluşturur. Kullanıcının tercihiyle kalıcı hesap kurulmadı. Kategori, ürün, stok, panel, analiz ve CSV sonraki fazlarda eklendi.
 
 ## Geliştirme ve test ortamları (D5)
 
@@ -12,6 +12,8 @@
 | Test | `127.0.0.1:54330` | http://127.0.0.1:3100 | Yalnız `.\scripts\local-test.ps1`; geçici veriler silinir |
 
 Test ortamı ilk çalıştırmada kendiliğinden kurulur ve iş bitince durur. Verileri `%LOCALAPPDATA%\StockMind\postgresql-17.12-test`, ayarları `auth-test` içindedir. PostgreSQL, başlatan terminal kapansa da çalışmayı sürdürür; durdurmak için `local-db.ps1 -Action Stop` kullanın.
+
+**Bilgisayar yeniden açıldığında** aşağıdaki “Başlatma ve kontrol” komutları yeterlidir. Kayıtlar korunur; oturum, sekiz saatlik süresi dolmadıysa açık kalır. D15'te uygulama ve PostgreSQL durdurulup bu adımlarla yeniden başlatıldı; PostgreSQL ayrıca bir kayıt sırasında zorla kapatıldı. Kayıtlar korundu, yarım hareket kalmadı ([D15 devri](devir/faz-15.md)). Kesinti sırasında “İşlemin sonucu doğrulanamadı” görürseniz sayfayı kapatmayın; bağlantı gelince aynı formu yeniden kaydedin. Hareket ikinci kez eklenmez.
 
 ## Faz 3'te doğrulanan temel ortam (tarihsel)
 
@@ -24,7 +26,7 @@ Test ortamı ilk çalıştırmada kendiliğinden kurulur ve iş bitince durur. V
 | DB kontrolleri | **270** SQL kontrolü geçti; beş veri tablosu rollback sonrasında boş |
 | Erişim | İş tablolarında RLS açık, politika yok; anon/authenticated/service_role tablo/işlev yetkileri kapalı. Parolasız TCP bağlantısı reddedildi. |
 
-Bu tablo D3 kapanışını gösterir. D4 giriş/çıkış ve RLS ile izinli okuma ekledi; ürün kaydetme ve stok işlemleri henüz yoktur. Güncel roller ve oturum davranışı [D4 rehberindedir](D4_YEREL_OTURUM.md).
+Bu tablo yalnız D3 kapanışını gösterir. Sonraki fazlar giriş, kategori, ürün, stok, analiz ve rapor işlerini ekledi. Güncel roller ve oturum davranışı [D4 rehberindedir](D4_YEREL_OTURUM.md).
 
 ## Başlatma ve kontrol
 
@@ -37,17 +39,23 @@ Proje kökünde PowerShell:
 npm run dev
 ```
 
-3000 portundaki mevcut StockMind sunucusu açıksa yeniden `npm run dev` başlatmak gerekmez. Uygulama [yerel adresten](http://127.0.0.1:3000) açılır. Yeni bilgisayarda Node bağımlılıkları için mevcut kilitle `npm ci` gerekir. İlk PostgreSQL arşiv indirmesi internet gerektirir; kurulumdan sonra DB çalışması Supabase hesabı gerektirmez.
+3000 portundaki mevcut StockMind sunucusu açıksa yeniden `npm run dev` başlatmak gerekmez. Uygulama [yerel adresten](http://127.0.0.1:3000) açılır. Yeni bilgisayarda Node bağımlılıkları için mevcut kilitle `npm ci` gerekir. Supabase hesabı gerekmez.
+
+**İnternet ne zaman gerekir?**
+
+- İlk kurulum: Node ve PostgreSQL arşivleri ile `npm ci` paketleri indirilir.
+- `npm run build`: yazı tipleri Google'dan alınır. Önbellek boşken internet yoksa build hata verir.
+- `npm run dev`: yazı tipleri ilk açılışta indirilir. İnternet yoksa sayfa yine açılır.
+- Derlenmiş uygulama (`npm run start`) dışarıya bağlantı açmaz. Next.js'in kullanım bildirimi `use-node.ps1` ile kapatılır.
 
 ```powershell
-.\scripts\local-db.ps1 -Action Test
 .\scripts\local-db.ps1 -Action TestAnonymous
 .\scripts\local-db.ps1 -Action Inspect
 .\scripts\local-db.ps1 -Action Status
 .\scripts\local-db.ps1 -Action Stop
 ```
 
-`Test` yalnız boş iş tablolarında çalışır, sentetik kullanıcı/kategori/ürün/hareket ve geçici grant'leri geri alır. Dolu DB'yi sıfırlamaz. `TestAnonymous`, parola ve pgpass dosyası kullanmadan gerçek yerel TCP bağlantısının reddini dener. `Inspect`, sır ve kullanıcı verisi içermeyen metaveriyi kaydeder. Çıktılar Git dışında `test-results/faz-3/` altındadır; incelenmiş bu çalışmanın kanıtları [Faz 3 doğrulama dizinindedir](dogrulama/faz-3/sonuclar.json).
+Güncel kabul testleri `.\scripts\local-test.ps1` ile çalışır. `local-db.ps1 -Action Test` yalnız D3 şemasının tarihsel kontrolüdür: sonraki migration'lar uygulanınca hata verir ve hiçbir şeyi değiştirmez. `TestAnonymous`, parola ve pgpass dosyası kullanmadan gerçek yerel TCP bağlantısının reddini dener. `Inspect`, sır ve kullanıcı verisi içermeyen metaveriyi kaydeder. Çıktılar Git dışında `test-results/faz-3/` altındadır; incelenmiş bu çalışmanın kanıtları [Faz 3 doğrulama dizinindedir](dogrulama/faz-3/sonuclar.json).
 
 DB durdurulup yeniden başlatıldı; migration geçmişi korundu ve yeniden `Migrate` çağrısı uygulanmış dosyayı doğru biçimde atladı. Var olan migration'ın içeriği değişirse SHA-256 uyuşmazlığıyla durur; yeni değişiklik yeni migration olmalıdır. Bootstrap/iş şeması ve migration kaydı transaction'larla kurulur.
 

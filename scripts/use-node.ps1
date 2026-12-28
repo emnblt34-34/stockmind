@@ -23,4 +23,6 @@ if ($stockmindActualNode -ne "v$stockmindNodeVersion" -or $stockmindActualNpm -n
     throw 'Portable Node/npm versions do not match the project targets.'
 }
 $env:PATH = "$stockmindNodePath;$env:PATH"
+# Next.js reports anonymous usage to its maker unless this is set.
+$env:NEXT_TELEMETRY_DISABLED = '1'
 Write-Output "StockMind session: Node $stockmindActualNode / npm $stockmindActualNpm"

@@ -1,8 +1,8 @@
 # Builds the app and runs acceptance checks against the separate Test cluster.
 # Dev data (127.0.0.1:54329) and the Dev server (port 3000) are never used.
 param(
-    [ValidateSet('TestAuth', 'TestCategories', 'TestProducts', 'TestMovements', 'TestLists', 'TestDashboard', 'TestAnalysis', 'TestReports', 'TestUsability')]
-    [string[]]$Suite = @('TestAuth', 'TestCategories', 'TestProducts', 'TestMovements', 'TestLists', 'TestDashboard', 'TestAnalysis', 'TestReports', 'TestUsability'),
+    [ValidateSet('TestAuth', 'TestCategories', 'TestProducts', 'TestMovements', 'TestLists', 'TestDashboard', 'TestAnalysis', 'TestReports', 'TestUsability', 'TestIntegration')]
+    [string[]]$Suite = @('TestAuth', 'TestCategories', 'TestProducts', 'TestMovements', 'TestLists', 'TestDashboard', 'TestAnalysis', 'TestReports', 'TestUsability', 'TestIntegration'),
     [switch]$SkipBuild
 )
 $ErrorActionPreference = 'Stop'
@@ -32,7 +32,9 @@ try {
         Start-Sleep -Milliseconds 250
     }
     # Suites share one database and require it empty, so they run in sequence.
-    foreach ($stockmindSuite in $Suite) {
+    # The integration suite replaces this server by its own, so it comes last.
+    $env:STOCKMIND_TEST_SERVER_PID = $stockmindServer.Id
+    foreach ($stockmindSuite in @($Suite -ne 'TestIntegration') + @($Suite -eq 'TestIntegration')) {
         & (Join-Path $PSScriptRoot 'local-auth.ps1') -Action $stockmindSuite -Environment Test
     }
 } finally {
@@ -40,6 +42,7 @@ try {
         & taskkill.exe /PID $stockmindServer.Id /T /F | Out-Null
     }
     $env:STOCKMIND_LOCAL_ENV = $stockmindSavedEnvironment
+    $env:STOCKMIND_TEST_SERVER_PID = $null
     & (Join-Path $PSScriptRoot 'local-db.ps1') -Action Stop -Environment Test
     Pop-Location
 }

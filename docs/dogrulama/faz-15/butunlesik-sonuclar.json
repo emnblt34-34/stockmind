@@ -1,0 +1,116 @@
+{
+  "checkedAt": "2026-12-28T08:24:06.771Z",
+  "scope": "local production build and real PostgreSQL, separate Test cluster",
+  "node": "v24.23.0",
+  "browser": "159.0.4402.78",
+  "database": "PostgreSQL 17.12 / loopback:54330",
+  "checks": [
+    {
+      "name": "empty separate Test database, no Supabase setting",
+      "result": "PASS"
+    },
+    {
+      "name": "both start with the documented commands",
+      "result": "PASS"
+    },
+    {
+      "name": "the account command makes one administrator",
+      "result": "PASS"
+    },
+    {
+      "name": "T20 sign in, category and two products",
+      "result": "PASS"
+    },
+    {
+      "name": "T20 opening, receipts and issues agree everywhere",
+      "result": "PASS"
+    },
+    {
+      "name": "T20 restart of both keeps everything",
+      "result": "PASS"
+    },
+    {
+      "name": "T20 refusal, correction and edit agree everywhere",
+      "result": "PASS"
+    },
+    {
+      "name": "T20 suggestion after 30 synthetic days",
+      "result": "PASS"
+    },
+    {
+      "name": "T20 filtered report, sign out and back in",
+      "result": "PASS"
+    },
+    {
+      "name": "PostgreSQL is cut off in the middle of a save",
+      "result": "PASS"
+    },
+    {
+      "name": "a retry during an outage never counts twice",
+      "result": "PASS"
+    },
+    {
+      "name": "a session that ends saves nothing more",
+      "result": "PASS"
+    },
+    {
+      "name": "the revoke command signs every window out",
+      "result": "PASS"
+    },
+    {
+      "name": "400 mixed changes at once keep every balance",
+      "result": "PASS"
+    },
+    {
+      "name": "every page agrees with the stored movements",
+      "result": "PASS"
+    },
+    {
+      "name": "npm run dev shows and saves the same",
+      "result": "PASS"
+    },
+    {
+      "name": "no external connection, no unhandled error",
+      "result": "PASS"
+    }
+  ],
+  "measurements": {
+    "mixedChanges": {
+      "tasks": 400,
+      "simultaneous": 16,
+      "stored": 112,
+      "repeatedWithoutEffect": 15,
+      "refused": {
+        "stock_movements_product_active": 88,
+        "stock_movements_stock_sufficient": 65,
+        "stock_movements_opening_first": 23,
+        "stock_movements_request_key": 10
+      },
+      "reportsReadMeanwhile": 20,
+      "balances": {
+        "KARMA-1": 10,
+        "KARMA-2": 19,
+        "KARMA-3": 39,
+        "KARMA-4": 53
+      }
+    },
+    "serverConnections": [
+      "next 127.0.0.1:3100",
+      "next 127.0.0.1:54330",
+      "pool_entry-[turbopack-node]_transforms_postcss_ts_0tp-k2vy8nj6i._.js 127.0.0.1:54574",
+      "start-server.js 127.0.0.1:54330"
+    ]
+  },
+  "failure": null,
+  "synthetic": [
+    "All names and figures.",
+    "The 30 days of history: dates of movements entered on the page were moved by the Test superuser."
+  ],
+  "notRun": [
+    "the hidden password prompt itself",
+    "connections of the native compiler behind npm run dev and build (fonts)",
+    "restart of the computer",
+    "Supabase/remote DB",
+    "browsers besides Edge"
+  ]
+}

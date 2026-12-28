@@ -1,8 +1,12 @@
 # Yapay zekâ kullanım kaydı ve özgünlük
 
-Önerilen iş bölümü: ChatGPT ile planlama/rehberlik; Codex ile asıl kodlama; Stitch ile arayüz tasarımı; ihtiyaç halinde Claude Opus 5.5 ile ikinci inceleme. Bu görev dağılımı, bir modelin her koşulda diğerinden üstün olduğuna ilişkin ölçüm değildir.
+Bu proje yapay zekâ yardımıyla geliştirildi. Planlama ChatGPT, arayüz tasarımı Stitch, kodlama Codex ve Claude Code ile yapıldı. Araçların sırası bir üstünlük ölçümü değildir.
 
-Bu hazırlık paketinin taslağı 7 Aralık 2026'da yapay zekâ yardımıyla hazırlanmıştır. Son düzeltmeyle yalnız D altında 15 faz tanımlanmıştır; A/B/C/E/F bu sayıya dahil değildir. Uygulama geliştirme fazları henüz yürütülmemiştir. Öğrencinin derste yaptığı işler, gerçek araç/model adları ve doğrulamalar faz devir kayıtlarına eklenecektir.
+**Fazlar nasıl yürütüldü?**
+
+- Faz 1–4: her biri ayrı bir Codex sohbeti (15–18 Aralık 2026).
+- Faz 5–10: her biri ayrı bir Claude Code sohbeti. Kullanıcı 25 Aralık 2026'da geliştirmeyi Claude'a aldı.
+- Faz 11–15: kullanıcının 28 Aralık 2026 tarihli isteğiyle tek ana sohbetten başlatıldı. Her fazı ayrı bir yardımcı ajan yürüttü; ajanlar yalnız depodaki kayıtlarla ve kendi görev metniyle çalıştı.
 
 | İş | Araç / model | Gerçek durum |
 |---|---|---|
@@ -20,11 +24,12 @@ Bu hazırlık paketinin taslağı 7 Aralık 2026'da yapay zekâ yardımıyla haz
 | Uygulama kodu ve testler, D Faz 12 | Claude Code (Claude Opus 5.6); ana sohbetten başlatılan yardımcı ajan | Tamamlandı; [devir](devir/faz-12.md) |
 | Uygulama kodu ve testler, D Faz 13 | Claude Code (Claude Opus 5.6); ana sohbetten başlatılan yardımcı ajan | Tamamlandı; [devir](devir/faz-13.md) |
 | Uygulama kodu ve testler, D Faz 14 | Claude Code (Claude Opus 5.6); ana sohbetten başlatılan yardımcı ajan | Tamamlandı; [devir](devir/faz-14.md) |
-| Arayüz tasarımı | Stitch önerildi | Henüz üretilmedi |
+| Bütünleşik test ve düzeltmeler, D Faz 15 | Claude Code (Claude Opus 5.6); ana sohbetten başlatılan yardımcı ajan | Tamamlandı; [devir](devir/faz-15.md) |
+| Arayüz tasarımı | Stitch; kullanıcı dışa aktardı, Codex inceledi | Tamamlandı; [tasarım kaydı](tasarim/README.md) |
 | İkinci kod incelemesi | Claude Opus 5.5 isteğe bağlı | Henüz yapılmadı |
-| Fonksiyonel testler | İlgili fazda seçilen araç | Henüz çalıştırılmadı |
+| Fonksiyonel testler | Fazı yürüten araç yazdı ve çalıştırdı; Playwright, PostgreSQL, Vitest | T01–T21 ve T24–T27 yerelde geçti; [test planı](TEST_PLANI.md) |
 
-Öğrenci, kullandığı desteği saklamadan yazmalı; yapmadığı test/saha çalışmasını veya anlamadığı kodu açıklamış gibi göstermemelidir. Öğretmen imzası ve özgünlük beyanı otomatik doldurulmaz.
+Testleri kodu yazan yapay zekâ hazırladı; bağımsız bir inceleme yapılmadı. Öğrenci, kullandığı desteği saklamadan yazmalı; yapmadığı test/saha çalışmasını veya anlamadığı kodu açıklamış gibi göstermemelidir. Öğretmen imzası ve özgünlük beyanı otomatik doldurulmaz.
 
 İki kodlama asistanı aynı dal ve aynı dosyalarda eş zamanlı yazmamalıdır. İkinci inceleme görevinde yalnız okuma kullanılır; düzeltme ana geliştirme akışında yapılır.
 

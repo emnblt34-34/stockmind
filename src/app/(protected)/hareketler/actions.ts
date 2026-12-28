@@ -3,7 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/auth/access";
+import { requireAdminForForm } from "@/lib/auth/access";
 import { AccessDenied } from "@/lib/db/admin-transaction";
 import { recordMovement } from "@/lib/movements/data";
 import {
@@ -51,7 +51,7 @@ export async function saveMovement(
   _previous: MovementState,
   form: FormData,
 ): Promise<MovementState> {
-  const { token } = await requireAdmin();
+  const access = await requireAdminForForm();
   const requestId = form.get("requestId");
   if (typeof requestId !== "string" || !isUuid(requestId))
     return {
@@ -76,9 +76,11 @@ export async function saveMovement(
   });
   if (!parsed.ok) return fail(REFUSED, parsed.errors);
   const { movement } = parsed;
+  // This one was not saved, but an earlier one with the same id may have been.
+  if (!access) return fail(UNKNOWN_RESULT);
 
   try {
-    const saved = await recordMovement(token, requestId, movement);
+    const saved = await recordMovement(access.token, requestId, movement);
     // Stock is shown on the product pages and on this form.
     revalidatePath("/", "layout");
     const subject = `“${saved.name}” (${saved.sku})`;

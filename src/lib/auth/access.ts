@@ -27,3 +27,15 @@ export async function requireAdmin() {
   if (!access.ok) redirect(`/giris?durum=${access.reason}`);
   return access;
 }
+
+/**
+ * For form actions: null while the service cannot be reached. Leaving the page
+ * then would lose the form and its request id, and a movement entered anew
+ * would count a second time. Without a session it still leads to the login.
+ */
+export async function requireAdminForForm() {
+  const access = await getAdminAccess();
+  if (access.ok) return access;
+  if (access.reason === "hizmet") return null;
+  redirect(`/giris?durum=${access.reason}`);
+}

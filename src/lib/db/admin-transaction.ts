@@ -12,6 +12,12 @@ export async function withAdminTransaction<T>(
 ): Promise<T> {
   const client = await pools().app.connect();
   let discard = false;
+  // The pool listens only to idle clients. When PostgreSQL stops during an
+  // operation, this one also emits an error that nobody else would handle.
+  const lost = () => {
+    discard = true;
+  };
+  client.on("error", lost);
   try {
     await client.query("begin");
     await client.query(
@@ -33,6 +39,7 @@ export async function withAdminTransaction<T>(
     }
     throw error;
   } finally {
+    client.off("error", lost);
     client.release(discard);
   }
 }

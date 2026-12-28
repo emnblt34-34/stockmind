@@ -1,6 +1,38 @@
 # Anlamlı doğrulama planı
 
-**Durum:** **T01–T02 yerel Next.js/PostgreSQL kapsamında geçti.** 25 kontrol grubu, gerçek Playwright/Edge ve kısıtlı PostgreSQL rolleriyle çalıştı; [D4 kanıtı](dogrulama/faz-4/sonuclar.json), [devir](devir/faz-4.md). **T24 de D5'te geçti:** 18 kontrol, [kanıt](dogrulama/faz-5/kategori-sonuclar.json), [devir](devir/faz-5.md). **T03 ile T04'ün ürün alanları D6'da geçti:** 24 kontrol, [kanıt](dogrulama/faz-6/urun-sonuclar.json), [devir](devir/faz-6.md). **T04'ün hareket miktarı ve T08–T11, açılış ile giriş için D7'de geçti:** 28 kontrol, [kanıt](dogrulama/faz-7/hareket-sonuclar.json), [devir](devir/faz-7.md). **T05–T07 ve T08–T11'in çıkış bölümü D8'de geçti:** 42 kontrol, [kanıt](dogrulama/faz-8/hareket-sonuclar.json), [devir](devir/faz-8.md). **T25 ile T04 ve T08–T11'in düzeltme bölümü D9'da geçti:** 55 kontrol, [kanıt](dogrulama/faz-9/hareket-sonuclar.json), [devir](devir/faz-9.md). **T12 D10'da geçti:** 19 kontrol, [kanıt](dogrulama/faz-10/liste-sonuclar.json), [devir](devir/faz-10.md). **T14 ve T15'in panel bölümü D11'de geçti:** 18 kontrol, [kanıt](dogrulama/faz-11/panel-sonuclar.json), [devir](devir/faz-11.md). **T16–T19, T26–T27 ve T15'in analiz bölümü D12'de geçti:** 20 kontrol, [kanıt](dogrulama/faz-12/analiz-sonuclar.json), [devir](devir/faz-12.md). **T13 D13'te geçti:** 20 kontrol, [kanıt](dogrulama/faz-13/rapor-sonuclar.json), [devir](devir/faz-13.md). **T21 D14'te geçti:** 16 kontrol, [kanıt](dogrulama/faz-14/kullanilabilirlik-sonuclar.json), [devir](devir/faz-14.md). T20, T22 ve T23 henüz çalıştırılmadı. Supabase/uzak kabul E'de yapılacak; yerel başarı uzak kanıt değildir. D2 iskelet kontrolleri ayrı kapsamdır; [Faz 2 kaydı](devir/faz-2.md).
+**Durum (28 Aralık 2026):** T01–T21 ve T24–T27 yerelde geçti. **T22 E'de, T23 F'de çalıştırılacak; ikisi de henüz yapılmadı.** D15'te on kabul paketi son kodla tek koşuda yeniden çalıştırıldı: 232 kontrol geçti. Bütün sonuçlar yerel Next.js ve PostgreSQL içindir; uzak ortam kanıtı değildir. Ayrıntı: [D15 devri](devir/faz-15.md).
+
+| Test | İlk kabul | Ne denendi | D15'teki kanıt |
+|---|---|---|---|
+| T01 | D4 | 25 kontrol: gerçek giriş, çıkışta DB oturumunun silinmesi | [giris](dogrulama/faz-15/giris-sonuclar.json) |
+| T02 | D4 | Anonim ve izinsiz oturum; HTTP ve doğrudan DB | [giris](dogrulama/faz-15/giris-sonuclar.json) |
+| T03 | D6 | Aynı SKU, farklı harf ve boşluk | [urun](dogrulama/faz-15/urun-sonuclar.json) |
+| T04 | D6–D9 | Boş ad, geçersiz sayı ve miktar | [urun](dogrulama/faz-15/urun-sonuclar.json) |
+| T05 | D8 | 0 + 20 − 7 = 13, iki hareket | [hareket](dogrulama/faz-15/hareket-sonuclar.json) |
+| T06 | D8 | 5 − 8 reddi | [hareket](dogrulama/faz-15/hareket-sonuclar.json) |
+| T07 | D8 | Gerçek eş zamanlı iki çıkış; 30 yarış | [hareket](dogrulama/faz-15/hareket-sonuclar.json) |
+| T08 | D7–D9 | Aynı istek iki ve beş kez | [hareket](dogrulama/faz-15/hareket-sonuclar.json) |
+| T09 | D7–D9 | Aynı kimlik, farklı içerik | [hareket](dogrulama/faz-15/hareket-sonuclar.json) |
+| T10 | D7–D9 | Geçersiz miktar, arşivli ürün | [hareket](dogrulama/faz-15/hareket-sonuclar.json) |
+| T11 | D7–D9 | Bakiyeyi doğrudan değiştirme | [hareket](dogrulama/faz-15/hareket-sonuclar.json) |
+| T12 | D10 | Filtre, gün sınırı, sayfalama; 19 kontrol | [liste](dogrulama/faz-15/liste-sonuclar.json) |
+| T13 | D13 | CSV karakterleri ve formül; 20 kontrol | [rapor](dogrulama/faz-15/rapor-sonuclar.json) |
+| T14 | D11 | Kart ve grafik, elle hesapla aynı | [panel](dogrulama/faz-15/panel-sonuclar.json) |
+| T15 | D11–D12 | Eşik eşitliği üç sayfada aynı | [analiz](dogrulama/faz-15/analiz-sonuclar.json) |
+| T16 | D12 | 90 çıkış → 15 adet öneri | [analiz](dogrulama/faz-15/analiz-sonuclar.json) |
+| T17 | D12 | Kısa geçmiş | [analiz](dogrulama/faz-15/analiz-sonuclar.json) |
+| T18 | D12 | Sıfır çıkış | [analiz](dogrulama/faz-15/analiz-sonuclar.json) |
+| T19 | D12 | Açılış ve düzeltme tüketim sayılmaz | [analiz](dogrulama/faz-15/analiz-sonuclar.json) |
+| T20 | D15 | Uçtan uca akış, ortasında yeniden başlatma | [butunlesik](dogrulama/faz-15/butunlesik-sonuclar.json) |
+| T21 | D14 | Klavye, dar ekran, durum ekranları; 16 kontrol | [kullanilabilirlik](dogrulama/faz-15/kullanilabilirlik-sonuclar.json) |
+| T24 | D5 | Kategori kuralları; 18 kontrol | [kategori](dogrulama/faz-15/kategori-sonuclar.json) |
+| T25 | D9 | Gerekçesiz düzeltme, geçmişi değiştirme | [hareket](dogrulama/faz-15/hareket-sonuclar.json) |
+| T26 | D12 | Yeterli stokta öneri 0 | [analiz](dogrulama/faz-15/analiz-sonuclar.json) |
+| T27 | D12 | 30 tamamlanmış günün sınırları | [analiz](dogrulama/faz-15/analiz-sonuclar.json) |
+| T22 | E | — | Çalıştırılmadı |
+| T23 | F | — | Çalıştırılmadı |
+
+Yerelde build geçiyor; bu T22 değildir. T22, dağıtım ortamının ayarlarıyla ve uzak migration'larla yapılır.
 
 D Faz 3, kullanıcının yerel öncelik kararıyla gerçek PostgreSQL 17.12 üzerinde tamamlandı: [SQL kısıt/rol kontrolündeki](../supabase/tests/phase3-schema.sql) **270 assertion** geçti; fixture ve geçici izinler geri alındı. Parolasız gerçek TCP isteği de reddedildi. [Yerel komutlar](LOCAL_GELISTIRME.md), [Faz 3 gerçek kayıt](devir/faz-3.md). Supabase Auth/JWT/PostgREST ve [anonim HTTP kontrolü](../scripts/check-db-anon.mjs) çalıştırılmadı. DB katmanındaki örtüşen kontroller, T02/T03/T25'in tam uygulama/sunucu akışlarını tamamlandı yapmaz. Mevcut iskeletin 16 ekran/boyut ve gezinme/klavye kontrolü ayrıca tekrar geçti.
 

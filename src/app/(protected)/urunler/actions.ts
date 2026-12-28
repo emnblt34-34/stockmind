@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/auth/access";
+import { requireAdminForForm } from "@/lib/auth/access";
 import { AccessDenied } from "@/lib/db/admin-transaction";
 import {
   createProduct,
@@ -39,7 +39,7 @@ export async function saveProduct(
   _previous: ProductState,
   form: FormData,
 ): Promise<ProductState> {
-  const { token } = await requireAdmin();
+  const access = await requireAdminForForm();
   const text = (key: string) => {
     const value = form.get(key);
     return typeof value === "string" ? value : "";
@@ -59,6 +59,8 @@ export async function saveProduct(
     values: echo,
   });
 
+  if (!access) return fail(UNKNOWN);
+  const { token } = access;
   if (id && !isUuid(id)) return fail(MISSING);
   const parsed = parseProduct(raw);
   if (!parsed.ok)
@@ -111,7 +113,9 @@ export async function archiveProduct(
   _previous: ArchiveState,
   form: FormData,
 ): Promise<ArchiveState> {
-  const { token } = await requireAdmin();
+  const access = await requireAdminForForm();
+  if (!access) return { ok: false, message: UNKNOWN };
+  const { token } = access;
   const id = form.get("id");
   const intent = form.get("intent");
   if (typeof id !== "string" || !isUuid(id))

@@ -9,7 +9,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 | A | [Proje dosyası, künye ve GitHub](asamalar/A.md) | Hazırlık; faz değil | TAMAMLANDI |
 | B | [Proje makalesi ve kapsam](asamalar/B.md) | Hazırlık; faz değil | TAMAMLANDI (belge); öğrenci anlatımı bekliyor |
 | C | [Yol haritası, sürümler ve AI kuralları](asamalar/C.md) | Hazırlık; faz değil | TAMAMLANDI |
-| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | DEVAM_EDIYOR; Faz 1–14 TAMAMLANDI, Faz 15 PLANLANDI |
+| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | TAMAMLANDI (yerel kapsam); danışman değerlendirmesi bekliyor |
 | E | [Üretim ortamına hazırlık](asamalar/E.md) | D sonrasında; faz değil | PLANLANDI |
 | F | [Canlı yayın ve final teslim](asamalar/F.md) | E sonrasında; faz değil | PLANLANDI |
 
@@ -31,7 +31,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 | 12 | [Açıklanabilir stok önerileri](roadmap/faz-12.md) | D | TAMAMLANDI — yerel T16–T19, T26–T27 ve T15 (analiz) |
 | 13 | [CSV raporu](roadmap/faz-13.md) | D | TAMAMLANDI — yerel T13 |
 | 14 | [Kullanılabilirlik ve performans iyileştirmeleri](roadmap/faz-14.md) | D | TAMAMLANDI — yerel T21 |
-| 15 | [Yerel bütünleşik test ve uç durum kontrolü](roadmap/faz-15.md) | D | PLANLANDI |
+| 15 | [Yerel bütünleşik test ve uç durum kontrolü](roadmap/faz-15.md) | D | TAMAMLANDI — yerel T20 |
 
 ## Çalışma sırası
 
@@ -70,9 +70,11 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 
 28 Aralık 2026 Faz 14 yerelde tamamlandı. Bütün ekranlar beş genişlikte incelendi; hata ekranı, kontrast, dar ekran ve klavye sorunları düzeltildi, 5.000 ürünlük hareket sayfası hızlandırıldı. T21 için 16, önceki fazların tekrarı için 199 kontrol geçti. [Faz 14 devri](docs/devir/faz-14.md).
 
+28 Aralık 2026 Faz 15 yerelde tamamlandı. Bütün akış, ortasında uygulama ve PostgreSQL yeniden başlatılarak denendi (T20). Kesinti sırasında çift kayda yol açabilecek bir hata düzeltildi. Yeni bütünleşik paket 17, bütün paketler birlikte 232 kontrolden geçti. T22 (E) ve T23 (F) yapılmadı. [Faz 15 devri](docs/devir/faz-15.md).
+
 ### Fazlar arası geçiş
 
-A, B ve C hazırlıkları tamamlanır. D'nin 15 fazı aynı proje içinde, sırayla ve her biri yeni AI sohbetinde yürütülür. Her fazın sonunda gerçek kontrol/devir kaydı yazılır. Başarılı Faz 1-14 sonunda sonraki fazın komutu; Faz 15 sonunda E komutu; E sonunda F komutu verilir. Final teslim özeti yalnız F sonunda verilir. Sonraki iş otomatik çalıştırılmaz.
+A, B ve C hazırlıkları tamamlanır. D'nin 15 fazı aynı proje içinde, sırayla ve her biri yeni AI sohbetinde yürütülür. Kullanıcının isteğiyle Faz 11–15 tek ana sohbetten başlatılan ayrı yardımcı ajanlarla yürütüldü. Her fazın sonunda gerçek kontrol/devir kaydı yazılır. Başarılı Faz 1-14 sonunda sonraki fazın komutu; Faz 15 sonunda E komutu; E sonunda F komutu verilir. Final teslim özeti yalnız F sonunda verilir. Sonraki iş otomatik çalıştırılmaz.
 
 15 fazı aynı derste sırayla başlatma hedefi vardır; süre veya bitiş garantisi verilmez. A/B/C/E/F bu 15 faza ek numara olarak sayılmaz. Yapılmamış geliştirme veya onay tamamlandı gösterilmez.
 

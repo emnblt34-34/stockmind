@@ -161,7 +161,7 @@ try {
             $stockmindAnonymousOutput = & $stockmindPsql -X --no-password --host=127.0.0.1 "--port=$stockmindPort" --username=anon "--dbname=$stockmindDatabase" -c 'select count(*) from public.products' 2>&1
             $stockmindAnonymousExit = $LASTEXITCODE
             $ErrorActionPreference = $stockmindSavedErrorPreference
-            if ($stockmindAnonymousExit -eq 0 -or ($stockmindAnonymousOutput | Out-String) -notmatch 'no password supplied') {
+            if ($stockmindAnonymousExit -eq 0 -or ($stockmindAnonymousOutput -join ' ') -notmatch 'no password supplied') {
                 throw 'Unauthenticated TCP denial was not confirmed.'
             }
             $stockmindAccessDir = Join-Path $stockmindRepo 'test-results\faz-3'
