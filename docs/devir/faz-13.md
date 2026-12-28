@@ -77,7 +77,7 @@ Faz 14, indirme bağlantısını diğer ekranlarla birlikte klavye ve dar ekrand
 
 ## Git kaydı
 
-Başlangıç: `1bf0334`, main, temiz çalışma ağacı. İçerik commit'i ve gönderim sonucu ayrı kapanış commit'inde yazılır.
+Başlangıç: `1bf0334`, main, temiz çalışma ağacı. İçerik commit'i: **`c0686f83ec3d2dde2d4ceb3b4cb8731af51252eb`**, 47 dosya. `git push origin main` başarılı; uzak kimlik eşleşti. Bu bilgi ayrı kapanış commit'inde tutulur.
 
 ## Anlama sorusu ve sonraki iş
 
