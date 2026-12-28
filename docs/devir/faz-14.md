@@ -83,7 +83,7 @@ Görüntüler: [ürünler 768 px, önce ve sonra](../dogrulama/faz-14/urunler-76
 
 ## Git kaydı
 
-Başlangıç: `9ba1552`, main, temiz çalışma ağacı. İçerik commit'i ve uzak kimlik bilgisi ayrı kapanış commit'inde yazılır.
+Başlangıç: `9ba1552`, main, temiz çalışma ağacı. İçerik commit'i: **`d3be831bfee3345747a25ebef77d4ec70db13730`**, 53 dosya. `git push origin main` başarılı; uzak kimlik eşleşti. Bu bilgi ayrı kapanış commit'inde tutulur.
 
 ## Anlama sorusu ve sonraki iş
 
