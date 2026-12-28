@@ -44,6 +44,7 @@
 - D Faz 13 uygulama/kabul commit'i: c0686f83ec3d2dde2d4ceb3b4cb8731af51252eb; 47 dosya main dalına gönderildi, uzak kimlik eşleşti.
 - D Faz 14 uygulama/kabul commit'i: d3be831bfee3345747a25ebef77d4ec70db13730; 53 dosya main dalına gönderildi, uzak kimlik eşleşti.
 - D Faz 15 uygulama/kabul commit'i: 3ce85fecc75f420ba0950ca6c3339dd33216c2c8; 37 dosya main dalına gönderildi, uzak kimlik eşleşti.
+- D sonrası geliştirme 1 commit'i: 49a88b5fa31fdaf135b6626f226ce4a0764a0cc4; 123 dosya main dalına gönderildi, uzak kimlik eşleşti.
 - Yerel uygulama: http://127.0.0.1:3000 üzerinde açılışı doğrulandı; yeniden başlatma README.md içinde. Canlı demo henüz oluşturulmadı.
 - Kesin teknoloji sürümleri: Node 24.23.0 / npm 11.21.3, Next 16.5.1, React 19.3.1, TypeScript 6.0.3, Tailwind 4.3.5, PostgreSQL 17.12; tam liste docs/TEKNOLOJILER.md.
 - Takvim: Ders süresi ve final tarihi bilinmiyor.

@@ -84,3 +84,7 @@ Görüntüler yapay veriyle alındı: [panel](../dogrulama/gelistirme-1/panel-ac
 ## Anlama sorusu
 
 Sipariş verildiğinde stok neden hemen artmaz? Hangi adımda, hangi kayıtla artar?
+
+## Git
+
+Uygulama ve kanıt commit'i: `49a88b5fa31fdaf135b6626f226ce4a0764a0cc4`; main dalına gönderildi, uzak kimlik eşleşti.
