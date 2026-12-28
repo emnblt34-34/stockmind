@@ -72,7 +72,7 @@ Analiz (Faz 12) kritik stok için `IS_CRITICAL` koşulunu kullanmalıdır. `read
 
 ## Git kaydı
 
-Başlangıç: `e358442`, main, temiz çalışma ağacı. İçerik commit'i ve gönderim sonucu ayrı kapanış commit'inde yazılır.
+Başlangıç: `e358442`, main, temiz çalışma ağacı. İçerik commit'i: **`eac174c03daaabb20d7927da389c2071e4056dba`**, 36 dosya. `git push origin main` başarılı; uzak kimlik eşleşti. Bu bilgi ayrı kapanış commit'inde tutulur.
 
 ## Anlama sorusu ve sonraki iş
 
