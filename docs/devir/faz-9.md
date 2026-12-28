@@ -75,7 +75,7 @@ Görüntüler: [geçmiş](../dogrulama/faz-9/gecmis-1440.png), [1024 px](../dogr
 
 ## Git kaydı
 
-Başlangıç: `73aa334`, main, temiz çalışma ağacı. İçerik ve kapanış commit bilgisi, gönderimden sonra ayrı kapanış commit'inde yazılır.
+Başlangıç: `73aa334`, main, temiz çalışma ağacı. İçerik commit'i: **`338beb0cd0ec6ddc9f2cbc82d4b37f3b4505f0b8`**, 32 dosya. `git push origin main` başarılı; uzak kimlik eşleşti. Bu bilgi ayrı kapanış commit'inde tutulur.
 
 ## Anlama sorusu ve sonraki iş
 
