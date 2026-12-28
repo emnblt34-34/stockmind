@@ -41,6 +41,9 @@ export default async function ProductsPage({
         <Link href="/urunler/kategoriler" className="text-link">
           Kategorileri yönet →
         </Link>
+        <Link href="/hareketler" className="text-link">
+          Stok hareketi ekle →
+        </Link>
       </div>
       <Card>
         <div className="section-heading">
@@ -60,7 +63,6 @@ export default async function ProductsPage({
       </Card>
       <p className="muted">
         Stok miktarı buradan değiştirilmez; yalnız stok hareketiyle güncellenir.
-        Stok hareketleri henüz kullanıma açılmadı.
       </p>
     </div>
   );

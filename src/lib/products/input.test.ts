@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalizeSku, parseProduct, parseWholeNumber } from "./input";
+import { normalizeSku, parseProduct } from "./input";
 
 const valid = {
   name: "  Kablosuz   Mouse ",
@@ -34,37 +34,6 @@ describe("normalizeSku", () => {
     "a".repeat(65),
   ])("rejects %j", (input) => {
     expect(normalizeSku(input).ok).toBe(false);
-  });
-});
-
-describe("parseWholeNumber", () => {
-  it.each([
-    ["0", 0],
-    [" 007 ", 7],
-    ["2147483647", 2_147_483_647],
-  ])("reads %j as %j", (input, value) => {
-    expect(parseWholeNumber(input)).toEqual({ ok: true, value });
-  });
-  it.each([
-    null,
-    5,
-    "",
-    " ",
-    "-1",
-    "-0",
-    "+1",
-    "1.5",
-    "1,5",
-    "1.000",
-    "1e3",
-    "0x10",
-    "NaN",
-    "Infinity",
-    "٣",
-    "2147483648",
-    "9".repeat(400),
-  ])("rejects %j", (input) => {
-    expect(parseWholeNumber(input).ok).toBe(false);
   });
 });
 

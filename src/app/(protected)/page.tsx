@@ -42,7 +42,7 @@ export default async function DashboardPage() {
         </div>
         <EmptyState
           title="Stok görünümünüz burada olacak"
-          description="Ürünler ve stok hareketleri kullanıma açıldığında güncel stok durumunu bu alanda görebileceksiniz."
+          description="Kontrol paneli kullanıma açıldığında güncel stok durumunu bu alanda görebileceksiniz. Şimdilik stok miktarları Ürünler sayfasındadır."
           icon="chart"
         />
       </Card>
@@ -60,7 +60,7 @@ export default async function DashboardPage() {
           <Link className="card shortcut" href="/hareketler">
             <Icon name="arrows" />
             <h3>Stok hareketleri</h3>
-            <p>Adet bazlı giriş, çıkış ve hareket geçmişi.</p>
+            <p>Açılış stoğu ve stok girişi kaydı.</p>
             <span>Hareketlere git →</span>
           </Link>
           <Link className="card shortcut" href="/analiz">

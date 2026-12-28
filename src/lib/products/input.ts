@@ -1,8 +1,8 @@
 import { normalizeName } from "../validation/name";
+import { parseWholeNumber } from "../validation/whole-number";
 
 export const PRODUCT_NAME_MAX = 200;
 export const SKU_MAX = 64;
-const INTEGER_MAX = 2_147_483_647;
 
 export const productFields = [
   "name",
@@ -43,31 +43,6 @@ export function normalizeSku(input: unknown): Result<string> {
         "SKU harf veya rakamla başlamalı; yalnız A-Z, 0-9, nokta, tire ve alt çizgi içerebilir. Boşluk ve Türkçe harf kullanmayın.",
     };
   return { ok: true, value: sku };
-}
-
-export function parseWholeNumber(input: unknown): Result<number> {
-  const text = typeof input === "string" ? input.trim() : "";
-  if (!text)
-    return { ok: false, message: "Bir sayı yazın; gerekmiyorsa 0 girin." };
-  if (/^-\d/.test(text))
-    return {
-      ok: false,
-      message: "Negatif değer girilemez. 0 veya pozitif tam sayı yazın.",
-    };
-  // "1.000" is a thousand in Turkish and one in English, so neither is guessed.
-  if (!/^\d+$/.test(text))
-    return {
-      ok: false,
-      message:
-        "0 veya pozitif tam sayı yazın. Nokta, virgül ve birim kullanmayın.",
-    };
-  const value = Number(text);
-  if (value > INTEGER_MAX)
-    return {
-      ok: false,
-      message: `En fazla ${INTEGER_MAX.toLocaleString("tr-TR")} girilebilir.`,
-    };
-  return { ok: true, value };
 }
 
 export function parseProduct(

@@ -1,3 +1,11 @@
+/** One form for equal-looking text: NFC, single spaces, no outer space. */
+export const cleanText = (input: string) =>
+  input.normalize("NFC").replace(/\s+/gu, " ").trim();
+
+// Invisible characters would make two texts look identical.
+export const hasHiddenCharacter = (text: string) =>
+  /[\p{Cc}\p{Cf}\p{Cs}]/u.test(text);
+
 type NameResult = { ok: true; name: string } | { ok: false; message: string };
 
 /** `subject` starts the Turkish messages, e.g. "Kategori" or "Ürün". */
@@ -8,10 +16,9 @@ export function normalizeName(
 ): NameResult {
   const missing = { ok: false, message: `${subject} adını yazın.` } as const;
   if (typeof input !== "string") return missing;
-  const name = input.normalize("NFC").replace(/\s+/gu, " ").trim();
+  const name = cleanText(input);
   if (!name) return missing;
-  // Invisible characters would make two names look identical.
-  if (/[\p{Cc}\p{Cf}\p{Cs}]/u.test(name))
+  if (hasHiddenCharacter(name))
     return {
       ok: false,
       message: `${subject} adında görünmeyen veya geçersiz karakter var.`,

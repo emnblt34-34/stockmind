@@ -1,7 +1,7 @@
 # Faz 7 - Açılış stoğu ve stok girişi
 
 - Resmî değerlendirme: D
-- Teknik durum: PLANLANDI
+- Teknik durum: TAMAMLANDI — gerçek yerel kapsam ([devir](../docs/devir/faz-7.md))
 - Danışman değerlendirmesi: INCELENMEDI
 
 ## Hedef
@@ -19,20 +19,20 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 
 ## Yapılacaklar
 
-- [ ] Açılış stoğu ve normal giriş formunu oluştur; miktarı pozitif tamsayı olarak doğrula.
-- [ ] Hareket ekleme ile bakiye artışını tek atomik veritabanı işlemiyle yap; ortak modülü sonraki çıkış/düzeltmeler için genişletilebilir tut.
-- [ ] Benzersiz işlem kimliği kullan; aynı istek tekrarında ikinci hareket oluşturma, aynı kimlik/farklı içerikte hata ver.
-- [ ] Hareket geçmişini atlayarak doğrudan bakiye değiştirmeyi DB izinleriyle engelle.
-- [ ] RPC/yükseltilmiş yetkili işlev varsa çağıran kullanıcı, EXECUTE izinleri ve search_path güvenliğini kontrol et.
-- [ ] Bu fazda yalnız açılış ve giriş türlerini aç; çıkış ve düzeltmeyi sonraki fazlara bırak.
+- [x] Açılış stoğu ve normal giriş formunu oluştur; miktarı pozitif tamsayı olarak doğrula.
+- [x] Hareket ekleme ile bakiye artışını tek atomik veritabanı işlemiyle yap; ortak modülü sonraki çıkış/düzeltmeler için genişletilebilir tut.
+- [x] Benzersiz işlem kimliği kullan; aynı istek tekrarında ikinci hareket oluşturma, aynı kimlik/farklı içerikte hata ver.
+- [x] Hareket geçmişini atlayarak doğrudan bakiye değiştirmeyi DB izinleriyle engelle.
+- [x] RPC/yükseltilmiş yetkili işlev varsa çağıran kullanıcı, EXECUTE izinleri ve search_path güvenliğini kontrol et.
+- [x] Bu fazda yalnız açılış ve giriş türlerini aç; çıkış ve düzeltmeyi sonraki fazlara bırak.
 
 ## Kabul ölçütleri
 
-- [ ] Stok 0 iken 20 giriş sonucu bakiye 20 ve tek hareket.
-- [ ] Aynı giriş isteği tekrarlandığında ikinci artış yok.
-- [ ] Aynı işlem kimliği farklı içerikle gönderildiğinde çakışma hatası oluşuyor; bakiye ve hareket değişmiyor (T09).
-- [ ] Geçersiz miktar, arşivli ürün veya yetkisiz kullanıcı reddediliyor.
-- [ ] İşlem başarısız olursa bakiye ve hareket birlikte geri alınıyor.
+- [x] Stok 0 iken 20 giriş sonucu bakiye 20 ve tek hareket.
+- [x] Aynı giriş isteği tekrarlandığında ikinci artış yok.
+- [x] Aynı işlem kimliği farklı içerikle gönderildiğinde çakışma hatası oluşuyor; bakiye ve hareket değişmiyor (T09).
+- [x] Geçersiz miktar, arşivli ürün veya yetkisiz kullanıcı reddediliyor.
+- [x] İşlem başarısız olursa bakiye ve hareket birlikte geri alınıyor.
 
 ## Dört kalite odağı
 

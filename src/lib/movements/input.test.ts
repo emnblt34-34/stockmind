@@ -1,0 +1,63 @@
+import { describe, expect, it } from "vitest";
+import { parseMovement } from "./input";
+
+const valid = {
+  productId: "3f0c2a52-7f0e-4a53-9a39-0d6a1f4f7c11",
+  type: "in",
+  quantity: " 20 ",
+  reason: "  Tedarikçi   teslimatı ",
+};
+
+describe("parseMovement", () => {
+  it("returns normalized values", () => {
+    expect(parseMovement(valid)).toEqual({
+      ok: true,
+      movement: {
+        productId: valid.productId,
+        type: "in",
+        quantity: 20,
+        reason: "Tedarikçi teslimatı",
+      },
+    });
+  });
+  it.each(["", "   ", null])("stores %j as no explanation", (reason) => {
+    const result = parseMovement({ ...valid, type: "opening", reason });
+    expect(result.ok && result.movement.reason).toBe(null);
+  });
+  it("reports every wrong field at once", () => {
+    expect(
+      parseMovement({
+        productId: "x",
+        type: "",
+        quantity: "0",
+        reason: "a\u200bb",
+      }),
+    ).toEqual({
+      ok: false,
+      errors: {
+        productId: "Bir ürün seçin.",
+        type: "Hareket türünü seçin.",
+        quantity: "Miktar en az 1 adet olmalı.",
+        reason: "Açıklamada görünmeyen veya geçersiz karakter var.",
+      },
+    });
+  });
+  it.each(["out", "adjustment_in", "adjustment_out", "toString", "IN", null])(
+    "keeps type %j closed",
+    (type) => {
+      const result = parseMovement({ ...valid, type });
+      expect(result).toEqual({
+        ok: false,
+        errors: { type: "Hareket türünü seçin." },
+      });
+    },
+  );
+  it("counts characters, not UTF-16 units", () => {
+    expect(parseMovement({ ...valid, reason: "📦".repeat(1000) }).ok).toBe(
+      true,
+    );
+    expect(parseMovement({ ...valid, reason: "ş".repeat(1001) }).ok).toBe(
+      false,
+    );
+  });
+});

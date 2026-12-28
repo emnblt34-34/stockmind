@@ -1,0 +1,67 @@
+import { isUuid } from "../products/input";
+import { cleanText, hasHiddenCharacter } from "../validation/name";
+import { parseWholeNumber } from "../validation/whole-number";
+
+export const REASON_MAX = 1000;
+
+/** Shown when neither success nor refusal is known. */
+export const UNKNOWN_RESULT =
+  "İşlemin sonucu doğrulanamadı. Bilgileri değiştirmeden yeniden kaydedin; hareket zaten kaydedildiyse ikinci kez eklenmez.";
+
+/** Types open in D7. The database function refuses every other type too. */
+export const movementTypes = { in: "Stok girişi", opening: "Açılış stoğu" };
+export type MovementType = keyof typeof movementTypes;
+
+export const movementFields = [
+  "productId",
+  "type",
+  "quantity",
+  "reason",
+] as const;
+export type MovementField = (typeof movementFields)[number];
+export type MovementErrors = Partial<Record<MovementField, string>>;
+export type MovementInput = {
+  productId: string;
+  type: MovementType;
+  quantity: number;
+  reason: string | null;
+};
+
+const isMovementType = (value: unknown): value is MovementType =>
+  typeof value === "string" && Object.hasOwn(movementTypes, value);
+
+export function parseMovement(
+  raw: Record<MovementField, unknown>,
+):
+  | { ok: true; movement: MovementInput }
+  | { ok: false; errors: MovementErrors } {
+  const { productId, type } = raw;
+  const productOk = typeof productId === "string" && isUuid(productId);
+  const typeOk = isMovementType(type);
+  const quantity = parseWholeNumber(raw.quantity, 1);
+  const reason = typeof raw.reason === "string" ? cleanText(raw.reason) : "";
+  const reasonError = hasHiddenCharacter(reason)
+    ? "Açıklamada görünmeyen veya geçersiz karakter var."
+    : // PostgreSQL counts code points, not UTF-16 units.
+      [...reason].length > REASON_MAX
+      ? `Açıklama en fazla ${REASON_MAX} karakter olabilir.`
+      : undefined;
+
+  if (productOk && typeOk && quantity.ok && !reasonError)
+    return {
+      ok: true,
+      movement: {
+        productId,
+        type,
+        quantity: quantity.value,
+        reason: reason || null,
+      },
+    };
+
+  const errors: MovementErrors = {};
+  if (!productOk) errors.productId = "Bir ürün seçin.";
+  if (!typeOk) errors.type = "Hareket türünü seçin.";
+  if (!quantity.ok) errors.quantity = quantity.message;
+  if (reasonError) errors.reason = reasonError;
+  return { ok: false, errors };
+}

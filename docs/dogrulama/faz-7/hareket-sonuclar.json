@@ -1,0 +1,128 @@
+{
+  "checkedAt": "2026-12-28T05:26:47.206Z",
+  "scope": "local production build and real PostgreSQL, separate Test cluster",
+  "node": "v24.23.0",
+  "browser": "159.0.4402.78",
+  "database": "PostgreSQL 17.12 / loopback:54330",
+  "checks": [
+    {
+      "name": "empty separate Test database",
+      "result": "PASS"
+    },
+    {
+      "name": "anonymous visit goes to login",
+      "result": "PASS"
+    },
+    {
+      "name": "without an active product the form is not offered",
+      "result": "PASS"
+    },
+    {
+      "name": "every empty field is explained beside it",
+      "result": "PASS"
+    },
+    {
+      "name": "T04/T10 invalid quantities are refused",
+      "result": "PASS"
+    },
+    {
+      "name": "stock 0 plus 20 gives 20 and one movement",
+      "result": "PASS"
+    },
+    {
+      "name": "T08 repeated request does not add stock again",
+      "result": "PASS"
+    },
+    {
+      "name": "T08 five simultaneous equal requests count once",
+      "result": "PASS"
+    },
+    {
+      "name": "T09 same id with other content is refused",
+      "result": "PASS"
+    },
+    {
+      "name": "T09 simultaneous same id on two products",
+      "result": "PASS"
+    },
+    {
+      "name": "T09 conflict in the form explains the next step",
+      "result": "PASS"
+    },
+    {
+      "name": "opening stock is only a product's first movement",
+      "result": "PASS"
+    },
+    {
+      "name": "T10 archived or missing product is refused",
+      "result": "PASS"
+    },
+    {
+      "name": "a finished request still answers after archiving",
+      "result": "PASS"
+    },
+    {
+      "name": "movement is undone when the balance is refused",
+      "result": "PASS"
+    },
+    {
+      "name": "both writes are undone when the commit fails",
+      "result": "PASS"
+    },
+    {
+      "name": "lost answer after saving does not count twice",
+      "result": "PASS"
+    },
+    {
+      "name": "ten simultaneous receipts are all counted",
+      "result": "PASS"
+    },
+    {
+      "name": "receipt waits for a simultaneous archive",
+      "result": "PASS"
+    },
+    {
+      "name": "direct requests need a permitted session",
+      "result": "PASS"
+    },
+    {
+      "name": "form stops when permission is removed",
+      "result": "PASS"
+    },
+    {
+      "name": "T11 the balance cannot be changed directly",
+      "result": "PASS"
+    },
+    {
+      "name": "PostgreSQL function enforces role and rules",
+      "result": "PASS"
+    },
+    {
+      "name": "locked form while saving; double click counts once",
+      "result": "PASS"
+    },
+    {
+      "name": "keyboard-only receipt",
+      "result": "PASS"
+    },
+    {
+      "name": "layout at four widths, including longest names",
+      "result": "PASS"
+    },
+    {
+      "name": "every balance equals its movement history",
+      "result": "PASS"
+    },
+    {
+      "name": "no browser exceptions or external requests",
+      "result": "PASS"
+    }
+  ],
+  "failure": null,
+  "notRun": [
+    "Normal stock issue and its concurrency (D8), corrections and history (D9)",
+    "Supabase/remote DB",
+    "screen readers",
+    "browsers besides Edge"
+  ]
+}

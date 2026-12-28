@@ -20,7 +20,7 @@ Kategori yalnız ürünleri gruplamak içindir; basit bir liste/form yeterlidir.
 
 Türler: açılış, giriş, normal çıkış, gerekçeli düzeltme girişi, gerekçeli düzeltme çıkışı. Kaydedilen miktar her zaman pozitiftir; tür işareti belirler. Her hareket ürün, miktar, tür, tarih/saat, işlemi yapan kullanıcı ve gerekiyorsa açıklama içerir.
 
-Bakiye = açılış ve tüm girişler - tüm çıkışlar. Açılış da izlenebilir bir hareket türüdür. Bakiye negatif olamaz.
+Bakiye = açılış ve tüm girişler - tüm çıkışlar. Açılış da izlenebilir bir hareket türüdür ve yalnız ürünün ilk hareketi olabilir (D7 kararı); hareketi olan ürüne açılış girilmez. Bakiye negatif olamaz.
 
 Bakiye kontrolü, hareket ekleme ve bakiye güncelleme aynı atomik veritabanı işlemiyle yapılır. Eş zamanlı çıkışlar yanlış bakiyeye yol açmamalıdır. Bakiyeyi doğrudan değiştiren, hareket kaydını atlayan bir kullanıcı yolu bulunmamalıdır.
 

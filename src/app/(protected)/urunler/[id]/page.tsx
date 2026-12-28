@@ -53,10 +53,17 @@ export default async function EditProductPage({
           <h2>Mevcut stok</h2>
           <strong>{product.currentStock.toLocaleString("tr-TR")} adet</strong>
         </div>
-        <p className="form-section muted">
-          Salt okunur. Stok yalnız stok hareketiyle değişir; böylece her
-          değişikliğin nedeni ve zamanı kayıtlı kalır.
-        </p>
+        <div className="form-section">
+          <p className="muted">
+            Salt okunur. Stok yalnız stok hareketiyle değişir; böylece her
+            değişikliğin nedeni ve zamanı kayıtlı kalır.
+          </p>
+          {!product.archivedAt && (
+            <Link href={`/hareketler?urun=${product.id}`} className="text-link">
+              Bu ürüne stok hareketi ekle →
+            </Link>
+          )}
+        </div>
       </Card>
       <ArchiveForm
         id={product.id}
