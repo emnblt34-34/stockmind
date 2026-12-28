@@ -77,7 +77,7 @@ CSV (Faz 13) analiz için aynı `readAnalysis`, `parseAnalysisFilter`, `hasOutco
 
 ## Git kaydı
 
-Başlangıç: `94eb806`, main, temiz çalışma ağacı. İçerik commit'i ve gönderim sonucu ayrı kapanış commit'inde yazılır.
+Başlangıç: `94eb806`, main, temiz çalışma ağacı. İçerik commit'i: **`c3be75ddf1ad186a04151f404b3021caf855c72e`**, 41 dosya. `git push origin main` başarılı; uzak kimlik eşleşti. Bu bilgi ayrı kapanış commit'inde tutulur.
 
 ## Anlama sorusu ve sonraki iş
 
