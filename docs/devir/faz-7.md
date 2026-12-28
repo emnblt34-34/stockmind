@@ -67,7 +67,7 @@ Yeni migration'da `create or replace function` ile aynı işlev genişletilir. `
 
 ## Git kaydı
 
-Başlangıç: `e4008f2`, main, temiz çalışma ağacı. İçerik commit'i ve gönderim sonucu ayrı kapanış commit'inde kaydedilir.
+Başlangıç: `e4008f2`, main, temiz çalışma ağacı. İçerik commit'i: **`93dfb99f19292c32d1297eb870ffc7644119ee6a`**, 39 dosya. `git push origin main` başarılı; uzak kimlik eşleşti. Bu bilgi ayrı kapanış commit'inde tutulur.
 
 ## Anlama sorusu ve sonraki iş
 
