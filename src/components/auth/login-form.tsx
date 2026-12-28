@@ -1,28 +1,35 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
-import { signIn } from "@/app/giris/actions";
+import { useActionState, useState } from "react";
+import { type AuthFormState, signIn } from "@/app/giris/actions";
 import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
 
-export function LoginForm({ initialMessage }: { initialMessage: string }) {
-  const [state, action, pending] = useActionState(signIn, { message: "" });
+export function LoginForm({
+  initialMessage,
+  signedOut,
+}: {
+  initialMessage: string;
+  /** The first message reports a finished sign-out, not a problem. */
+  signedOut: boolean;
+}) {
+  const [state, action, pending] = useActionState<AuthFormState, FormData>(
+    signIn,
+    { message: "" },
+  );
   const [showPassword, setShowPassword] = useState(false);
-  const alert = useRef<HTMLParagraphElement>(null);
-  useEffect(() => {
-    if (state.message) alert.current?.focus();
-  }, [state]);
+  // One answer for both fields: it must not tell which of them was wrong.
+  const describedBy = state.message ? "auth-message" : undefined;
   return (
     <form action={action} className="auth-form" aria-busy={pending}>
       {(state.message || initialMessage) && (
-        <p
-          ref={alert}
+        <Notice
           id="auth-message"
-          className="auth-message"
-          role="status"
-          tabIndex={-1}
+          ok={signedOut && !state.message}
+          focusKey={state.message ? state : undefined}
         >
           {state.message || initialMessage}
-        </p>
+        </Notice>
       )}
       <label htmlFor="email">E-posta adresi</label>
       <input
@@ -32,6 +39,8 @@ export function LoginForm({ initialMessage }: { initialMessage: string }) {
         autoComplete="email"
         required
         maxLength={254}
+        defaultValue={state.email}
+        aria-describedby={describedBy}
         disabled={pending}
       />
       <label htmlFor="password">Şifre</label>
@@ -43,12 +52,12 @@ export function LoginForm({ initialMessage }: { initialMessage: string }) {
           autoComplete="current-password"
           required
           maxLength={128}
+          aria-describedby={describedBy}
           disabled={pending}
         />
         <Button
           variant="secondary"
           aria-label={showPassword ? "Şifreyi gizle" : "Şifreyi göster"}
-          aria-pressed={showPassword}
           onClick={() => setShowPassword(!showPassword)}
         >
           {showPassword ? "Gizle" : "Göster"}

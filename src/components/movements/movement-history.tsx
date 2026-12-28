@@ -10,6 +10,7 @@ import {
 } from "@/components/lists/list-states";
 import { Pagination } from "@/components/lists/pagination";
 import { MovementBadge } from "@/components/movements/movement-badge";
+import { ProductOptions } from "@/components/movements/product-options";
 import { ReportDownload } from "@/components/reports/report-download";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -64,15 +65,6 @@ export function MovementHistory({
   const newest = readParam(raw, "sonKayit");
   const newestId = isUuid(newest) ? newest : null;
   const list = JSON.stringify([values, page, newestId]);
-  const options = (archived: boolean) =>
-    products
-      .filter((product) => product.archived === archived)
-      .map((product) => (
-        <option key={product.id} value={product.id}>
-          {product.name} ({product.sku})
-        </option>
-      ));
-  const archived = options(true);
   return (
     <Card>
       <div className="section-heading">
@@ -98,9 +90,11 @@ export function MovementHistory({
               defaultValue={filter.productId ?? ""}
             >
               <option value="">Tüm ürünler</option>
-              {options(false)}
-              {archived.length > 0 && (
-                <optgroup label="Arşivdekiler">{archived}</optgroup>
+              <ProductOptions products={products} archived={false} />
+              {products.some((product) => product.archived) && (
+                <optgroup label="Arşivdekiler">
+                  <ProductOptions products={products} archived />
+                </optgroup>
               )}
             </select>
           )}

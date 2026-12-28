@@ -13,8 +13,11 @@ export type MovementProduct = {
   archived: boolean;
 };
 
-/** Archived products take no movements, but their history can be filtered. */
-export function listMovementProducts(token: string) {
+/**
+ * All products, or only the one with this id. Archived products take no
+ * movements, but their history can be filtered.
+ */
+export function listMovementProducts(token: string, id: string | null = null) {
   return withAdminTransaction(token, async (client) => {
     const { rows } = await client.query<MovementProduct>(
       `select p.id, p.name, p.sku, p.current_stock::integer as "currentStock",
@@ -22,7 +25,9 @@ export function listMovementProducts(token: string) {
                  where m.product_id = p.id) as "hasMovements",
          p.archived_at is not null as archived
        from public.products p
+       where $1::uuid is null or p.id = $1
        order by p.name, p.id`,
+      [id],
     );
     return rows;
   });

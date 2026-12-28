@@ -49,7 +49,7 @@ export default async function DashboardPage({
           <Link className="card shortcut" href="/urunler">
             <Icon name="box" />
             <h3>Ürünler</h3>
-            <p>Ürün ve kategori kayıtlarınıza ayrılan alan.</p>
+            <p>Ürün ekleyin, düzenleyin ve kategorileri yönetin.</p>
             <span>Ürünlere git →</span>
           </Link>
           <Link className="card shortcut" href="/hareketler">

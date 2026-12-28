@@ -876,7 +876,7 @@ try {
       });
       assert.deepEqual(wide, [], `${width}`);
       const heights = await page
-        .locator(".summary-link, .chart-details summary, .filter-form .button")
+        .locator(".text-link, .chart-details summary, .filter-form .button")
         .evaluateAll((all) => all.map((item) => item.offsetHeight));
       assert.ok(Math.min(...heights) >= 43, `${width}: ${heights}`);
       await shot(`uzun-${width}`);

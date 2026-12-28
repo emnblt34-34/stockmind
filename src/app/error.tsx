@@ -1,18 +1,12 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import type { ComponentProps } from "react";
+import { PageError } from "@/components/layout/page-error";
 
-export default function ErrorPage({
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+export default function ErrorPage(props: ComponentProps<typeof PageError>) {
   return (
-    <div className="card status-panel" role="alert">
-      <h1>Sayfa açılamadı</h1>
-      <p>Beklenmeyen bir sorun oluştu. Sayfayı yeniden yüklemeyi deneyin.</p>
-      <Button onClick={reset}>Tekrar dene</Button>
-    </div>
+    <main className="auth-page">
+      <PageError {...props} />
+    </main>
   );
 }

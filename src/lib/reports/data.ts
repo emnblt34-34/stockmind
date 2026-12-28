@@ -2,11 +2,12 @@ import "server-only";
 import { readAnalysis } from "@/lib/analysis/data";
 import { parseAnalysisFilter } from "@/lib/analysis/filter";
 import { selectAnalysis, WINDOW_DAYS } from "@/lib/analysis/suggestion";
-import type { RawParams } from "@/lib/lists/params";
+import { type RawParams, readParam } from "@/lib/lists/params";
 import { listMovementProducts, listMovements } from "@/lib/movements/data";
 import { parseMovementFilter } from "@/lib/movements/filter";
 import { listCategoryOptions, listProducts } from "@/lib/products/data";
 import { parseProductFilter } from "@/lib/products/filter";
+import { isUuid } from "@/lib/products/input";
 import { analysisColumns, movementColumns, productColumns } from "./columns";
 import { type Column, REPORT_MAX_ROWS, toCsv } from "./csv";
 
@@ -53,10 +54,10 @@ export const reports = {
     return build(productColumns, list.products, list.pages === 1);
   },
   async hareketler(token: string, raw: RawParams) {
-    const { filter, errors } = parseMovementFilter(
-      raw,
-      await listMovementProducts(token),
-    );
+    // Only the product of the filter is needed, not the whole list.
+    const id = readParam(raw, "gecmisUrun");
+    const products = isUuid(id) ? await listMovementProducts(token, id) : [];
+    const { filter, errors } = parseMovementFilter(raw, products);
     if (Object.keys(errors).length > 0) return invalid(errors);
     const list = await listMovements(token, filter, 1, null, REPORT_MAX_ROWS);
     return build(movementColumns, list.movements, list.pages === 1);

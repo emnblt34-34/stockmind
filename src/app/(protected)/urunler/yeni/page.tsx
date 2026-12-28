@@ -26,15 +26,11 @@ export default async function NewProductPage() {
           <EmptyState
             title="Önce bir kategori ekleyin"
             description="Her ürün bir kategoriye bağlıdır. Kategori ekledikten sonra bu sayfaya dönün."
-          />
-          <div className="form-section">
-            <Link
-              href="/urunler/kategoriler"
-              className="button button-primary self-center"
-            >
+          >
+            <Link href="/urunler/kategoriler" className="button button-primary">
               Kategorilere git
             </Link>
-          </div>
+          </EmptyState>
         </Card>
       ) : (
         <ProductForm categories={categories} />

@@ -1,7 +1,7 @@
 # Faz 14 - Kullanılabilirlik ve performans iyileştirmeleri
 
 - Resmî değerlendirme: D
-- Teknik durum: PLANLANDI
+- Teknik durum: TAMAMLANDI — gerçek yerel kapsam ([devir](../docs/devir/faz-14.md))
 - Danışman değerlendirmesi: INCELENMEDI
 
 ## Hedef
@@ -19,18 +19,18 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 
 ## Yapılacaklar
 
-- [ ] Masaüstü/dar ekranda gezinme, form ve tabloları incele.
-- [ ] Klavye odağı, alan etiketi, kontrast ve metinle hata anlatımını kontrol et.
-- [ ] Boş/yükleniyor/hata/başarı durumlarını tutarlı hale getir; çift gönderim davranışını doğrula.
-- [ ] Stitch çıktılarıyla çalışan ekranları karşılaştır; ortak bileşen tutarsızlıklarını düzelt.
-- [ ] Gözlenen yavaş sorgu veya gereksiz istek varsa küçük düzeltme yap; ölçülmemiş hız iddiası yazma.
+- [x] Masaüstü/dar ekranda gezinme, form ve tabloları incele.
+- [x] Klavye odağı, alan etiketi, kontrast ve metinle hata anlatımını kontrol et.
+- [x] Boş/yükleniyor/hata/başarı durumlarını tutarlı hale getir; çift gönderim davranışını doğrula.
+- [x] Stitch çıktılarıyla çalışan ekranları karşılaştır; ortak bileşen tutarsızlıklarını düzelt.
+- [x] Gözlenen yavaş sorgu veya gereksiz istek varsa küçük düzeltme yap; ölçülmemiş hız iddiası yazma.
 
 ## Kabul ölçütleri
 
-- [ ] Dar ekranda ve klavyeyle temel işlemler yapılabiliyor.
-- [ ] Boş/yükleniyor/hata durumları tutarlı.
-- [ ] Düzeltmeler stok ve yetki kurallarını bozmuyor.
-- [ ] Ekran ve performans notları gerçek gözleme dayanıyor.
+- [x] Dar ekranda ve klavyeyle temel işlemler yapılabiliyor.
+- [x] Boş/yükleniyor/hata durumları tutarlı.
+- [x] Düzeltmeler stok ve yetki kurallarını bozmuyor.
+- [x] Ekran ve performans notları gerçek gözleme dayanıyor.
 
 ## Dört kalite odağı
 

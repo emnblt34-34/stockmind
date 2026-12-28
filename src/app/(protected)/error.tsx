@@ -1,4 +1,4 @@
 "use client";
 
 // Keeps navigation visible when a protected page fails.
-export { default } from "@/app/error";
+export { PageError as default } from "@/components/layout/page-error";

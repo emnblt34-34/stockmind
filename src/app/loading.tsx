@@ -1,8 +1,10 @@
+import { PageLoading } from "@/components/layout/page-loading";
+
+// Shown while the session is checked, before there is any navigation.
 export default function Loading() {
   return (
-    <div className="card status-panel" role="status">
-      <h1>Sayfa yükleniyor</h1>
-      <p>Lütfen bekleyin.</p>
-    </div>
+    <main className="auth-page">
+      <PageLoading />
+    </main>
   );
 }

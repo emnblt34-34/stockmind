@@ -40,7 +40,10 @@ export default async function LoginPage({
           <h1>Hoş geldiniz</h1>
           <p>Stoklarınızı yönetmek için giriş yapın.</p>
         </header>
-        <LoginForm initialMessage={initialMessage} />
+        <LoginForm
+          initialMessage={initialMessage}
+          signedOut={initialMessage === messages.cikis}
+        />
         <footer>Tek işletme · Tek depo · İzinli yönetici erişimi</footer>
       </section>
     </main>

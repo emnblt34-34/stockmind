@@ -1,0 +1,138 @@
+{
+  "checkedAt": "2026-12-28T07:48:50.356Z",
+  "scope": "local production build and real PostgreSQL, separate Test cluster",
+  "node": "v24.23.0",
+  "browser": "159.0.4402.78",
+  "database": "PostgreSQL 17.12 / loopback:54330",
+  "checks": [
+    {
+      "name": "empty separate Test database",
+      "result": "PASS"
+    },
+    {
+      "name": "nothing to report: no link and no file",
+      "result": "PASS"
+    },
+    {
+      "name": "T13: characters, line ends and formulas",
+      "result": "PASS"
+    },
+    {
+      "name": "products: every filter, all pages, same order",
+      "result": "PASS"
+    },
+    {
+      "name": "movements: every filter, all pages, real stock",
+      "result": "PASS"
+    },
+    {
+      "name": "analysis: figures, results and empty cells",
+      "result": "PASS"
+    },
+    {
+      "name": "the link saves the filtered report from any page",
+      "result": "PASS"
+    },
+    {
+      "name": "a typed but not applied filter is not used",
+      "result": "PASS"
+    },
+    {
+      "name": "a report has movements newer than the open list",
+      "result": "PASS"
+    },
+    {
+      "name": "keyboard: the link, its help and the result",
+      "result": "PASS"
+    },
+    {
+      "name": "unusable filters make no file",
+      "result": "PASS"
+    },
+    {
+      "name": "an empty result is explained",
+      "result": "PASS"
+    },
+    {
+      "name": "only a permitted session gets a report",
+      "result": "PASS"
+    },
+    {
+      "name": "permission removed while a report is prepared",
+      "result": "PASS"
+    },
+    {
+      "name": "waiting state; a second click starts nothing",
+      "result": "PASS"
+    },
+    {
+      "name": "failures are told on the page and save no file",
+      "result": "PASS"
+    },
+    {
+      "name": "layout at five widths",
+      "result": "PASS"
+    },
+    {
+      "name": "a report changes no record",
+      "result": "PASS"
+    },
+    {
+      "name": "50,000 rows are complete; one more is refused",
+      "result": "PASS"
+    },
+    {
+      "name": "no browser exceptions or external requests",
+      "result": "PASS"
+    }
+  ],
+  "measurements": {
+    "unit": "ms, four complete local downloads each; synthetic rows",
+    "analysisRows": {
+      "all": 65,
+      "siparis": 2,
+      "kritik": 6,
+      "yeterli": 6,
+      "cikis-yok": 19,
+      "veri-yok": 38
+    },
+    "urunler": {
+      "rows": 5000,
+      "bytes": 505111,
+      "ms": [
+        52,
+        48,
+        50,
+        45
+      ]
+    },
+    "analiz": {
+      "rows": 5000,
+      "bytes": 1442839,
+      "ms": [
+        114,
+        103,
+        117,
+        102
+      ]
+    },
+    "hareketler": {
+      "rows": 50000,
+      "bytes": 9603800,
+      "ms": [
+        703,
+        689,
+        738,
+        687
+      ]
+    }
+  },
+  "failure": null,
+  "notRun": [
+    "opening the files in Excel (done once by hand, see excel-sonuclar.json)",
+    "a connection that breaks in the middle of a file",
+    "Supabase/remote DB",
+    "screen readers",
+    "browsers besides Edge"
+  ]
+}

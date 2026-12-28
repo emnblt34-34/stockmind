@@ -1,0 +1,530 @@
+{
+  "scope": "local production build, PostgreSQL 17.12 Test cluster; 5,000 products, 20,000 movements; runs one after another with no other load",
+  "order": "sonra-1 (final code), baz (commit 9ba1552), sonra-2 (final code)",
+  "units": "milliseconds and bytes; medyan = median, n = samples",
+  "yazmaYavas6x": "one key in the note field, CPU slowed 6x",
+  "runs": {
+    "sonra-1": {
+      "label": "sonra-1",
+      "at": "2026-12-28T07:51:02.784Z",
+      "node": "v24.23.0",
+      "sunucu": {
+        "panel": {
+          "ms": {
+            "medyan": 22.4,
+            "min": 19.6,
+            "max": 25,
+            "n": 20
+          },
+          "bayt": 49808,
+          "gzip": 11128,
+          "durum": 200
+        },
+        "urunler": {
+          "ms": {
+            "medyan": 15.9,
+            "min": 15.2,
+            "max": 18.7,
+            "n": 20
+          },
+          "bayt": 65344,
+          "gzip": 12542,
+          "durum": 200
+        },
+        "analiz": {
+          "ms": {
+            "medyan": 49.9,
+            "min": 47.7,
+            "max": 77.8,
+            "n": 20
+          },
+          "bayt": 89451,
+          "gzip": 13686,
+          "durum": 200
+        },
+        "yeniUrun": {
+          "ms": {
+            "medyan": 9,
+            "min": 8.4,
+            "max": 11.4,
+            "n": 20
+          },
+          "bayt": 20156,
+          "gzip": 6826,
+          "durum": 200
+        },
+        "kategoriler": {
+          "ms": {
+            "medyan": 10.4,
+            "min": 9.7,
+            "max": 11.5,
+            "n": 20
+          },
+          "bayt": 18712,
+          "gzip": 6419,
+          "durum": 200
+        },
+        "hareketler": {
+          "ms": {
+            "medyan": 60.6,
+            "min": 55.6,
+            "max": 75.8,
+            "n": 20
+          },
+          "bayt": 2207217,
+          "gzip": 687802,
+          "durum": 200
+        },
+        "hareketlerSayfa2": {
+          "ms": {
+            "medyan": 58.1,
+            "min": 54.8,
+            "max": 71.5,
+            "n": 20
+          },
+          "bayt": 2207940,
+          "gzip": 687816,
+          "durum": 200
+        },
+        "hareketlerRsc": {
+          "ms": {
+            "medyan": 37,
+            "min": 36,
+            "max": 56,
+            "n": 20
+          },
+          "bayt": 901630,
+          "gzip": 235978,
+          "durum": 200
+        },
+        "raporHareketBirUrun": {
+          "ms": {
+            "medyan": 17.5,
+            "min": 15.9,
+            "max": 27.3,
+            "n": 20
+          },
+          "bayt": 28160,
+          "gzip": 1966,
+          "durum": 200
+        },
+        "raporHareketFiltresiz": {
+          "ms": {
+            "medyan": 212.1,
+            "min": 203.8,
+            "max": 241.3,
+            "n": 20
+          },
+          "bayt": 2829311,
+          "gzip": 151438,
+          "durum": 200
+        },
+        "raporUrunler": {
+          "ms": {
+            "medyan": 38.6,
+            "min": 36.6,
+            "max": 61.7,
+            "n": 20
+          },
+          "bayt": 499153,
+          "gzip": 117246,
+          "durum": 200
+        }
+      },
+      "urunListesiSorgusu": {
+        "medyan": 11.3,
+        "min": 10.8,
+        "max": 160.3,
+        "n": 20
+      },
+      "tarayici": {
+        "load": {
+          "medyan": 148.4,
+          "min": 129.1,
+          "max": 276.7,
+          "n": 8
+        },
+        "hydrated": {
+          "medyan": 510.1,
+          "min": 487.7,
+          "max": 723.6,
+          "n": 8
+        },
+        "dom": 10574,
+        "secenek": 10014,
+        "yazma": {
+          "medyan": 5.1,
+          "min": 1.8,
+          "max": 5.5,
+          "n": 20
+        },
+        "yazmaYavas6x": {
+          "medyan": 10.3,
+          "min": 9.4,
+          "max": 11.4,
+          "n": 20
+        },
+        "filtreleme": {
+          "medyan": 187.5,
+          "min": 185.5,
+          "max": 189.6,
+          "n": 6
+        },
+        "kaydetme": {
+          "medyan": 197.9,
+          "min": 194.5,
+          "max": 210,
+          "n": 6
+        }
+      }
+    },
+    "baz": {
+      "label": "baz",
+      "at": "2026-12-28T07:51:44.144Z",
+      "node": "v24.23.0",
+      "sunucu": {
+        "panel": {
+          "ms": {
+            "medyan": 21.7,
+            "min": 19.4,
+            "max": 26.1,
+            "n": 20
+          },
+          "bayt": 50035,
+          "gzip": 11208,
+          "durum": 200
+        },
+        "urunler": {
+          "ms": {
+            "medyan": 16.2,
+            "min": 15.4,
+            "max": 19.1,
+            "n": 20
+          },
+          "bayt": 65567,
+          "gzip": 12626,
+          "durum": 200
+        },
+        "analiz": {
+          "ms": {
+            "medyan": 51.2,
+            "min": 48.6,
+            "max": 76.3,
+            "n": 20
+          },
+          "bayt": 89674,
+          "gzip": 13770,
+          "durum": 200
+        },
+        "yeniUrun": {
+          "ms": {
+            "medyan": 9.4,
+            "min": 8.8,
+            "max": 11.9,
+            "n": 20
+          },
+          "bayt": 20379,
+          "gzip": 6909,
+          "durum": 200
+        },
+        "kategoriler": {
+          "ms": {
+            "medyan": 10.9,
+            "min": 9.8,
+            "max": 15.4,
+            "n": 20
+          },
+          "bayt": 18935,
+          "gzip": 6501,
+          "durum": 200
+        },
+        "hareketler": {
+          "ms": {
+            "medyan": 105.8,
+            "min": 96.3,
+            "max": 123.8,
+            "n": 20
+          },
+          "bayt": 4033925,
+          "gzip": 1028580,
+          "durum": 200
+        },
+        "hareketlerSayfa2": {
+          "ms": {
+            "medyan": 103.7,
+            "min": 95.7,
+            "max": 111.5,
+            "n": 20
+          },
+          "bayt": 4034648,
+          "gzip": 1028595,
+          "durum": 200
+        },
+        "hareketlerRsc": {
+          "ms": {
+            "medyan": 50.3,
+            "min": 47,
+            "max": 75.4,
+            "n": 20
+          },
+          "bayt": 1881618,
+          "gzip": 529059,
+          "durum": 200
+        },
+        "raporHareketBirUrun": {
+          "ms": {
+            "medyan": 28.5,
+            "min": 26.8,
+            "max": 36.1,
+            "n": 20
+          },
+          "bayt": 28160,
+          "gzip": 1961,
+          "durum": 200
+        },
+        "raporHareketFiltresiz": {
+          "ms": {
+            "medyan": 222.4,
+            "min": 215.3,
+            "max": 254.2,
+            "n": 20
+          },
+          "bayt": 2829311,
+          "gzip": 151439,
+          "durum": 200
+        },
+        "raporUrunler": {
+          "ms": {
+            "medyan": 39,
+            "min": 37.1,
+            "max": 63.9,
+            "n": 20
+          },
+          "bayt": 499153,
+          "gzip": 117246,
+          "durum": 200
+        }
+      },
+      "urunListesiSorgusu": {
+        "medyan": 11.1,
+        "min": 10.7,
+        "max": 45.7,
+        "n": 20
+      },
+      "tarayici": {
+        "load": {
+          "medyan": 375.4,
+          "min": 345.7,
+          "max": 560.2,
+          "n": 8
+        },
+        "hydrated": {
+          "medyan": 641.2,
+          "min": 589.5,
+          "max": 733.5,
+          "n": 8
+        },
+        "dom": 15568,
+        "secenek": 10014,
+        "yazma": {
+          "medyan": 9.2,
+          "min": 8.2,
+          "max": 10.1,
+          "n": 20
+        },
+        "yazmaYavas6x": {
+          "medyan": 70.9,
+          "min": 61.7,
+          "max": 86.5,
+          "n": 20
+        },
+        "filtreleme": {
+          "medyan": 289.4,
+          "min": 269.1,
+          "max": 311.1,
+          "n": 6
+        },
+        "kaydetme": {
+          "medyan": 196.9,
+          "min": 172.2,
+          "max": 290.4,
+          "n": 6
+        }
+      }
+    },
+    "sonra-2": {
+      "label": "sonra-2",
+      "at": "2026-12-28T07:52:34.451Z",
+      "node": "v24.23.0",
+      "sunucu": {
+        "panel": {
+          "ms": {
+            "medyan": 21.6,
+            "min": 19.7,
+            "max": 24.7,
+            "n": 20
+          },
+          "bayt": 49818,
+          "gzip": 11124,
+          "durum": 200
+        },
+        "urunler": {
+          "ms": {
+            "medyan": 15.9,
+            "min": 15.2,
+            "max": 18.3,
+            "n": 20
+          },
+          "bayt": 65344,
+          "gzip": 12534,
+          "durum": 200
+        },
+        "analiz": {
+          "ms": {
+            "medyan": 52.8,
+            "min": 48.1,
+            "max": 76.1,
+            "n": 20
+          },
+          "bayt": 89451,
+          "gzip": 13680,
+          "durum": 200
+        },
+        "yeniUrun": {
+          "ms": {
+            "medyan": 9.2,
+            "min": 8.3,
+            "max": 18.3,
+            "n": 20
+          },
+          "bayt": 20156,
+          "gzip": 6822,
+          "durum": 200
+        },
+        "kategoriler": {
+          "ms": {
+            "medyan": 10.4,
+            "min": 9.7,
+            "max": 15.1,
+            "n": 20
+          },
+          "bayt": 18712,
+          "gzip": 6413,
+          "durum": 200
+        },
+        "hareketler": {
+          "ms": {
+            "medyan": 59.2,
+            "min": 55.5,
+            "max": 70.4,
+            "n": 20
+          },
+          "bayt": 2207217,
+          "gzip": 687957,
+          "durum": 200
+        },
+        "hareketlerSayfa2": {
+          "ms": {
+            "medyan": 59,
+            "min": 54.5,
+            "max": 70,
+            "n": 20
+          },
+          "bayt": 2207940,
+          "gzip": 687961,
+          "durum": 200
+        },
+        "hareketlerRsc": {
+          "ms": {
+            "medyan": 38.4,
+            "min": 37.2,
+            "max": 55.2,
+            "n": 20
+          },
+          "bayt": 901630,
+          "gzip": 235909,
+          "durum": 200
+        },
+        "raporHareketBirUrun": {
+          "ms": {
+            "medyan": 17.6,
+            "min": 16.4,
+            "max": 22.2,
+            "n": 20
+          },
+          "bayt": 28160,
+          "gzip": 1954,
+          "durum": 200
+        },
+        "raporHareketFiltresiz": {
+          "ms": {
+            "medyan": 214.7,
+            "min": 205.8,
+            "max": 236.6,
+            "n": 20
+          },
+          "bayt": 2829311,
+          "gzip": 151439,
+          "durum": 200
+        },
+        "raporUrunler": {
+          "ms": {
+            "medyan": 41,
+            "min": 37.5,
+            "max": 60.7,
+            "n": 20
+          },
+          "bayt": 499153,
+          "gzip": 117246,
+          "durum": 200
+        }
+      },
+      "urunListesiSorgusu": {
+        "medyan": 11.2,
+        "min": 10.7,
+        "max": 153.4,
+        "n": 20
+      },
+      "tarayici": {
+        "load": {
+          "medyan": 146.1,
+          "min": 130.4,
+          "max": 255.7,
+          "n": 8
+        },
+        "hydrated": {
+          "medyan": 500.4,
+          "min": 493.7,
+          "max": 690.7,
+          "n": 8
+        },
+        "dom": 10574,
+        "secenek": 10014,
+        "yazma": {
+          "medyan": 5.1,
+          "min": 1.9,
+          "max": 5.5,
+          "n": 20
+        },
+        "yazmaYavas6x": {
+          "medyan": 10.5,
+          "min": 5.3,
+          "max": 12.2,
+          "n": 20
+        },
+        "filtreleme": {
+          "medyan": 183.6,
+          "min": 173.3,
+          "max": 197.9,
+          "n": 6
+        },
+        "kaydetme": {
+          "medyan": 192.1,
+          "min": 187.2,
+          "max": 233.5,
+          "n": 6
+        }
+      }
+    }
+  }
+}

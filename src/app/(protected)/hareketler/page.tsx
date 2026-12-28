@@ -20,7 +20,6 @@ export default async function MovementsPage({
   const { token } = await requireAdmin();
   const raw = await searchParams;
   const products = await listMovementProducts(token);
-  const active = products.filter((product) => !product.archived);
   const selected = readParam(raw, "urun");
   return (
     <div className="page-stack">
@@ -28,23 +27,25 @@ export default async function MovementsPage({
         title="Stok hareketleri"
         description="Stok girişi, çıkışı, açılış stoğu ve sayım düzeltmelerini kaydedin."
       />
-      {active.length === 0 ? (
+      {products.every((product) => product.archived) ? (
         <Card>
           <EmptyState
             icon="arrows"
             title="Etkin ürün yok"
             description="Stok hareketi bir ürüne kaydedilir. Yeni bir ürün ekleyin veya arşivdeki bir ürünü arşivden çıkarın."
-          />
-          <div className="form-section">
-            <Link href="/urunler" className="button button-primary self-center">
+          >
+            <Link href="/urunler" className="button button-primary">
               Ürünlere git
             </Link>
-          </div>
+          </EmptyState>
         </Card>
       ) : (
         <MovementForm
-          products={active}
-          productId={active.find((product) => product.id === selected)?.id}
+          products={products}
+          productId={
+            products.find(({ id, archived }) => id === selected && !archived)
+              ?.id
+          }
           requestId={randomUUID()}
         />
       )}

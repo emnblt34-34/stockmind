@@ -15,7 +15,7 @@ const sourceCode = Source_Code_Pro({
 
 export const metadata: Metadata = {
   title: { default: "StockMind | Kontrol paneli", template: "%s | StockMind" },
-  description: "Türkçe stok yönetimi ve analiz uygulaması önizlemesi.",
+  description: "Türkçe stok yönetimi ve analiz uygulaması.",
   robots: { index: false, follow: false },
 };
 

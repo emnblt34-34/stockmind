@@ -13,6 +13,7 @@ import {
   saveMovement,
 } from "@/app/(protected)/hareketler/actions";
 import { MovementBadge } from "@/components/movements/movement-badge";
+import { ProductOptions } from "@/components/movements/product-options";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
@@ -36,6 +37,7 @@ export function MovementForm({
   productId: initialProduct = "",
   requestId,
 }: {
+  /** All of them, shared with the filter below; archived ones are not offered. */
   products: MovementProduct[];
   productId?: string;
   requestId: string;
@@ -73,7 +75,9 @@ export function MovementForm({
       form.current?.querySelector<HTMLElement>("[aria-invalid]")?.focus();
   }, [state]);
 
-  const product = products.find((item) => item.id === productId);
+  const product = products.find(
+    (item) => item.id === productId && !item.archived,
+  );
   const amount = parseWholeNumber(quantity, 1);
   const issue = type !== "" && movementSigns[type] < 0;
   const adjustment = isAdjustment(type);
@@ -132,11 +136,7 @@ export function MovementForm({
                   disabled={pending}
                 >
                   <option value="">Ürün seçin</option>
-                  {products.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.name} ({item.sku})
-                    </option>
-                  ))}
+                  <ProductOptions products={products} archived={false} />
                 </select>
               )}
             </Field>
@@ -225,11 +225,6 @@ export function MovementForm({
                 />
               )}
             </Field>
-            <div className="form-actions">
-              <Button type="submit" disabled={pending}>
-                {pending ? "Kaydediliyor…" : "Hareketi kaydet"}
-              </Button>
-            </div>
           </div>
         </Card>
         <Card>
@@ -282,6 +277,12 @@ export function MovementForm({
             </p>
           </div>
         </Card>
+        {/* After the preview, so that a narrow screen shows the effect first. */}
+        <div className="form-actions">
+          <Button type="submit" disabled={pending}>
+            {pending ? "Kaydediliyor…" : "Hareketi kaydet"}
+          </Button>
+        </div>
       </div>
     </form>
   );

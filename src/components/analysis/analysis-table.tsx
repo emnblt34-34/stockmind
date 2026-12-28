@@ -110,7 +110,7 @@ export function AnalysisTable({
                           "#hareket-gecmisi",
                         )}
                         prefetch={false}
-                        className="text-link summary-link"
+                        className="text-link"
                         aria-label={`${label}: sayılan çıkışları göster`}
                       >
                         Sayılan çıkışlar
@@ -119,7 +119,7 @@ export function AnalysisTable({
                         <Link
                           href={`/urunler/${product.id}`}
                           prefetch={false}
-                          className="text-link summary-link"
+                          className="text-link"
                           aria-label={`${label}: tedarik ve güvenlik günlerini gir`}
                         >
                           Günleri gir

@@ -867,7 +867,7 @@ try {
           assert.ok(box.x >= 0 && box.x + box.width <= width, `tip ${width}`);
         }
         const heights = await page
-          .locator(".period-choice a, .summary-link, .chart-details summary")
+          .locator(".period-choice a, .text-link, .chart-details summary")
           .evaluateAll((all) => all.map((item) => item.offsetHeight));
         assert.ok(Math.min(...heights) >= 43, `${width}: ${heights}`);
       }

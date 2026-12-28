@@ -76,7 +76,7 @@ export function SummaryCards({ data }: { data: Dashboard }) {
             <Link
               href={listHref("/urunler", { stok: "kritik" }, "#urun-listesi")}
               prefetch={false}
-              className="text-link summary-link"
+              className="text-link"
             >
               Kritik ürünleri göster
             </Link>

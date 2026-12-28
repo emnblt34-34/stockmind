@@ -11,13 +11,13 @@ Tek işletme, tek depo, tek izinli yönetici; adet bazlı stok. Temel gezinme Ko
 | Kullanım | Seçilen değer |
 |---|---|
 | Sayfa / yüzey | `#F6F8FA` / `#FFFFFF` |
-| Ana / ikincil metin | `#0F172A` / `#64748B` |
+| Ana / ikincil metin | `#0F172A` / `#5B6B82` (D14; önceki `#64748B`) |
 | Ana eylem | `#047857`, beyaz metin; parlak `#059669` grafik vurgusunda |
 | Başarı | `#003825` metin / `#E7F4EA` zemin |
 | Hata | `#93000B` metin / `#FFEDEA` zemin; `#DC2626` vurgu |
 | Uyarı | `#6E3900` metin / `#FFEDE3` zemin; yazı ve ikonla |
 | Bilgi / odak | `#2563EB`; 2 px görünür odak çizgisi, 2 px boşluk |
-| Ayırıcı / alan sınırı | Dekoratif `#E2E8F0`; kontrol sınırı `#64748B` |
+| Ayırıcı / alan sınırı | Dekoratif `#E2E8F0`; kontrol sınırı `#5B6B82` |
 | Yazı | Inter; SKU için Source Code Pro; sayılar `tabular-nums` |
 | Başlık / gövde | Ana başlık 28–32 px, bölüm 18–20 px; gövde 14–16 px, ikincil etiket 12–13 px |
 | Aralık | 4, 8, 16, 24, 32, 48 px; 8 px ana düzen |
@@ -25,7 +25,7 @@ Tek işletme, tek depo, tek izinli yönetici; adet bazlı stok. Temel gezinme Ko
 | Kontrol alanı | En az 44 px yükseklik; ikon eylemlerinde erişilebilir ad |
 | Hareket | Ağır animasyon yok; azaltılmış hareket tercihi gözetilir |
 
-Beyaz/ana buton kontrastı 5,48; ana metin/beyaz 17,85; ikincil metin/beyaz 4,76; başarı 11,63; hata 8,26; uyarı 8,22 olarak sayısal hesaplandı. Bu sınırlı kontrol bütün ekranlara erişilebilirlik sertifikası vermez. Uygulamada fontlar ve stiller proje araçlarıyla düzenlenecek; dışa aktarımdaki Tailwind CDN'i üretim bağımlılığı olarak kopyalanmayacak, C paket sürümleri değiştirilmeyecek.
+Beyaz/ana buton kontrastı 5,48; ana metin/beyaz 17,85; ikincil metin/beyaz 5,43 (sayfa zemininde 5,10); başarı 11,63; hata 8,26; uyarı 8,22 olarak sayısal hesaplandı. Bu sınırlı kontrol bütün ekranlara erişilebilirlik sertifikası vermez. Uygulamada fontlar ve stiller proje araçlarıyla düzenlenecek; dışa aktarımdaki Tailwind CDN'i üretim bağımlılığı olarak kopyalanmayacak, C paket sürümleri değiştirilmeyecek.
 
 ## Bileşen ve içerik kuralları
 

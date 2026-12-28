@@ -4,7 +4,6 @@ import Link from "next/link";
 import { type KeyboardEvent, type ReactNode, useEffect, useRef } from "react";
 import { LogoutForm } from "@/components/auth/logout-form";
 import { Navigation } from "@/components/layout/navigation";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 
@@ -84,17 +83,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Icon name="menu" />
           </button>
           <span className="topbar-title">Stok yönetimi ve analiz</span>
-          <Badge>Önizleme</Badge>
           <LogoutForm />
         </header>
         <main id="ana-icerik" tabIndex={-1} className="main-content">
-          <div className="preview-notice">
-            <Icon name="info" />
-            <p>
-              StockMind önizlemesi. Kontrol paneli, ürünler, stok hareketleri,
-              analiz ve CSV raporu kullanıma açık.
-            </p>
-          </div>
           {children}
         </main>
         <footer className="workspace-footer">

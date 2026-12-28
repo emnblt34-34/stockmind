@@ -9,7 +9,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 | A | [Proje dosyası, künye ve GitHub](asamalar/A.md) | Hazırlık; faz değil | TAMAMLANDI |
 | B | [Proje makalesi ve kapsam](asamalar/B.md) | Hazırlık; faz değil | TAMAMLANDI (belge); öğrenci anlatımı bekliyor |
 | C | [Yol haritası, sürümler ve AI kuralları](asamalar/C.md) | Hazırlık; faz değil | TAMAMLANDI |
-| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | DEVAM_EDIYOR; Faz 1–13 TAMAMLANDI, Faz 14–15 PLANLANDI |
+| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | DEVAM_EDIYOR; Faz 1–14 TAMAMLANDI, Faz 15 PLANLANDI |
 | E | [Üretim ortamına hazırlık](asamalar/E.md) | D sonrasında; faz değil | PLANLANDI |
 | F | [Canlı yayın ve final teslim](asamalar/F.md) | E sonrasında; faz değil | PLANLANDI |
 
@@ -30,7 +30,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 | 11 | [Kontrol paneli ve grafikler](roadmap/faz-11.md) | D | TAMAMLANDI — yerel T14 ve T15 (panel) |
 | 12 | [Açıklanabilir stok önerileri](roadmap/faz-12.md) | D | TAMAMLANDI — yerel T16–T19, T26–T27 ve T15 (analiz) |
 | 13 | [CSV raporu](roadmap/faz-13.md) | D | TAMAMLANDI — yerel T13 |
-| 14 | [Kullanılabilirlik ve performans iyileştirmeleri](roadmap/faz-14.md) | D | PLANLANDI |
+| 14 | [Kullanılabilirlik ve performans iyileştirmeleri](roadmap/faz-14.md) | D | TAMAMLANDI — yerel T21 |
 | 15 | [Yerel bütünleşik test ve uç durum kontrolü](roadmap/faz-15.md) | D | PLANLANDI |
 
 ## Çalışma sırası
@@ -67,6 +67,8 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 28 Aralık 2026 Faz 12 yerelde tamamlandı. Analiz sayfası: son 30 tamamlanmış günün çıkış ortalaması, yaklaşık yeterlilik ve gerekçeli sipariş önerisi; veri yetersizse sayı gösterilmez. Analiz için 20, önceki fazların tekrarı için 159 kontrol geçti. [Faz 12 devri](docs/devir/faz-12.md).
 
 28 Aralık 2026 Faz 13 yerelde tamamlandı. Ürün, hareket ve analiz listeleri, uygulanan filtrenin bütün sonucuyla CSV olarak iner; 50.000 satırı aşan sonuç kesilmez, reddedilir. Rapor için 20, önceki fazların tekrarı için 179 kontrol geçti. [Faz 13 devri](docs/devir/faz-13.md).
+
+28 Aralık 2026 Faz 14 yerelde tamamlandı. Bütün ekranlar beş genişlikte incelendi; hata ekranı, kontrast, dar ekran ve klavye sorunları düzeltildi, 5.000 ürünlük hareket sayfası hızlandırıldı. T21 için 16, önceki fazların tekrarı için 199 kontrol geçti. [Faz 14 devri](docs/devir/faz-14.md).
 
 ### Fazlar arası geçiş
 

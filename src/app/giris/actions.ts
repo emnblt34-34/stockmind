@@ -9,7 +9,8 @@ import { AccessDenied, withAdminTransaction } from "@/lib/db/admin-transaction";
 import { pools } from "@/lib/db/pools";
 import { localConfig } from "@/lib/local/config";
 
-export type AuthFormState = { message: string };
+/** `email` refills the form, which React empties after every answer. */
+export type AuthFormState = { message: string; email?: string };
 
 async function authRequest(path: string, body: object) {
   const incoming = await headers();
@@ -45,6 +46,10 @@ export async function signIn(
 ): Promise<AuthFormState> {
   const email = form.get("email");
   const password = form.get("password");
+  const fail = (message: string): AuthFormState => ({
+    message,
+    email: typeof email === "string" ? email.slice(0, 254) : "",
+  });
   if (
     typeof email !== "string" ||
     typeof password !== "string" ||
@@ -53,7 +58,7 @@ export async function signIn(
     password.length === 0 ||
     password.length > 128
   ) {
-    return { message: "Geçerli bir e-posta adresi ve şifre girin." };
+    return fail("Geçerli bir e-posta adresi ve şifre girin.");
   }
   try {
     const response = await authRequest("sign-in/email", {
@@ -61,14 +66,13 @@ export async function signIn(
       password,
     });
     if (!response.ok)
-      return {
-        message:
-          response.status === 429
-            ? "Çok fazla giriş denemesi yapıldı. Bir süre bekleyip tekrar deneyin."
-            : response.status >= 500
-              ? "Giriş hizmetine ulaşılamadı. Lütfen tekrar deneyin."
-              : "Giriş yapılamadı. E-posta adresinizi ve şifrenizi kontrol edip tekrar deneyin.",
-      };
+      return fail(
+        response.status === 429
+          ? "Çok fazla giriş denemesi yapıldı. Bir süre bekleyip tekrar deneyin."
+          : response.status >= 500
+            ? "Giriş hizmetine ulaşılamadı. Lütfen tekrar deneyin."
+            : "Giriş yapılamadı. E-posta adresinizi ve şifrenizi kontrol edip tekrar deneyin.",
+      );
     const session = (await response.json()) as { token: string };
     try {
       await withAdminTransaction(session.token, async () => undefined);
@@ -79,15 +83,14 @@ export async function signIn(
         [session.token],
       );
       if (error instanceof AccessDenied)
-        return {
-          message:
-            "Erişim reddedildi. Bu panele yalnızca izinli işletme yöneticisi erişebilir.",
-        };
+        return fail(
+          "Erişim reddedildi. Bu panele yalnızca izinli işletme yöneticisi erişebilir.",
+        );
       throw error;
     }
     await applyCookies(response);
   } catch {
-    return { message: "Giriş hizmetine ulaşılamadı. Lütfen tekrar deneyin." };
+    return fail("Giriş hizmetine ulaşılamadı. Lütfen tekrar deneyin.");
   }
   revalidatePath("/", "layout");
   redirect("/");
