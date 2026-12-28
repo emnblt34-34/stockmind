@@ -5,10 +5,10 @@ export function Badge({
   tone = "success",
 }: {
   children: ReactNode;
-  tone?: "success" | "neutral";
+  tone?: "success" | "neutral" | "info";
 }) {
   return (
-    <span className={tone === "neutral" ? "badge badge-neutral" : "badge"}>
+    <span className={tone === "success" ? "badge" : `badge badge-${tone}`}>
       {children}
     </span>
   );

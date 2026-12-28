@@ -7,9 +7,12 @@ import { requireAdmin } from "@/lib/auth/access";
 import { AccessDenied } from "@/lib/db/admin-transaction";
 import { recordMovement } from "@/lib/movements/data";
 import {
+  adet,
   type MovementErrors,
+  movementSigns,
   movementTypes,
   parseMovement,
+  signedAdet,
   UNKNOWN_RESULT,
 } from "@/lib/movements/input";
 import { isUuid } from "@/lib/products/input";
@@ -23,7 +26,6 @@ export type MovementState = {
   requestId: string;
 };
 
-const adet = (value: number) => `${value.toLocaleString("tr-TR")} adet`;
 const REFUSED = "Hareket kaydedilmedi. İşaretli alanları düzeltin.";
 
 // Database refusals that the person can act on, by constraint name.
@@ -84,13 +86,16 @@ export async function saveMovement(
       ok: true,
       message: saved.replayed
         ? `Bu işlem daha önce kaydedilmişti; ikinci kez eklenmedi. ${subject} güncel stoğu ${adet(saved.stock)}.`
-        : `${movementTypes[movement.type]} kaydedildi: ${subject}, +${adet(movement.quantity)}. Önceki stok ${adet(saved.stock - movement.quantity)}, yeni stok ${adet(saved.stock)}.`,
+        : `${movementTypes[movement.type]} kaydedildi: ${subject}, ${signedAdet(movement.type, movement.quantity)}. Önceki stok ${adet(saved.stock - movementSigns[movement.type] * movement.quantity)}, yeni stok ${adet(saved.stock)}.`,
       errors: {},
       requestId: randomUUID(),
     };
   } catch (error) {
     if (error instanceof AccessDenied) redirect("/giris?durum=yetki");
-    const { constraint = "" } = error as { constraint?: string };
+    const { constraint = "", detail } = error as {
+      constraint?: string;
+      detail?: string;
+    };
     if (constraint === "stock_movements_request_key") {
       revalidatePath("/", "layout");
       // The earlier content is stored, so this id is settled.
@@ -100,6 +105,20 @@ export async function saveMovement(
         ),
         requestId: randomUUID(),
       };
+    }
+    if (constraint === "stock_movements_stock_sufficient") {
+      // Also refreshes the stock shown in the form. `detail` is the locked stock.
+      revalidatePath("/", "layout");
+      const current = Number(detail);
+      return fail(
+        `Yetersiz stok. Çıkış kaydedilmedi; mevcut stok ${adet(current)}.`,
+        {
+          quantity:
+            current > 0
+              ? `Mevcut stok ${adet(current)} olduğundan ${adet(movement.quantity)} çıkış yapılamaz. En fazla ${adet(current)} yazın.`
+              : "Bu ürünün stoğu 0 adet; çıkış yapılamaz. Önce stok girişi kaydedin.",
+        },
+      );
     }
     if (Object.hasOwn(refusals, constraint)) {
       revalidatePath("/", "layout");

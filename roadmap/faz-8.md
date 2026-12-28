@@ -1,7 +1,7 @@
 # Faz 8 - Stok çıkışı ve eş zamanlılık
 
 - Resmî değerlendirme: D
-- Teknik durum: PLANLANDI
+- Teknik durum: TAMAMLANDI — gerçek yerel kapsam ([devir](../docs/devir/faz-8.md))
 - Danışman değerlendirmesi: INCELENMEDI
 
 ## Hedef
@@ -19,22 +19,22 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 
 ## Yapılacaklar
 
-- [ ] D'nin 7. fazındaki atomik işlem modülünü normal çıkış için genişlet; ikinci bir bakiye yöntemi oluşturma.
-- [ ] Miktar/yeterli stok kontrolü, hareket kaydı ve bakiye düşüşünü aynı DB işlemi içinde yap.
-- [ ] Eş zamanlı çıkışlarda uygun kilit veya atomik koşullu güncellemeyle negatif stok oluşmasını engelle.
-- [ ] Tekrar istek ve aynı işlem kimliği/farklı içerik kurallarını çıkış için de uygula.
-- [ ] Yetki, arşivli ürün, geçersiz miktar ve doğrudan bakiye değiştirme yollarını kontrol et.
-- [ ] Formda işlem türünü ve sonuç bakiyesini açık göster.
+- [x] D'nin 7. fazındaki atomik işlem modülünü normal çıkış için genişlet; ikinci bir bakiye yöntemi oluşturma.
+- [x] Miktar/yeterli stok kontrolü, hareket kaydı ve bakiye düşüşünü aynı DB işlemi içinde yap.
+- [x] Eş zamanlı çıkışlarda uygun kilit veya atomik koşullu güncellemeyle negatif stok oluşmasını engelle.
+- [x] Tekrar istek ve aynı işlem kimliği/farklı içerik kurallarını çıkış için de uygula.
+- [x] Yetki, arşivli ürün, geçersiz miktar ve doğrudan bakiye değiştirme yollarını kontrol et.
+- [x] Formda işlem türünü ve sonuç bakiyesini açık göster.
 
 ## Kabul ölçütleri
 
-- [ ] 0 + 20 giriş - 7 çıkış = 13 stok ve iki hareket.
-- [ ] Stok 5 iken 8 çıkış reddedilir; bakiye ve geçmiş değişmez.
-- [ ] Stok 5 iken eş zamanlı iki adet 4 çıkıştan yalnız biri başarılı olur; sonuç 1 olur.
-- [ ] Eş zamanlılık iki ayrı gerçek DB isteğiyle doğrulanıyor; seri/mocked çağrı bu kanıtın yerine geçmiyor.
-- [ ] Aynı işlem kimliği iki kez gönderildiğinde stok bir kez değişir.
-- [ ] Aynı kimlik farklı içerikle gönderildiğinde ikinci işlem reddedilir ve ilk işlem sonucu korunur (T09).
-- [ ] 0/negatif/ondalıklı miktar ve arşivli ürüne hareket reddedilir.
+- [x] 0 + 20 giriş - 7 çıkış = 13 stok ve iki hareket.
+- [x] Stok 5 iken 8 çıkış reddedilir; bakiye ve geçmiş değişmez.
+- [x] Stok 5 iken eş zamanlı iki adet 4 çıkıştan yalnız biri başarılı olur; sonuç 1 olur.
+- [x] Eş zamanlılık iki ayrı gerçek DB isteğiyle doğrulanıyor; seri/mocked çağrı bu kanıtın yerine geçmiyor.
+- [x] Aynı işlem kimliği iki kez gönderildiğinde stok bir kez değişir.
+- [x] Aynı kimlik farklı içerikle gönderildiğinde ikinci işlem reddedilir ve ilk işlem sonucu korunur (T09).
+- [x] 0/negatif/ondalıklı miktar ve arşivli ürüne hareket reddedilir.
 
 ## Dört kalite odağı
 

@@ -12,20 +12,23 @@ import {
   type MovementState,
   saveMovement,
 } from "@/app/(protected)/hareketler/actions";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
+import { Icon } from "@/components/ui/icon";
 import { Notice } from "@/components/ui/notice";
 import type { MovementProduct } from "@/lib/movements/data";
 import {
+  adet,
   type MovementType,
+  movementSigns,
   movementTypes,
   REASON_MAX,
+  signedAdet,
   UNKNOWN_RESULT,
 } from "@/lib/movements/input";
 import { parseWholeNumber } from "@/lib/validation/whole-number";
-
-const adet = (value: number) => `${value.toLocaleString("tr-TR")} adet`;
 
 export function MovementForm({
   products,
@@ -71,6 +74,13 @@ export function MovementForm({
 
   const product = products.find((item) => item.id === productId);
   const amount = parseWholeNumber(quantity, 1);
+  const issue = type !== "" && movementSigns[type] < 0;
+  const estimate =
+    product && type && amount.ok
+      ? product.currentStock + movementSigns[type] * amount.value
+      : undefined;
+  // Only a preview: the server decides with the stock at the moment of saving.
+  const short = estimate !== undefined && estimate < 0;
 
   return (
     <form
@@ -186,7 +196,7 @@ export function MovementForm({
             <Field
               id="hareket-aciklama"
               label="Açıklama (isteğe bağlı)"
-              help={`Örnek: Tedarikçi teslimatı. En fazla ${REASON_MAX} karakter.`}
+              help={`Örnek: ${issue ? "Mağazaya sevk" : "Tedarikçi teslimatı"}. En fazla ${REASON_MAX} karakter.`}
               error={errors.reason}
             >
               {(control) => (
@@ -211,6 +221,11 @@ export function MovementForm({
         <Card>
           <div className="section-heading">
             <h2>İşlem önizlemesi</h2>
+            {type && (
+              <Badge tone={issue ? "info" : "success"}>
+                {movementTypes[type]}
+              </Badge>
+            )}
           </div>
           <div className="form-section">
             <dl className="summary-list">
@@ -219,18 +234,38 @@ export function MovementForm({
                 <dd>{product ? adet(product.currentStock) : "—"}</dd>
               </div>
               <div>
-                <dt>Eklenecek miktar</dt>
-                <dd>{amount.ok ? `+${adet(amount.value)}` : "—"}</dd>
+                <dt>
+                  {type
+                    ? issue
+                      ? "Çıkarılacak miktar"
+                      : "Eklenecek miktar"
+                    : "Miktar"}
+                </dt>
+                <dd className={issue ? "stock-out" : "stock-in"}>
+                  {type && amount.ok ? signedAdet(type, amount.value) : "—"}
+                </dd>
               </div>
               <div className="summary-total">
                 <dt>Tahmini yeni stok</dt>
-                <dd>
-                  {product && amount.ok
-                    ? adet(product.currentStock + amount.value)
-                    : "—"}
+                <dd className={short ? "stock-short" : undefined}>
+                  {short
+                    ? "Yetersiz stok"
+                    : estimate === undefined
+                      ? "—"
+                      : adet(estimate)}
                 </dd>
               </div>
             </dl>
+            {short && product && (
+              <p className="field-error">
+                <Icon name="info" />
+                <span>
+                  {product.currentStock > 0
+                    ? `Bu üründen en fazla ${adet(product.currentStock)} çıkış yapılabilir.`
+                    : "Bu ürünün stoğu 0 adet; çıkış yapılamaz."}
+                </span>
+              </p>
+            )}
             <p className="muted">
               Kesin sonuç kayıt anındaki stokla hesaplanır ve kayıttan sonra
               gösterilir.

@@ -9,7 +9,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 | A | [Proje dosyası, künye ve GitHub](asamalar/A.md) | Hazırlık; faz değil | TAMAMLANDI |
 | B | [Proje makalesi ve kapsam](asamalar/B.md) | Hazırlık; faz değil | TAMAMLANDI (belge); öğrenci anlatımı bekliyor |
 | C | [Yol haritası, sürümler ve AI kuralları](asamalar/C.md) | Hazırlık; faz değil | TAMAMLANDI |
-| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | DEVAM_EDIYOR; Faz 1–7 TAMAMLANDI, Faz 8–15 PLANLANDI |
+| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | DEVAM_EDIYOR; Faz 1–8 TAMAMLANDI, Faz 9–15 PLANLANDI |
 | E | [Üretim ortamına hazırlık](asamalar/E.md) | D sonrasında; faz değil | PLANLANDI |
 | F | [Canlı yayın ve final teslim](asamalar/F.md) | E sonrasında; faz değil | PLANLANDI |
 
@@ -24,7 +24,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 | 5 | [Kategori yönetimi](roadmap/faz-5.md) | D | TAMAMLANDI — yerel T24 |
 | 6 | [Ürün yönetimi](roadmap/faz-6.md) | D | TAMAMLANDI — yerel T03 ve ürün T04 |
 | 7 | [Açılış stoğu ve stok girişi](roadmap/faz-7.md) | D | TAMAMLANDI — yerel T08–T11 (açılış ve giriş) |
-| 8 | [Stok çıkışı ve eş zamanlılık](roadmap/faz-8.md) | D | PLANLANDI |
+| 8 | [Stok çıkışı ve eş zamanlılık](roadmap/faz-8.md) | D | TAMAMLANDI — yerel T05–T07 ve T08–T11 (çıkış) |
 | 9 | [Hareket geçmişi ve gerekçeli düzeltme](roadmap/faz-9.md) | D | PLANLANDI |
 | 10 | [Arama, filtreleme ve sayfalama](roadmap/faz-10.md) | D | PLANLANDI |
 | 11 | [Kontrol paneli ve grafikler](roadmap/faz-11.md) | D | PLANLANDI |
@@ -55,6 +55,8 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 28 Aralık 2026 Faz 6 yerelde tamamlandı. Ürün listeleme, ekleme, düzenleme ve arşivleme; stok formdan değiştirilemez. Ürün için 24, T24 tekrarı için 18, T01–T02 tekrarı için 25 kontrol geçti. [Faz 6 devri](docs/devir/faz-6.md).
 
 28 Aralık 2026 Faz 7 yerelde tamamlandı. Açılış stoğu ve stok girişi; hareket ile bakiye tek veritabanı işleminde yazılır. Hareket için 28, önceki fazların tekrarı için 67 kontrol geçti. [Faz 7 devri](docs/devir/faz-7.md).
+
+28 Aralık 2026 Faz 8 yerelde tamamlandı. Stok çıkışı aynı atomik işleve eklendi; eş zamanlı iki çıkışta stok eksiye düşmedi. Hareket için 42, önceki fazların tekrarı için 67 kontrol geçti. [Faz 8 devri](docs/devir/faz-8.md).
 
 ### Fazlar arası geçiş
 

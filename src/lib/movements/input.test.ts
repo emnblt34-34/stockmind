@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseMovement } from "./input";
+import { parseMovement, signedAdet } from "./input";
 
 const valid = {
   productId: "3f0c2a52-7f0e-4a53-9a39-0d6a1f4f7c11",
@@ -42,7 +42,7 @@ describe("parseMovement", () => {
       },
     });
   });
-  it.each(["out", "adjustment_in", "adjustment_out", "toString", "IN", null])(
+  it.each(["adjustment_in", "adjustment_out", "toString", "IN", null])(
     "keeps type %j closed",
     (type) => {
       const result = parseMovement({ ...valid, type });
@@ -52,6 +52,20 @@ describe("parseMovement", () => {
       });
     },
   );
+  it("accepts an issue with a positive quantity only", () => {
+    const issue = { ...valid, type: "out" };
+    expect(parseMovement({ ...issue, quantity: "7" })).toMatchObject({
+      ok: true,
+      movement: { type: "out", quantity: 7 },
+    });
+    for (const quantity of ["0", "-7", "1,5"])
+      expect(parseMovement({ ...issue, quantity }).ok).toBe(false);
+  });
+  it("shows the direction as text", () => {
+    expect(signedAdet("in", 1200)).toBe("+1.200 adet");
+    expect(signedAdet("opening", 5)).toBe("+5 adet");
+    expect(signedAdet("out", 7)).toBe("−7 adet");
+  });
   it("counts characters, not UTF-16 units", () => {
     expect(parseMovement({ ...valid, reason: "📦".repeat(1000) }).ok).toBe(
       true,

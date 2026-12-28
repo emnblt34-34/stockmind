@@ -1,0 +1,112 @@
+{
+  "checkedAt": "2026-12-28T05:47:36.302Z",
+  "scope": "local production build and real PostgreSQL, separate Test cluster",
+  "node": "v24.23.0",
+  "browser": "159.0.4402.78",
+  "database": "PostgreSQL 17.12 / loopback:54330",
+  "checks": [
+    {
+      "name": "empty separate Test database",
+      "result": "PASS"
+    },
+    {
+      "name": "anonymous visits go to login",
+      "result": "PASS"
+    },
+    {
+      "name": "empty list, and a category is required first",
+      "result": "PASS"
+    },
+    {
+      "name": "create normalizes, persists and starts at zero",
+      "result": "PASS"
+    },
+    {
+      "name": "T04 every empty field is explained beside it",
+      "result": "PASS"
+    },
+    {
+      "name": "T04 invalid numbers and names are rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "T03 same SKU in another form is refused",
+      "result": "PASS"
+    },
+    {
+      "name": "category deleted while the form is open",
+      "result": "PASS"
+    },
+    {
+      "name": "edit saves changes and refuses another SKU",
+      "result": "PASS"
+    },
+    {
+      "name": "stock is not a form field and extra data is ignored",
+      "result": "PASS"
+    },
+    {
+      "name": "archive keeps stock and history, blocks movements",
+      "result": "PASS"
+    },
+    {
+      "name": "archived SKU stays reserved",
+      "result": "PASS"
+    },
+    {
+      "name": "restore reactivates; repeated archive keeps its time",
+      "result": "PASS"
+    },
+    {
+      "name": "movement waits for a simultaneous archive, then fails",
+      "result": "PASS"
+    },
+    {
+      "name": "direct create requests need a permitted session",
+      "result": "PASS"
+    },
+    {
+      "name": "archive and edit stop when permission is removed",
+      "result": "PASS"
+    },
+    {
+      "name": "PostgreSQL enforces product roles and rules",
+      "result": "PASS"
+    },
+    {
+      "name": "two simultaneous equal SKUs create one product",
+      "result": "PASS"
+    },
+    {
+      "name": "unknown or malformed product address",
+      "result": "PASS"
+    },
+    {
+      "name": "loading state and locked form while saving",
+      "result": "PASS"
+    },
+    {
+      "name": "read failure shows an error and recovers",
+      "result": "PASS"
+    },
+    {
+      "name": "keyboard-only create",
+      "result": "PASS"
+    },
+    {
+      "name": "layout at four widths, including longest names",
+      "result": "PASS"
+    },
+    {
+      "name": "no browser exceptions or external requests",
+      "result": "PASS"
+    }
+  ],
+  "failure": null,
+  "notRun": [
+    "Stock movement screens (D7-D9); movements here are DB fixtures",
+    "Supabase/remote DB",
+    "screen readers",
+    "browsers besides Edge"
+  ]
+}

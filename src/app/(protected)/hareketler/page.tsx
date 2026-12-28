@@ -23,7 +23,7 @@ export default async function MovementsPage({
     <div className="page-stack">
       <PageHeading
         title="Stok hareketleri"
-        description="Açılış stoğunu ve stok girişlerini kaydedin. Stok çıkışı ve hareket geçmişi henüz açık değil."
+        description="Açılış stoğunu, stok girişlerini ve çıkışlarını kaydedin. Düzeltme ve hareket geçmişi henüz açık değil."
       />
       {products.length === 0 ? (
         <Card>

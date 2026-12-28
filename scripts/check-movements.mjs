@@ -6,13 +6,13 @@ import { Pool } from "pg";
 import { localConfig, localTarget } from "../src/lib/local/config.ts";
 import { adminPool, createIdentity, provisioner } from "./lib/local-admin.mjs";
 
-// D7: opening stock and receipts (T08-T11) against real Next.js/PostgreSQL in
-// the separate Test cluster. Credentials and cookies never enter evidence.
+// D7-D8: opening stock, receipts and issues (T05-T11) against real
+// Next.js/PostgreSQL in the separate Test cluster. Credentials and cookies never enter evidence.
 assert.equal(localTarget().name, "test", "Run through scripts/local-test.ps1.");
 const config = localConfig();
 const admin = await adminPool();
 const app = new Pool({ ...config.database, ...config.app, max: 10 });
-const output = "test-results/faz-7";
+const output = "test-results/faz-8";
 await mkdir(output, { recursive: true });
 const url = `${config.origin}/hareketler`;
 const MAX = 2147483647;
@@ -76,6 +76,37 @@ const record = (token, request, product, type, quantity, reason = null) =>
     quantity,
     reason,
   ]);
+// Waits until `count` other connections are blocked on a lock at the same time.
+async function waitForBlocked(count) {
+  const deadline = Date.now() + 4000;
+  for (;;) {
+    const { rows } = await admin.query(
+      "select count(distinct pid)::integer as count from pg_locks where not granted",
+    );
+    if (rows[0].count === count) return;
+    assert.ok(Date.now() < deadline, `${rows[0].count} of ${count} waiting.`);
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  }
+}
+// Holds the product row, starts `run`, and lets go once `count` requests wait.
+async function whileLocked(product, count, run) {
+  const lock = await admin.connect();
+  try {
+    await lock.query("begin");
+    await lock.query("select 1 from public.products where id = $1 for update", [
+      product,
+    ]);
+    const outcome = run();
+    // Handled here too, so a failed wait does not leave a loose rejection.
+    outcome.catch(() => {});
+    await waitForBlocked(count);
+    await lock.query("commit");
+    return await outcome;
+  } finally {
+    await lock.query("rollback");
+    lock.release();
+  }
+}
 async function addProduct(sku, name) {
   const { rows } = await admin.query(
     `insert into public.products(category_id, sku, name, minimum_stock)
@@ -199,6 +230,7 @@ try {
     await expect(field.type.locator("option")).toHaveText([
       "Tür seçin",
       "Stok girişi",
+      "Stok çıkışı",
       "Açılış stoğu",
     ]);
     await save.click();
@@ -219,7 +251,12 @@ try {
       ["1e3", "tam sayı"],
       ["2147483648", "2.147.483.647"],
     ]) {
-      await fill({ quantity });
+      // An issue follows the same quantity rules as a receipt.
+      await fill({ type: "out", quantity });
+      await expect(preview("Tahmini yeni stok")).toHaveText("—");
+      await save.click();
+      await expect(problem(field.quantity)).toContainText(text);
+      await fill({ type: "in", quantity });
       await expect(preview("Tahmini yeni stok")).toHaveText("—");
       await save.click();
       await expect(problem(field.quantity)).toContainText(text);
@@ -581,6 +618,426 @@ try {
     }
   });
 
+  // D8: issues. Each check uses its own product with a known stock.
+  let serial = 0;
+  async function withStock(quantity, name = "Çıkış Ürünü") {
+    const id = await addProduct(
+      `SM-8${String(++serial).padStart(3, "0")}`,
+      name,
+    );
+    if (quantity)
+      assert.equal(
+        (await record(adminToken, randomUUID(), id, "in", quantity)).row
+          .stock_after,
+        String(quantity),
+      );
+    return id;
+  }
+  const sufficient = "stock_movements_stock_sufficient";
+  const outcomes = (results) =>
+    results.map((item) => item.constraint ?? "ok").sort();
+
+  let issued;
+  const reissue = (headers, change = (body) => body) =>
+    replay({ "content-type": issued.type, ...headers }, () =>
+      change(issued.body),
+    );
+  await check("T05 0 plus 20 minus 7 gives 13 and two movements", async () => {
+    const id = await withStock(0, "Kulaklık");
+    await page.goto(`${url}?urun=${id}`);
+    await fill({ type: "in", quantity: "20" });
+    await expect(page.locator(".section-heading .badge")).toHaveText(
+      "Stok girişi",
+    );
+    await save.click();
+    await expect(notice).toContainText("yeni stok 20 adet");
+    await fill({ type: "out", quantity: "7", reason: "Mağazaya sevk" });
+    await expect(page.locator(".section-heading .badge")).toHaveText(
+      "Stok çıkışı",
+    );
+    await expect(preview("Mevcut stok")).toHaveText("20 adet");
+    await expect(preview("Çıkarılacak miktar")).toHaveText("−7 adet");
+    await expect(preview("Tahmini yeni stok")).toHaveText("13 adet");
+    issued = { product: id, id: await requestId.inputValue() };
+    const posted = page.waitForRequest(
+      (request) => request.method() === "POST",
+    );
+    await save.click();
+    const request = await posted;
+    issued.body = request.postDataBuffer().toString("latin1");
+    // The multipart boundary belongs to this body, not to the first request.
+    issued.type = (await request.allHeaders())["content-type"];
+    await expect(notice).toContainText(
+      "Stok çıkışı kaydedildi: “Kulaklık” (SM-8001), −7 adet. Önceki stok 20 adet, yeni stok 13 adet.",
+    );
+    await expect(notice).toBeFocused();
+    await expect(preview("Mevcut stok")).toHaveText("13 adet");
+    await expectState(id, 13, 2);
+    const saved = await movements(id);
+    assert.deepEqual(
+      saved.map((item) => [item.movement_type, item.quantity, item.reason]),
+      [
+        ["in", "20", null],
+        ["out", "7", "Mağazaya sevk"],
+      ],
+    );
+    assert.equal(saved[1].request_id, issued.id);
+    assert.equal(saved[1].created_by, identities[0]);
+    await page.goto(`${config.origin}/urunler`);
+    await expect(
+      page.getByRole("row").filter({ hasText: "SM-8001" }),
+    ).toContainText("13 adet");
+  });
+  await check(
+    "T06 stock 5 minus 8 is refused and nothing changes",
+    async () => {
+      const id = await withStock(5, "HDMI Kablo");
+      const before = await movements(id);
+      await page.goto(`${url}?urun=${id}`);
+      await fill({ type: "out", quantity: "8", reason: "Mağazaya sevk" });
+      await expect(preview("Tahmini yeni stok")).toHaveText("Yetersiz stok");
+      await expect(page.getByText("en fazla 5 adet çıkış")).toBeVisible();
+      // The preview only informs; the refusal comes from the server.
+      await save.click();
+      await expect(notice).toContainText(
+        "Yetersiz stok. Çıkış kaydedilmedi; mevcut stok 5 adet.",
+      );
+      await expect(problem(field.quantity)).toContainText(
+        "Mevcut stok 5 adet olduğundan 8 adet çıkış yapılamaz.",
+      );
+      await expect(field.quantity).toBeFocused();
+      await expect(field.quantity).toHaveValue("8");
+      await expect(field.type).toHaveValue("out");
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await shot("yetersiz-1440");
+      await page.setViewportSize({ width: 1280, height: 720 });
+      for (const quantity of [6, 8, MAX])
+        assert.deepEqual(
+          await record(adminToken, randomUUID(), id, "out", quantity),
+          { code: "23514", constraint: sufficient },
+        );
+      assert.equal(await stock(id), 5);
+      assert.deepEqual(await movements(id), before);
+      // Correcting the quantity in the same form works, down to exactly 0.
+      await fill({ quantity: "5" });
+      await save.click();
+      await expect(notice).toContainText("yeni stok 0 adet");
+      await expectState(id, 0, 2);
+      await fill({ type: "out", quantity: "1" });
+      await save.click();
+      await expect(problem(field.quantity)).toContainText("stoğu 0 adet");
+      await expectState(id, 0, 2);
+    },
+  );
+  await check("T06 outdated preview does not decide", async () => {
+    const id = await withStock(5);
+    await page.goto(`${url}?urun=${id}`);
+    await fill({ type: "out", quantity: "4" });
+    await expect(preview("Tahmini yeni stok")).toHaveText("1 adet");
+    await record(adminToken, randomUUID(), id, "out", 3);
+    await save.click();
+    await expect(notice).toContainText("mevcut stok 2 adet");
+    // The refusal also refreshes the stock shown in the form.
+    await expect(preview("Mevcut stok")).toHaveText("2 adet");
+    await expect(preview("Tahmini yeni stok")).toHaveText("Yetersiz stok");
+    await expectState(id, 2, 2);
+  });
+
+  await check("T07 two real simultaneous DB requests: one wins", async () => {
+    const id = await withStock(5);
+    const requests = [randomUUID(), randomUUID()];
+    const results = await whileLocked(id, 2, () =>
+      Promise.all(
+        requests.map((request) => record(adminToken, request, id, "out", 4)),
+      ),
+    );
+    assert.deepEqual(outcomes(results), ["ok", sufficient]);
+    assert.equal(results.find((item) => item.row).row.stock_after, "1");
+    await expectState(id, 1, 2);
+    // Only the winner is stored; the loser left no record behind.
+    const winner = requests[results.findIndex((item) => item.row)];
+    assert.equal((await movements(id))[1].request_id, winner);
+    // Sending the loser again is judged anew and refused again.
+    const loser = requests.find((request) => request !== winner);
+    assert.equal(
+      (await record(adminToken, loser, id, "out", 4)).constraint,
+      sufficient,
+    );
+    await expectState(id, 1, 2);
+  });
+  await check("T07 thirty races without a prepared lock", async () => {
+    for (let round = 0; round < 30; round++) {
+      const id = await withStock(5);
+      const results = await Promise.all(
+        [1, 2].map(() => record(adminToken, randomUUID(), id, "out", 4)),
+      );
+      assert.deepEqual(outcomes(results), ["ok", sufficient]);
+      await expectState(id, 1, 2);
+    }
+  });
+  await check("T07 two open sessions in the application", async () => {
+    const id = await withStock(5, "Son Ürün");
+    const second = await browser.newContext();
+    try {
+      const other = await second.newPage();
+      other.setDefaultTimeout(8000);
+      await other.goto(url);
+      await other.getByLabel("E-posta adresi").fill(email);
+      await other.getByLabel("Şifre", { exact: true }).fill(password);
+      await other
+        .getByRole("button", { name: "Giriş yap", exact: true })
+        .click();
+      await expect(other).toHaveURL(`${config.origin}/`);
+      const { rowCount } = await admin.query(
+        'select from stockmind_auth.session where "userId" = $1',
+        [identities[0]],
+      );
+      assert.equal(rowCount, 2);
+      const windows = [page, other];
+      for (const window of windows) {
+        await window.goto(`${url}?urun=${id}`);
+        await window.getByLabel("Hareket türü").selectOption("out");
+        await window.getByLabel("Miktar (adet)").fill("4");
+      }
+      await whileLocked(id, 2, () =>
+        Promise.all(
+          windows.map((window) =>
+            window.getByRole("button", { name: "Hareketi kaydet" }).click(),
+          ),
+        ),
+      );
+      const texts = [];
+      for (const window of windows) {
+        const result = window.locator("#hareket-sonuc");
+        await expect(result).toBeVisible();
+        texts.push(await result.textContent());
+      }
+      texts.sort();
+      assert.match(texts[0], /Stok çıkışı kaydedildi.*yeni stok 1 adet/);
+      assert.match(texts[1], /Yetersiz stok.*mevcut stok 1 adet/);
+      await expectState(id, 1, 2);
+    } finally {
+      await second.close();
+    }
+  });
+  await check("ten simultaneous issues never go below zero", async () => {
+    const id = await withStock(4);
+    const results = await whileLocked(id, 10, () =>
+      Promise.all(
+        Array.from({ length: 10 }, () =>
+          record(adminToken, randomUUID(), id, "out", 1),
+        ),
+      ),
+    );
+    assert.deepEqual(
+      results
+        .filter((item) => item.row)
+        .map((item) => item.row.stock_after)
+        .sort(),
+      ["0", "1", "2", "3"],
+    );
+    assert.equal(
+      results.filter((item) => item.constraint === sufficient).length,
+      6,
+    );
+    await expectState(id, 0, 5);
+  });
+  await check("mixed receipts and issues keep a correct order", async () => {
+    const id = await withStock(100);
+    const plan = Array.from({ length: 10 }, (_, i) => ({
+      request: randomUUID(),
+      type: i % 2 ? "out" : "in",
+      quantity: i + 1,
+    }));
+    const results = await whileLocked(id, 10, () =>
+      Promise.all(
+        plan.map((item) =>
+          record(adminToken, item.request, id, item.type, item.quantity),
+        ),
+      ),
+    );
+    await expectState(id, 95, 11);
+    let running = 100;
+    for (const item of (await movements(id)).slice(1)) {
+      running += (item.movement_type === "out" ? -1 : 1) * item.quantity;
+      const index = plan.findIndex((p) => p.request === item.request_id);
+      assert.equal(running, Number(results[index].row.stock_after));
+    }
+  });
+
+  await check("T08 repeated issue lowers the stock once", async () => {
+    for (let i = 0; i < 2; i++)
+      assert.match(await reissue(asAdmin), /daha önce kaydedilmişti/);
+    await expectState(issued.product, 13, 2);
+    const id = randomUUID();
+    const answers = await Promise.all(
+      Array.from({ length: 5 }, () =>
+        reissue(asAdmin, (body) => body.replaceAll(issued.id, id)),
+      ),
+    );
+    assert.equal(
+      answers.filter((text) => /Stok çıkışı kaydedildi/.test(text)).length,
+      1,
+    );
+    assert.equal(
+      answers.filter((text) => /daha önce kaydedilmişti/.test(text)).length,
+      4,
+    );
+    await expectState(issued.product, 6, 3);
+    // A finished issue is not called "insufficient" once the stock is gone.
+    const last = await withStock(5);
+    const request = randomUUID();
+    await record(adminToken, request, last, "out", 5);
+    assert.deepEqual((await record(adminToken, request, last, "out", 5)).row, {
+      stock_after: "0",
+      replayed: true,
+    });
+    await expectState(last, 0, 2);
+  });
+  await check("T09 same id with another issue is refused", async () => {
+    const before = await movements(issued.product);
+    const changed = issued.body.replace(
+      /(name="[^"]*quantity"\r\n\r\n)7\r\n/,
+      "$12\r\n",
+    );
+    assert.notEqual(changed, issued.body);
+    assert.match(
+      await reissue(asAdmin, () => changed),
+      /farklı bilgilerle zaten kaydedilmiş/,
+    );
+    const reason = "Mağazaya sevk";
+    for (const args of [
+      [issued.product, "out", 2, reason],
+      [issued.product, "out", 999, reason],
+      [issued.product, "in", 7, reason],
+      [issued.product, "out", 7, null],
+      [mouse, "out", 7, reason],
+    ])
+      assert.deepEqual(await record(adminToken, issued.id, ...args), {
+        code: "23505",
+        constraint: "stock_movements_request_key",
+      });
+    // The first result is untouched and still answers its own content.
+    assert.deepEqual(await movements(issued.product), before);
+    assert.equal(await stock(issued.product), 6);
+    assert.deepEqual(
+      (await record(adminToken, issued.id, issued.product, "out", 7, reason))
+        .row,
+      { stock_after: "6", replayed: true },
+    );
+  });
+  await check("T09 simultaneous same id, two different issues", async () => {
+    const id = await withStock(9);
+    const request = randomUUID();
+    const results = await whileLocked(id, 2, () =>
+      Promise.all(
+        [2, 3].map((quantity) =>
+          record(adminToken, request, id, "out", quantity),
+        ),
+      ),
+    );
+    assert.deepEqual(outcomes(results), ["ok", "stock_movements_request_key"]);
+    const saved = await movements(id);
+    assert.equal(saved.length, 2);
+    assert.equal(await stock(id), 9 - Number(saved[1].quantity));
+  });
+  await check("T10 issue with bad quantity or archived product", async () => {
+    const id = await withStock(5);
+    for (const quantity of [0, -5, "1.5", "NaN", "Infinity", MAX + 1])
+      assert.equal(
+        (await record(adminToken, randomUUID(), id, "out", quantity))
+          .constraint,
+        "stock_movements_quantity_valid",
+        String(quantity),
+      );
+    await page.goto(`${url}?urun=${id}`);
+    await fill({ type: "out", quantity: "4" });
+    await setArchived(id, true);
+    await save.click();
+    await expect(problem(field.product)).toContainText("Bu ürün arşivlenmiş");
+    // Archived is the reason given even when the stock is also too low.
+    for (const quantity of [4, 50])
+      assert.deepEqual(
+        await record(adminToken, randomUUID(), id, "out", quantity),
+        { code: "23514", constraint: "stock_movements_product_active" },
+      );
+    await expectState(id, 5, 1);
+  });
+  await check("T11 issue rules cannot be bypassed", async () => {
+    const id = await withStock(5);
+    for (const sql of [
+      `update public.products set current_stock = 0 where id = '${id}'`,
+      `insert into public.stock_movements(request_id, product_id, created_by, movement_type, quantity)
+        values (gen_random_uuid(), '${id}', '${identities[0]}', 'out', 5)`,
+      "delete from public.stock_movements where movement_type = 'out'",
+    ])
+      assert.equal((await asApp(adminToken, sql)).code, "42501", sql);
+    for (const token of ["", outsiderToken])
+      assert.equal(
+        (await record(token, randomUUID(), id, "out", 1)).code,
+        "42501",
+      );
+    const request = randomUUID();
+    const fresh = (body) =>
+      body
+        .replaceAll(issued.id, request)
+        .replace(/(name="[^"]*quantity"\r\n\r\n)7\r\n/, "$12\r\n");
+    const before = await stock(issued.product);
+    await reissue({}, fresh);
+    await reissue({ cookie: outsiderCookie }, fresh);
+    await reissue({ ...asAdmin, origin: "http://evil.example" }, fresh);
+    assert.equal(await stock(issued.product), before);
+    // Positive control: the same request does work for the permitted admin.
+    assert.match(await reissue(asAdmin, fresh), /Stok çıkışı kaydedildi/);
+    assert.equal(await stock(issued.product), before - 2);
+    await expectState(id, 5, 1);
+    // The table constraint alone also refuses a negative balance.
+    await assert.rejects(
+      admin.query(
+        "update public.products set current_stock = -1 where id = $1",
+        [id],
+      ),
+      { constraint: "products_stock_valid" },
+    );
+  });
+  await check("failed or unanswered issue stays consistent", async () => {
+    const id = await withStock(9);
+    await admin.query(`create function public.stockmind_test_fail() returns trigger
+      language plpgsql as $$ begin
+        if (select current_stock from public.products where id = new.product_id) <> 5
+        then raise exception 'balance was not written before the failure'; end if;
+        raise exception using errcode = 'XX901', message = 'test failure';
+      end $$`);
+    await admin.query(`create constraint trigger stockmind_test_fail
+      after insert on public.stock_movements deferrable initially deferred
+      for each row execute function public.stockmind_test_fail()`);
+    await admin.query(
+      "grant execute on function public.stockmind_test_fail() to authenticated",
+    );
+    assert.equal(
+      (await record(adminToken, randomUUID(), id, "out", 4)).code,
+      "XX901",
+    );
+    await expectState(id, 9, 1);
+    await admin.query("drop function public.stockmind_test_fail() cascade");
+    // The issue is stored, but its answer is lost.
+    await page.goto(`${url}?urun=${id}`);
+    await fill({ type: "out", quantity: "4" });
+    await page.route("**/hareketler*", async (route) => {
+      if (route.request().method() !== "POST") return route.continue();
+      await route.fetch();
+      await route.abort("connectionreset");
+    });
+    await save.click();
+    await expect(notice).toContainText("sonucu doğrulanamadı");
+    await expectState(id, 5, 2);
+    await page.unroute("**/hareketler*");
+    await save.click();
+    await expect(notice).toContainText("ikinci kez eklenmedi");
+    await expect(notice).toContainText("güncel stoğu 5 adet");
+    await expectState(id, 5, 2);
+  });
+
   const permit = (active) =>
     admin.query(
       "update public.allowed_users set is_active = $2 where user_id = $1",
@@ -669,7 +1126,7 @@ try {
       "42501",
     );
     await permit(true);
-    for (const type of ["out", "adjustment_in", "adjustment_out", "", null])
+    for (const type of ["adjustment_in", "adjustment_out", "", null])
       assert.equal(
         (await record(adminToken, randomUUID(), mouse, type, 1, "x"))
           .constraint,
@@ -777,7 +1234,7 @@ try {
       await expectState(mouse, before[0] + 2, before[1] + 1);
     },
   );
-  await check("keyboard-only receipt", async () => {
+  await check("keyboard-only receipt and issue", async () => {
     const before = await stock(mouse);
     await page.goto(url);
     await expect(field.product).toBeVisible();
@@ -793,6 +1250,15 @@ try {
     await page.keyboard.press("Enter");
     await expect(notice).toContainText("+8 adet");
     assert.equal(await stock(mouse), before + 8);
+    await field.type.focus();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    await expect(field.type).toHaveValue("out");
+    await page.keyboard.press("Tab");
+    await page.keyboard.type("3");
+    await page.keyboard.press("Enter");
+    await expect(notice).toContainText("−3 adet");
+    assert.equal(await stock(mouse), before + 5);
   });
   await check("layout at four widths, including longest names", async () => {
     // Measure the finished page, not the streamed loading state.
@@ -811,6 +1277,11 @@ try {
       await save.click();
       await expect(notice).toContainText("+5 adet");
       await shot(`sonuc-${width}`);
+      await fill({ type: "out", quantity: "7", reason: "Mağazaya sevk" });
+      await shot(`cikis-${width}`);
+      await save.click();
+      await expect(notice).toContainText("−7 adet");
+      await shot(`cikis-sonuc-${width}`);
     }
     await admin.query(
       "update public.products set name = $1, sku = $2 where id = $3",
@@ -829,12 +1300,18 @@ try {
       await save.click();
       await expect(notice).toContainText("+1 adet");
       assert.ok(await fits(), `${width} result`);
+      await fill({ type: "out", quantity: String(MAX) });
+      await expect(preview("Tahmini yeni stok")).toHaveText("Yetersiz stok");
+      await save.click();
+      await expect(problem(field.quantity)).toContainText("çıkış yapılamaz");
+      assert.ok(await fits(), `${width} insufficient`);
     }
   });
   await check("every balance equals its movement history", async () => {
     const { rows } = await admin.query(`select p.sku
       from public.products p left join public.stock_movements m on m.product_id = p.id
-      group by p.id having p.current_stock <> coalesce(sum(m.quantity), 0)`);
+      group by p.id having p.current_stock <> coalesce(sum(
+        case when m.movement_type = 'out' then -m.quantity else m.quantity end), 0)`);
     assert.deepEqual(rows, []);
   });
   await check("no browser exceptions or external requests", async () => {
@@ -883,7 +1360,7 @@ try {
     checks,
     failure: failure ?? null,
     notRun: [
-      "Normal stock issue and its concurrency (D8), corrections and history (D9)",
+      "Corrections and movement history (D9)",
       "Supabase/remote DB",
       "screen readers",
       "browsers besides Edge",

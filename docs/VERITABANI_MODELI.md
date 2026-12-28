@@ -12,7 +12,9 @@ Bu belge [iş kurallarının](IS_KURALLARI.md) veritabanı karşılığını tan
 
 **D6 ek sonucu:** Aynı rol, yalnız etkin yönetici oturumunda ürün ekler ve bilgilerini, eşiklerini, arşiv durumunu günceller. `current_stock` yazma ve ürün silme izni yoktur. `stock_movements_product_active` tetikleyicisi arşivli ürüne hareketi reddeder. Hareket yazma hâlâ kapalıdır; [D6 devir](devir/faz-6.md).
 
-**D7 ek sonucu:** Hareket ve bakiye yalnız `record_stock_movement` işleviyle, aynı işlemde yazılır. Tablolara doğrudan yazma izni verilmedi. İşlev `SECURITY DEFINER` çalışır, izni içeride denetler ve `search_path` değeri boştur; `EXECUTE` yalnız `authenticated` rolündedir. Şimdilik yalnız `opening` ve `in` açıktır; [D7 devir](devir/faz-7.md).
+**D7 ek sonucu:** Hareket ve bakiye yalnız `record_stock_movement` işleviyle, aynı işlemde yazılır. Tablolara doğrudan yazma izni verilmedi. İşlev `SECURITY DEFINER` çalışır, izni içeride denetler ve `search_path` değeri boştur; `EXECUTE` yalnız `authenticated` rolündedir. D7'de yalnız `opening` ve `in` açıldı; [D7 devir](devir/faz-7.md).
+
+**D8 ek sonucu:** Aynı işlev `out` türünü de kaydeder. Stok, ürün satırı kilitliyken karşılaştırılır; yetersizse `stock_movements_stock_sufficient` hatası hareketi de geri alır. `products_stock_valid` kısıtı ikinci güvencedir. Düzeltme türleri kapalıdır; [D8 devir](devir/faz-8.md).
 
 ```mermaid
 erDiagram

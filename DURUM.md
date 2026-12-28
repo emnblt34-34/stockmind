@@ -1,15 +1,16 @@
 # Güncel proje durumu
 
 - Güncelleme: 28 Aralık 2026.
-- Son yapılan iş: D Faz 7 açılış stoğu ve stok girişi yerelde tamamlandı; T08–T11 bu iki tür için ayrı test ortamında geçti. [Devir](docs/devir/faz-7.md), [kanıt](docs/dogrulama/faz-7/hareket-sonuclar.json).
+- Son yapılan iş: D Faz 8 stok çıkışı ve eş zamanlılık yerelde tamamlandı; T05–T07 ile T08–T11'in çıkış bölümü ayrı test ortamında geçti. [Devir](docs/devir/faz-8.md), [kanıt](docs/dogrulama/faz-8/hareket-sonuclar.json).
+- Önceki iş: D Faz 7 açılış stoğu ve stok girişi yerelde tamamlandı; T08–T11 bu iki tür için ayrı test ortamında geçti. [Devir](docs/devir/faz-7.md), [kanıt](docs/dogrulama/faz-7/hareket-sonuclar.json).
 - Önceki iş: D Faz 6 ürün yönetimi yerelde tamamlandı; T03 ve T04'ün ürün alanları ayrı test ortamında geçti. [Devir](docs/devir/faz-6.md), [kanıt](docs/dogrulama/faz-6/urun-sonuclar.json).
 - Önceki iş: D Faz 5 kategori yönetimi yerelde tamamlandı; T24 ayrı test ortamında geçti. [Devir](docs/devir/faz-5.md), [kanıt](docs/dogrulama/faz-5/kategori-sonuclar.json).
 - Geliştirme aracı: Kullanıcı 25 Aralık 2026'da geliştirmeyi Codex'ten Claude'a aldı. Sıra değişmedi: önce yerel, sonra test, en son sunucu.
 - Önceki iş: D Faz 4 yerel giriş, çıkış, oturum iptali ve PostgreSQL erişim denetimi tamamlandı. T01–T02 gerçek yerel uygulama/DB üzerinde geçti; [devir](docs/devir/faz-4.md), [kanıt](docs/dogrulama/faz-4/sonuclar.json).
-- Aktif ana aşama: D — DEVAM_EDIYOR; Faz 1–7 TAMAMLANDI.
-- Aktif D faz numarası: 7 — TAMAMLANDI (yerel kapsam). Faz 8 başlamadı.
-- Teknik olarak tamamlanan D fazları: 1, 2, 3, 4, 5, 6, 7.
-- Sonraki iş: Yalnız yeni sohbette [Faz 8 komutu](prompts/faz-8-baslat.txt). Supabase Auth/uzak DB geçişi E'de; canlı yayın F'de.
+- Aktif ana aşama: D — DEVAM_EDIYOR; Faz 1–8 TAMAMLANDI.
+- Aktif D faz numarası: 8 — TAMAMLANDI (yerel kapsam). Faz 9 başlamadı.
+- Teknik olarak tamamlanan D fazları: 1, 2, 3, 4, 5, 6, 7, 8.
+- Sonraki iş: Yalnız yeni sohbette [Faz 9 komutu](prompts/faz-9-baslat.txt). Supabase Auth/uzak DB geçişi E'de; canlı yayın F'de.
 - Yerel yönetici hesabı: Kullanıcı kalıcı hesabını terminalden kendisi kurmayı seçti. Geçici test hesapları/oturumları temizlendi; hazır hesap veya otomatik giriş yok. [Gizli parola ile kurulum](docs/D4_YEREL_OTURUM.md).
 - Plan revizyonu: Codex (GPT-6), Python ve Git ile D4, D15 ve E kapsamları, ilgili komutlar ve teknik belgeler güncellendi. 14 belgede 106 yerel bağlantı, 15 fazın sırası ve durumları, D4/D15/E geçiş komutları ve Git biçim kontrolü geçti. Bu düzenleme sırasında uygulama kodu değiştirilmedi, DB veya oturum testi çalıştırılmadı.
 - GitHub hesabı: Kullanıcının verdiği emnblt34-34.
@@ -34,7 +35,7 @@
 | A | TAMAMLANDI | INCELENMEDI |
 | B | TAMAMLANDI (belge); öğrenci anlatımı bekliyor | INCELENMEDI |
 | C | TAMAMLANDI | INCELENMEDI |
-| D (Faz 1-15) | DEVAM_EDIYOR; Faz 1–7 TAMAMLANDI, Faz 8–15 PLANLANDI | INCELENMEDI |
+| D (Faz 1-15) | DEVAM_EDIYOR; Faz 1–8 TAMAMLANDI, Faz 9–15 PLANLANDI | INCELENMEDI |
 | E | PLANLANDI | INCELENMEDI |
 | F | PLANLANDI | INCELENMEDI |
 
@@ -67,4 +68,4 @@ C teslim kaydı (11 Aralık 2026): StockMind_C_Bolumu_Teslim.zip, İndirilenler 
 
 Depo görünürlük kaydı (8 Aralık 2026): Codex, Git/GitHub CLI ve Python kullanıldı. Uzak depo emnblt34-34/stockmind, başlangıç görünürlüğü PRIVATE ve yetki ADMIN olarak doğrulandı. Git geçmişindeki 121 dosya nesnesinde denetlenen token, özel anahtar, parolalı bağlantı, oturum bağlantısı ve JWT örüntüleri bulunmadı; GitHub Actions çalışması yoktu. Kullanıcının talebiyle görünürlük PUBLIC yapıldı. GitHub CLI PUBLIC, kimlik doğrulamasız API isteği HTTP 200 / private=false döndürdü. README.md, 00_BASLA.md, docs/DAGITIM.md ve bu dosya güncellendi; görünürlük değişikliği GitHub ayarıdır, belge değişiklikleri ayrı Git commit'iyle kaydedilir. Önceki aşama devirlerindeki private ifadeleri o tarihteki durumu anlatır.
 
-D Faz 4 yerel kapsamda tamamlandı. [Gerçek devir](docs/devir/faz-4.md), [kanıt](docs/dogrulama/faz-4/sonuclar.json), [yerel oturum rehberi](docs/D4_YEREL_OTURUM.md). T01–T02 yerel kabulü geçti; D Faz 5'te T24, D Faz 6'da T03 ve T04'ün ürün alanları, D Faz 7'de T04 ile T08–T11'in açılış ve giriş bölümü geçti. T05–T07, T12–T23, T25–T27 ve T08–T11'in çıkış ile düzeltme bölümü tamamlanmış sayılmaz. Öğrenci cevabı ve danışman değerlendirmesi bekliyor. Sonraki iş yalnız yeni sohbette Faz 8'dir.
+D Faz 4 yerel kapsamda tamamlandı. [Gerçek devir](docs/devir/faz-4.md), [kanıt](docs/dogrulama/faz-4/sonuclar.json), [yerel oturum rehberi](docs/D4_YEREL_OTURUM.md). T01–T02 yerel kabulü geçti; D Faz 5'te T24, D Faz 6'da T03 ve T04'ün ürün alanları, D Faz 7'de T04 ile T08–T11'in açılış ve giriş bölümü, D Faz 8'de T05–T07 ile T08–T11'in çıkış bölümü geçti. T12–T23, T25–T27 ve T08–T11'in düzeltme bölümü tamamlanmış sayılmaz. Öğrenci cevabı ve danışman değerlendirmesi bekliyor. Sonraki iş yalnız yeni sohbette Faz 9'dur.

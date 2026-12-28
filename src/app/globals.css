@@ -643,6 +643,10 @@ body:has(.mobile-drawer[open]) {
   background: #f1f5f9;
   color: #334155;
 }
+.badge-info {
+  background: #eef0ff;
+  color: #1e40af;
+}
 .field select {
   width: 100%;
   min-width: 0;
@@ -839,6 +843,15 @@ body:has(.mobile-drawer[open]) {
 .summary-total dd {
   color: var(--color-primary);
   font-size: 20px;
+}
+.summary-list .stock-in {
+  color: var(--color-primary);
+}
+.summary-list .stock-out {
+  color: #1d4ed8;
+}
+.summary-list .stock-short {
+  color: #b91c1c;
 }
 @media (max-width: 1023px) {
   .form-with-summary {

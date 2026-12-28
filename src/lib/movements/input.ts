@@ -8,9 +8,26 @@ export const REASON_MAX = 1000;
 export const UNKNOWN_RESULT =
   "İşlemin sonucu doğrulanamadı. Bilgileri değiştirmeden yeniden kaydedin; hareket zaten kaydedildiyse ikinci kez eklenmez.";
 
-/** Types open in D7. The database function refuses every other type too. */
-export const movementTypes = { in: "Stok girişi", opening: "Açılış stoğu" };
+/** Types open in D8. The database function refuses every other type too. */
+export const movementTypes = {
+  in: "Stok girişi",
+  out: "Stok çıkışı",
+  opening: "Açılış stoğu",
+};
 export type MovementType = keyof typeof movementTypes;
+
+/** Quantities are always positive; only the type decides the direction. */
+export const movementSigns: Record<MovementType, 1 | -1> = {
+  in: 1,
+  out: -1,
+  opening: 1,
+};
+
+export const adet = (value: number) => `${value.toLocaleString("tr-TR")} adet`;
+
+/** "+20 adet" or "−7 adet": the sign is text, so colour is never needed. */
+export const signedAdet = (type: MovementType, quantity: number) =>
+  `${movementSigns[type] > 0 ? "+" : "−"}${adet(quantity)}`;
 
 export const movementFields = [
   "productId",
