@@ -30,7 +30,7 @@ Geçmiş hareketler sessizce değiştirilmez/silinmez. Sayım farkları gerekçe
 
 ## Tarih ve raporlama
 
-Zaman damgaları tutarlı biçimde saklanır; iş günü görünümü Europe/Istanbul üzerinden değerlendirilir. Aralıklar başlangıç dahil, bitiş hariç olarak tanımlanır. Analizde bugün henüz tamamlanmamış olduğu için son 30 tamamlanmış gün kullanılır.
+Zaman damgaları tutarlı biçimde saklanır; iş günü görünümü Europe/Istanbul üzerinden değerlendirilir. Aralıklar başlangıç dahil, bitiş hariç olarak tanımlanır. Ekranda ilk ve son gün seçilir ve ikisi de listeye girer; sorgudaki hariç sınır, son günden sonraki günün 00:00 anıdır (D10 kararı). Analizde bugün henüz tamamlanmamış olduğu için son 30 tamamlanmış gün kullanılır.
 
 Ürün sayısı ile toplam ürün adedi farklı ölçütlerdir. Stok çıkışı satış gelirine eşit değildir. Stok değeri gösterilirse mevcut adet × tanımlı birim maliyet üzerinden basit gösterge olarak adlandırılır; muhasebe kârı sayılmaz.
 
@@ -38,7 +38,7 @@ CSV dışa aktarımı seçili filtrelerin tamamını kapsar; varsa satır sını
 
 ## Açıklanabilir stok önerileri
 
-1. Kritik stok: mevcut stok <= minimum stok.
+1. Kritik stok: mevcut stok <= minimum stok. Arşivli ürün kritik sayılmaz (D10 kararı).
 2. Gözlem süresi: son 30 tamamlanmış takvim günü. İşlemsiz günler de hesapta yer alır.
 3. Günlük ortalama: bu dönemdeki normal çıkış toplamı / 30.
 4. Yaklaşık stok yeterliliği: mevcut stok / günlük ortalama.

@@ -3,7 +3,7 @@ import { Icon } from "@/components/ui/icon";
 
 type ControlProps = {
   id: string;
-  "aria-describedby": string;
+  "aria-describedby": string | undefined;
   "aria-invalid": true | undefined;
 };
 
@@ -17,7 +17,7 @@ export function Field({
 }: {
   id: string;
   label: string;
-  help: string;
+  help?: string;
   error?: string;
   children: (control: ControlProps) => ReactNode;
 }) {
@@ -26,7 +26,10 @@ export function Field({
       <label htmlFor={id}>{label}</label>
       {children({
         id,
-        "aria-describedby": error ? `${id}-hata ${id}-yardim` : `${id}-yardim`,
+        "aria-describedby":
+          [error && `${id}-hata`, help && `${id}-yardim`]
+            .filter(Boolean)
+            .join(" ") || undefined,
         "aria-invalid": error ? true : undefined,
       })}
       {error && (
@@ -35,9 +38,11 @@ export function Field({
           <span>{error}</span>
         </p>
       )}
-      <p id={`${id}-yardim`} className="muted">
-        {help}
-      </p>
+      {help && (
+        <p id={`${id}-yardim`} className="muted">
+          {help}
+        </p>
+      )}
     </div>
   );
 }

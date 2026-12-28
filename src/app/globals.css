@@ -868,3 +868,91 @@ body:has(.mobile-drawer[open]) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.list-heading {
+  /* Page and filter links scroll here; keep some space above. */
+  scroll-margin-top: 16px;
+}
+.filter-form {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+.filter-form .field-row {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+}
+.list-summary,
+.list-message {
+  display: grid;
+  gap: 12px;
+  padding: 16px 24px;
+}
+.active-filters,
+.active-filters ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.active-filters .badge {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 12px;
+}
+.notice-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--color-border);
+}
+.pagination nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.page-number {
+  min-width: 44px;
+  text-align: center;
+}
+.page-disabled {
+  border-color: var(--color-border);
+  color: var(--color-muted);
+  background: #f8fafc;
+}
+.page-disabled:hover {
+  background: #f8fafc;
+}
+@media (max-width: 639px) {
+  .filter-form,
+  .list-summary,
+  .list-message,
+  .pagination {
+    padding-inline: 16px;
+  }
+  .filter-form .field-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The text above already says "Sayfa 2 / 9". */
+  .page-number {
+    display: none;
+  }
+  .pagination nav {
+    width: 100%;
+  }
+  .pagination nav .button {
+    flex: 1;
+  }
+}

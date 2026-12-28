@@ -1,6 +1,8 @@
 import "server-only";
 import type { PoolClient } from "pg";
 import { withAdminTransaction } from "@/lib/db/admin-transaction";
+import { PAGE_SIZE } from "@/lib/lists/params";
+import type { ProductFilter } from "./filter";
 import type { ProductInput } from "./input";
 
 export type ProductRow = {
@@ -19,19 +21,73 @@ export type ProductDetail = ProductInput & {
   archivedAt: Date | null;
 };
 
-/** Active products first. Search and paging belong to D10. */
-export function listProducts(token: string) {
+export type ProductPage = {
+  products: ProductRow[];
+  active: number;
+  archived: number;
+  page: number;
+  pages: number;
+};
+
+/**
+ * One page of the matching products, active ones first. The id makes the order
+ * of equal names fixed; without it a row could repeat on the next page.
+ * One statement counts and reads, and a page past the end becomes the last one.
+ */
+export function listProducts(
+  token: string,
+  { search, categoryId, critical }: ProductFilter,
+  page: number,
+) {
   return withAdminTransaction(token, async (client) => {
-    const { rows } = await client.query<ProductRow>(
-      `select p.id, p.name, p.sku, c.name as category,
-         p.current_stock::integer as "currentStock",
-         p.minimum_stock::integer as "minimumStock",
-         p.archived_at is not null as archived
-       from public.products p
-       join public.categories c on c.id = p.category_id
-       order by p.archived_at is not null, p.name, p.id`,
+    const { rows } = await client.query<
+      Omit<ProductPage, "products"> & { product: ProductRow | null }
+    >(
+      `with matching as (
+         select p.id, p.name, p.sku, p.category_id, p.current_stock,
+           p.minimum_stock, p.archived_at is not null as archived
+         from public.products p
+         where ($1::text is null
+             or strpos(public.search_text(p.name), public.search_text($1)) > 0
+             or strpos(public.search_text(p.sku), public.search_text($1)) > 0)
+           and ($2::uuid is null or p.category_id = $2)
+           and (not $3::boolean
+             or (p.archived_at is null and p.current_stock <= p.minimum_stock))
+       ), counted as (
+         select count(*) filter (where not archived)::integer as active,
+           count(*) filter (where archived)::integer as archived,
+           greatest(1, ceil(count(*) / $5::numeric))::integer as pages
+         from matching
+       )
+       select counted.*, least($4::integer, counted.pages) as page,
+         case when m.id is not null then json_build_object(
+           'id', m.id, 'name', m.name, 'sku', m.sku, 'category', c.name,
+           'currentStock', m.current_stock, 'minimumStock', m.minimum_stock,
+           'archived', m.archived) end as product
+       from counted
+       left join lateral (
+         select * from matching order by archived, name, id
+         limit $5::integer
+         offset (least($4::integer, counted.pages) - 1) * $5::integer) m on true
+       left join public.categories c on c.id = m.category_id
+       order by m.archived, m.name, m.id`,
+      [search, categoryId, critical, page, PAGE_SIZE],
     );
-    return rows;
+    return {
+      ...rows[0],
+      products: rows.flatMap(({ product }) => product ?? []),
+    } as ProductPage;
+  });
+}
+
+/** For the message after adding: the new product may be on any page. */
+export function getProductLabel(token: string, id: string) {
+  return withAdminTransaction(token, async (client) => {
+    const { rows } = await client.query<{ name: string; sku: string }>(
+      "select name, sku from public.products where id = $1",
+      [id],
+    );
+    return rows[0] ?? null;
   });
 }
 

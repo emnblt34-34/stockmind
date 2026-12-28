@@ -18,6 +18,8 @@ Bu belge [iş kurallarının](IS_KURALLARI.md) veritabanı karşılığını tan
 
 **D9 ek sonucu:** Aynı işlev `adjustment_in` ve `adjustment_out` türlerini de kaydeder; gerekçesiz düzeltmeyi `stock_movements_adjustment_reason_required` kısıtı reddeder. Türün yönü tek yerde, `stock_movement_sign` işlevindedir. `list_movement_actors`, izin listesindeki hesapların e-postasını yalnız etkin yöneticiye verir; `auth.users` ve `allowed_users` istemciye kapalı kalır. Geçmişteki önceki/yeni stok saklanmaz; güncel stoktan sonraki hareketler çıkarılarak hesaplanır; [D9 devir](devir/faz-9.md).
 
+**D10 ek sonucu:** `search_text`, aranan metni ve kaydı aynı sade biçime çevirir: küçük harf, Türkçe harflerin karşılığı. Kayıtlı adı değiştirmez ve veritabanının diline bağlı değildir. Yeni indeks eklenmedi: 5.000 ürün ve 20.000 hareketle ölçüldü, mevcut hareket indeksleri yeterli, denenen ürün indeksi ise yararsızdı; [D10 devir](devir/faz-10.md).
+
 ```mermaid
 erDiagram
     AUTH_USERS ||--o| ALLOWED_USERS : izin

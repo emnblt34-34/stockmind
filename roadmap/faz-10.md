@@ -1,7 +1,7 @@
 # Faz 10 - Arama, filtreleme ve sayfalama
 
 - Resmî değerlendirme: D
-- Teknik durum: PLANLANDI
+- Teknik durum: TAMAMLANDI — gerçek yerel kapsam ([devir](../docs/devir/faz-10.md))
 - Danışman değerlendirmesi: INCELENMEDI
 
 ## Hedef
@@ -19,17 +19,17 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 
 ## Yapılacaklar
 
-- [ ] Ürün adı/SKU araması, kategori ve kritik stok filtresi ekle.
-- [ ] Hareketlere ürün, tür ve tarih aralığı filtresi ile sayfalama ekle.
-- [ ] Europe/Istanbul iş günü ve başlangıç dahil/bitiş hariç aralık kuralını uygula.
-- [ ] Kararlı sıralama ve gerekli indeksleri kullan; tüm veriyi tarayıcıya indirerek filtreleme yapma.
-- [ ] Aktif filtreleri, temizleme işlemini, sonuç sayısını ve boş/hata durumlarını göster.
+- [x] Ürün adı/SKU araması, kategori ve kritik stok filtresi ekle.
+- [x] Hareketlere ürün, tür ve tarih aralığı filtresi ile sayfalama ekle.
+- [x] Europe/Istanbul iş günü ve başlangıç dahil/bitiş hariç aralık kuralını uygula.
+- [x] Kararlı sıralama ve gerekli indeksleri kullan; tüm veriyi tarayıcıya indirerek filtreleme yapma.
+- [x] Aktif filtreleri, temizleme işlemini, sonuç sayısını ve boş/hata durumlarını göster.
 
 ## Kabul ölçütleri
 
-- [ ] Arama/filtre sonuçları örnek veriyle uyuşuyor.
-- [ ] Sayfalama satır atlamıyor/çoğaltmıyor.
-- [ ] Tarih sınırları ve boş/geçersiz aralık doğru.
+- [x] Arama/filtre sonuçları örnek veriyle uyuşuyor.
+- [x] Sayfalama satır atlamıyor/çoğaltmıyor.
+- [x] Tarih sınırları ve boş/geçersiz aralık doğru.
 
 ## Dört kalite odağı
 

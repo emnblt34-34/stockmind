@@ -1,0 +1,175 @@
+{
+  "checkedAt": "2026-12-28T06:40:00.473Z",
+  "scope": "local production build and real PostgreSQL, separate Test cluster",
+  "node": "v24.23.0",
+  "browser": "159.0.4402.78",
+  "database": "PostgreSQL 17.12 / loopback:54330",
+  "checks": [
+    {
+      "name": "empty separate Test database",
+      "result": "PASS"
+    },
+    {
+      "name": "products: search by name or SKU, Turkish letters",
+      "result": "PASS"
+    },
+    {
+      "name": "products: category and critical stock",
+      "result": "PASS"
+    },
+    {
+      "name": "products: keyboard filter, clear and back button",
+      "result": "PASS"
+    },
+    {
+      "name": "products: unusable filters are explained",
+      "result": "PASS"
+    },
+    {
+      "name": "products: pages of equal names lose no row",
+      "result": "PASS"
+    },
+    {
+      "name": "products: a new product is found from its message",
+      "result": "PASS"
+    },
+    {
+      "name": "products: loading and read failure",
+      "result": "PASS"
+    },
+    {
+      "name": "movements: no history yet is not a filter result",
+      "result": "PASS"
+    },
+    {
+      "name": "movements: day limits in Türkiye time",
+      "result": "PASS"
+    },
+    {
+      "name": "movements: empty, reversed and invalid ranges",
+      "result": "PASS"
+    },
+    {
+      "name": "movements: product and type keep the real stock",
+      "result": "PASS"
+    },
+    {
+      "name": "movements: filtering keeps the unsaved form",
+      "result": "PASS"
+    },
+    {
+      "name": "movements: pages of equal times lose no row",
+      "result": "PASS"
+    },
+    {
+      "name": "movements: a save between pages shifts nothing",
+      "result": "PASS"
+    },
+    {
+      "name": "filtered lists need a permitted session",
+      "result": "PASS"
+    },
+    {
+      "name": "layout at five widths, including longest texts",
+      "result": "PASS"
+    },
+    {
+      "name": "5,000 products and 20,000 movements stay quick",
+      "result": "PASS"
+    },
+    {
+      "name": "no browser exceptions or external requests",
+      "result": "PASS"
+    }
+  ],
+  "measurements": {
+    "unit": "ms, six local page responses each; 5,000 synthetic products and 20,000 movements",
+    "productsFirst": [
+      21,
+      15,
+      16,
+      17,
+      23,
+      16
+    ],
+    "productsLast": [
+      19,
+      20,
+      20,
+      20,
+      19,
+      19
+    ],
+    "productsSearch": [
+      30,
+      30,
+      31,
+      30,
+      31,
+      31
+    ],
+    "productsCritical": [
+      17,
+      16,
+      17,
+      16,
+      16,
+      19
+    ],
+    "movementsFirst": [
+      166,
+      141,
+      161,
+      153,
+      140,
+      162
+    ],
+    "movementsMiddle": [
+      145,
+      150,
+      146,
+      143,
+      151,
+      150
+    ],
+    "movementsLast": [
+      145,
+      140,
+      145,
+      139,
+      146,
+      146
+    ],
+    "movementsType": [
+      144,
+      148,
+      161,
+      140,
+      142,
+      146
+    ],
+    "movementsDays": [
+      149,
+      150,
+      144,
+      145,
+      147,
+      139
+    ],
+    "movementsBusyProductLast": [
+      145,
+      141,
+      142,
+      150,
+      146,
+      142
+    ]
+  },
+  "failure": null,
+  "notRun": [
+    "CSV export of the filtered rows (D13)",
+    "Supabase/remote DB",
+    "screen readers",
+    "browsers besides Edge"
+  ]
+}

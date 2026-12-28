@@ -19,7 +19,7 @@ export function ProductTable({ products }: { products: ProductRow[] }) {
           <th scope="col" className="number">
             Minimum stok
           </th>
-          <th scope="col">Durum</th>
+          <th scope="col">Stok durumu</th>
           <th scope="col">İşlem</th>
         </tr>
       </thead>
@@ -37,11 +37,13 @@ export function ProductTable({ products }: { products: ProductRow[] }) {
             <td data-label="Minimum stok" className="number">
               {adet(product.minimumStock)}
             </td>
-            <td data-label="Durum">
+            <td data-label="Stok durumu">
               {product.archived ? (
                 <Badge tone="neutral">Arşivlendi</Badge>
+              ) : product.currentStock <= product.minimumStock ? (
+                <Badge tone="warning">Kritik stok</Badge>
               ) : (
-                <Badge>Etkin</Badge>
+                <Badge>Yeterli stok</Badge>
               )}
             </td>
             <td>

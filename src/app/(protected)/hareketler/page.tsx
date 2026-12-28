@@ -7,32 +7,28 @@ import { MovementHistory } from "@/components/movements/movement-history";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { requireAdmin } from "@/lib/auth/access";
-import {
-  listMovementProducts,
-  listRecentMovements,
-} from "@/lib/movements/data";
+import { type RawParams, readParam } from "@/lib/lists/params";
+import { listMovementProducts } from "@/lib/movements/data";
 
 export const metadata: Metadata = { title: "Stok hareketleri" };
 
 export default async function MovementsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ urun?: string | string[] }>;
+  searchParams: Promise<RawParams>;
 }) {
   const { token } = await requireAdmin();
-  const [products, history] = await Promise.all([
-    listMovementProducts(token),
-    listRecentMovements(token),
-  ]);
-  const { urun } = await searchParams;
-  const selected = products.find((product) => product.id === urun);
+  const raw = await searchParams;
+  const products = await listMovementProducts(token);
+  const active = products.filter((product) => !product.archived);
+  const selected = readParam(raw, "urun");
   return (
     <div className="page-stack">
       <PageHeading
         title="Stok hareketleri"
         description="Stok girişi, çıkışı, açılış stoğu ve sayım düzeltmelerini kaydedin."
       />
-      {products.length === 0 ? (
+      {active.length === 0 ? (
         <Card>
           <EmptyState
             icon="arrows"
@@ -47,14 +43,12 @@ export default async function MovementsPage({
         </Card>
       ) : (
         <MovementForm
-          products={products}
-          productId={selected?.id}
+          products={active}
+          productId={active.find((product) => product.id === selected)?.id}
           requestId={randomUUID()}
         />
       )}
-      {(products.length > 0 || history.total > 0) && (
-        <MovementHistory {...history} />
-      )}
+      {products.length > 0 && <MovementHistory raw={raw} products={products} />}
     </div>
   );
 }

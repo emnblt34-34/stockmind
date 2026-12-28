@@ -52,7 +52,7 @@ export type MovementInput = {
   reason: string | null;
 };
 
-const isMovementType = (value: unknown): value is MovementType =>
+export const isMovementType = (value: unknown): value is MovementType =>
   typeof value === "string" && Object.hasOwn(movementTypes, value);
 
 export function parseMovement(

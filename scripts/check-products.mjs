@@ -594,7 +594,8 @@ try {
         .getByRole("navigation", { name: "Ana gezinme" })
         .getByRole("link", { name: "Ürünler" })
         .click();
-      await expect(page.getByText("Sayfa yükleniyor")).toBeVisible();
+      // The page itself is ready; only the list still waits (D10).
+      await expect(page.getByText("Liste yükleniyor…")).toBeVisible();
       await lock.query("rollback");
       await expect(row("SM-1001P")).toBeVisible();
       await page.goto(newUrl);

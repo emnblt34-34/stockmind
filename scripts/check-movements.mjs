@@ -1526,7 +1526,7 @@ try {
     );
     await expect(
       page.getByText(
-        `Toplam ${stored[0].total.toLocaleString("tr-TR")} hareketin en yeni 25 kaydı`,
+        `Toplam ${stored[0].total.toLocaleString("tr-TR")} hareket içinden 1–25 arası gösteriliyor`,
       ),
     ).toBeVisible();
   });
@@ -1855,7 +1855,7 @@ try {
     for (let i = 0; i < 6; i++) {
       const start = performance.now();
       const answer = await fetch(url, { headers: asAdmin });
-      assert.match(await answer.text(), /hareketin en yeni/);
+      assert.match(await answer.text(), /arası/);
       times.push(Math.round(performance.now() - start));
     }
     measurements.historyPageMs = times;
@@ -1914,12 +1914,7 @@ try {
     checks,
     measurements,
     failure: failure ?? null,
-    notRun: [
-      "History filters and paging (D10)",
-      "Supabase/remote DB",
-      "screen readers",
-      "browsers besides Edge",
-    ],
+    notRun: ["Supabase/remote DB", "screen readers", "browsers besides Edge"],
   };
   await writeFile(
     `${output}/sonuclar.json`,
