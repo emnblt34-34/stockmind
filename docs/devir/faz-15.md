@@ -133,7 +133,7 @@ Hepsi yerelde uygulandı ve değiştirilmemelidir. Supabase'de hiçbiri denenmed
 
 ## Git kaydı
 
-Başlangıç: `3f7fb0c`, main, temiz çalışma ağacı. İçerik commit'i kapanış commit'inde yazılır.
+Başlangıç: `3f7fb0c`, main, temiz çalışma ağacı. İçerik commit'i: `3ce85fecc75f420ba0950ca6c3339dd33216c2c8`; 37 dosya `origin/main` dalına gönderildi, uzak kimlik eşleşti. Bu satır ayrı kapanış commit'iyle yazıldı.
 
 ## Anlama sorusu ve sonraki iş
 
