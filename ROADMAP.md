@@ -9,7 +9,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 | A | [Proje dosyası, künye ve GitHub](asamalar/A.md) | Hazırlık; faz değil | TAMAMLANDI |
 | B | [Proje makalesi ve kapsam](asamalar/B.md) | Hazırlık; faz değil | TAMAMLANDI (belge); öğrenci anlatımı bekliyor |
 | C | [Yol haritası, sürümler ve AI kuralları](asamalar/C.md) | Hazırlık; faz değil | TAMAMLANDI |
-| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | DEVAM_EDIYOR; Faz 1–10 TAMAMLANDI, Faz 11–15 PLANLANDI |
+| D | Uygulamanın geliştirilmesi ve yerel doğrulaması | **Yalnız burada Faz 1-15** | DEVAM_EDIYOR; Faz 1–11 TAMAMLANDI, Faz 12–15 PLANLANDI |
 | E | [Üretim ortamına hazırlık](asamalar/E.md) | D sonrasında; faz değil | PLANLANDI |
 | F | [Canlı yayın ve final teslim](asamalar/F.md) | E sonrasında; faz değil | PLANLANDI |
 
@@ -27,7 +27,7 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 | 8 | [Stok çıkışı ve eş zamanlılık](roadmap/faz-8.md) | D | TAMAMLANDI — yerel T05–T07 ve T08–T11 (çıkış) |
 | 9 | [Hareket geçmişi ve gerekçeli düzeltme](roadmap/faz-9.md) | D | TAMAMLANDI — yerel T25 ve T08–T11 (düzeltme) |
 | 10 | [Arama, filtreleme ve sayfalama](roadmap/faz-10.md) | D | TAMAMLANDI — yerel T12 |
-| 11 | [Kontrol paneli ve grafikler](roadmap/faz-11.md) | D | PLANLANDI |
+| 11 | [Kontrol paneli ve grafikler](roadmap/faz-11.md) | D | TAMAMLANDI — yerel T14 ve T15 (panel) |
 | 12 | [Açıklanabilir stok önerileri](roadmap/faz-12.md) | D | PLANLANDI |
 | 13 | [CSV raporu](roadmap/faz-13.md) | D | PLANLANDI |
 | 14 | [Kullanılabilirlik ve performans iyileştirmeleri](roadmap/faz-14.md) | D | PLANLANDI |
@@ -61,6 +61,8 @@ Kullanıcının son düzeltmesine göre numaralı fazlar yalnız D'nin altındad
 28 Aralık 2026 Faz 9 yerelde tamamlandı. Hareket geçmişi ve gerekçeli düzeltme; eski kayıtlar değişmez, fark yeni hareketle kapanır. Hareket için 55, önceki fazların tekrarı için 67 kontrol geçti. [Faz 9 devri](docs/devir/faz-9.md).
 
 28 Aralık 2026 Faz 10 yerelde tamamlandı. Ürün araması, ürün ve hareket filtreleri, 25 kayıtlık kararlı sayfalar; gün sınırları Türkiye saatiyle. Listeler için 19, önceki fazların tekrarı için 122 kontrol geçti. [Faz 10 devri](docs/devir/faz-10.md).
+
+28 Aralık 2026 Faz 11 yerelde tamamlandı. Kontrol paneli: özet kartları, 7/30 günlük giriş-çıkış grafiği, en çok çıkış yapılan ürünler ve son hareketler; hepsi gerçek kayıtlardan. Panel için 18, önceki fazların tekrarı için 141 kontrol geçti. [Faz 11 devri](docs/devir/faz-11.md).
 
 ### Fazlar arası geçiş
 

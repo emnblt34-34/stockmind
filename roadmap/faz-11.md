@@ -1,7 +1,7 @@
 # Faz 11 - Kontrol paneli ve grafikler
 
 - Resmî değerlendirme: D
-- Teknik durum: PLANLANDI
+- Teknik durum: TAMAMLANDI — gerçek yerel kapsam ([devir](../docs/devir/faz-11.md))
 - Danışman değerlendirmesi: INCELENMEDI
 
 ## Hedef
@@ -19,18 +19,18 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 
 ## Yapılacaklar
 
-- [ ] Aktif ürün sayısı, eldeki toplam adet ve kritik ürün sayısı kartlarını oluştur.
-- [ ] Seçilen dönemde günlük normal giriş/çıkış grafiği ve en fazla çıkış yapılan ürün listesini ekle.
-- [ ] Grafiklerin veri kaynağını gerçek veritabanı sorgularına bağla; tasarımda kalan örnek sayıları kaldır.
-- [ ] Stok değeri gösterilecekse tanımlı birim maliyetle basit tahmin olduğunu belirt; kâr/ciro hesabı ekleme.
-- [ ] Grafiklere erişilebilir metin özeti veya tablo eşliği ekle.
+- [x] Aktif ürün sayısı, eldeki toplam adet ve kritik ürün sayısı kartlarını oluştur.
+- [x] Seçilen dönemde günlük normal giriş/çıkış grafiği ve en fazla çıkış yapılan ürün listesini ekle.
+- [x] Grafiklerin veri kaynağını gerçek veritabanı sorgularına bağla; tasarımda kalan örnek sayıları kaldır.
+- [x] Stok değeri gösterilecekse tanımlı birim maliyetle basit tahmin olduğunu belirt; kâr/ciro hesabı ekleme. (Birim maliyet alanı yok; stok değeri gösterilmedi.)
+- [x] Grafiklere erişilebilir metin özeti veya tablo eşliği ekle.
 
 ## Kabul ölçütleri
 
-- [ ] Kartlar ve grafikler küçük bir örnek veri üzerinden elle hesaplanan sonuçla eşleşiyor.
-- [ ] Sıfır kayıt ve yalnız giriş bulunan dönem hata üretmiyor.
-- [ ] Yeni hareket sonrası panel tutarlı şekilde güncelleniyor.
-- [ ] Kritik stok sınırı mevcut stok <= minimum stok olarak uygulanıyor.
+- [x] Kartlar ve grafikler küçük bir örnek veri üzerinden elle hesaplanan sonuçla eşleşiyor.
+- [x] Sıfır kayıt ve yalnız giriş bulunan dönem hata üretmiyor.
+- [x] Yeni hareket sonrası panel tutarlı şekilde güncelleniyor.
+- [x] Kritik stok sınırı mevcut stok <= minimum stok olarak uygulanıyor.
 
 ## Dört kalite odağı
 

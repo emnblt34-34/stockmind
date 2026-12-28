@@ -23,7 +23,7 @@ Kişisel ve ders künye alanlarını kullanıcı kendisi dolduracaktır. Eksik a
 
 ## Şu anki durum
 
-A/B/C teknik hazırlıkları ve D Faz 1–10 tamamlandı. Kategori yönetimi ([D5 devir](docs/devir/faz-5.md)) ile ürün ekleme, düzenleme ve arşivleme ([D6 devir](docs/devir/faz-6.md)), açılış stoğu ve stok girişi ([D7 devir](docs/devir/faz-7.md)), stok çıkışı ([D8 devir](docs/devir/faz-8.md)), hareket geçmişi ve gerekçeli düzeltme ([D9 devir](docs/devir/faz-9.md)), arama, filtre ve sayfalama ([D10 devir](docs/devir/faz-10.md)) çalışıyor. Yerel PostgreSQL 17.12 üzerinde D3'ün 270 SQL kontrolü; D4'te gerçek giriş/çıkış, süre sonu, oturum iptali ve RLS erişim kabulü (T01–T02) geçti. Panel, analiz ve CSV sonraki fazlara aittir. Kullanıcı kalıcı hesabını terminalden kendisi kuracak. [Yerel oturum rehberi](docs/D4_YEREL_OTURUM.md), [D4 devir](docs/devir/faz-4.md), [güncel durum](DURUM.md). Öğrenci anlatımı ve danışman değerlendirmesi bekliyor.
+A/B/C teknik hazırlıkları ve D Faz 1–11 tamamlandı. Kategori yönetimi ([D5 devir](docs/devir/faz-5.md)) ile ürün ekleme, düzenleme ve arşivleme ([D6 devir](docs/devir/faz-6.md)), açılış stoğu ve stok girişi ([D7 devir](docs/devir/faz-7.md)), stok çıkışı ([D8 devir](docs/devir/faz-8.md)), hareket geçmişi ve gerekçeli düzeltme ([D9 devir](docs/devir/faz-9.md)), arama, filtre ve sayfalama ([D10 devir](docs/devir/faz-10.md)), kontrol paneli ve grafikler ([D11 devir](docs/devir/faz-11.md)) çalışıyor. Yerel PostgreSQL 17.12 üzerinde D3'ün 270 SQL kontrolü; D4'te gerçek giriş/çıkış, süre sonu, oturum iptali ve RLS erişim kabulü (T01–T02) geçti. Analiz ve CSV sonraki fazlara aittir. Kullanıcı kalıcı hesabını terminalden kendisi kuracak. [Yerel oturum rehberi](docs/D4_YEREL_OTURUM.md), [D4 devir](docs/devir/faz-4.md), [güncel durum](DURUM.md). Öğrenci anlatımı ve danışman değerlendirmesi bekliyor.
 
 Kullanıcı önce yerelde çalışma kararı verdi; bulut bağlantısı sonraya bırakıldı. **Faz 3 yerel DB kapsamında TAMAMLANDI.** [Yerel uygulama ve veritabanını başlatma](docs/LOCAL_GELISTIRME.md), [veri modeli](docs/VERITABANI_MODELI.md), [gerçek Faz 3 sonuçları](docs/devir/faz-3.md). D boyunca Supabase hizmeti gerekmeden yerel geliştirme hedeflenir. [Faz 4](roadmap/faz-4.md) yerel giriş ve yetkiyi, [E](asamalar/E.md) Supabase Auth ve uzak veritabanı kontrollerini kapsar.
 
@@ -67,7 +67,7 @@ npm run dev
 
 [use-node.ps1](scripts/use-node.ps1), resmî Node Windows x64 arşivini kullanıcıya ait `%LOCALAPPDATA%\StockMind\tools` dizinine indirir, C kaydındaki SHA-256 ile doğrular ve yalnız açık PowerShell oturumunun PATH değerini değiştirir. İlk indirme ağ erişimi gerektirir. `.nvmrc` tek başına etkin Node sürümünü değiştirmez.
 
-Yerel adres: **http://127.0.0.1:3000/giris**. Durdurma: `Ctrl+C`. `/`, `/urunler`, `/hareketler`, `/analiz` izinli oturum gerektiren önizleme sayfalarıdır. Gösterilen `—` değerleri gerçek stok sayısı değildir.
+Yerel adres: **http://127.0.0.1:3000/giris**. Durdurma: `Ctrl+C`. `/`, `/urunler`, `/hareketler`, `/analiz` izinli oturum gerektirir. Panel gerçek kayıtları gösterir; analiz sayfası henüz hazır değildir.
 
 İlk gerçek kilit D2'de üretildi. D4'te Better Auth 1.7.30, pg 8.23.1 ve @types/pg 8.23.1 eklendi; C'nin 16 sürümü değişmedi. 19 paketlik [gerçek karşılaştırma](docs/dogrulama/faz-4/surumler.json) ve sıkı `npm ci` tekrar kurulumu geçti. Sonraki kurulumlarda `npm ci` kullanılır. `engines.node` **24.x**, `packageManager` **npm@11.21.3**; dağıtım yapılmadı.
 
@@ -93,7 +93,7 @@ npm run check:shell
 
 Bu kontrol 16 sayfa/boyut birleşimini, gezinmeyi, Inter yüklemesini, klavye odağını, mobil menüyü ve 404 dönüşünü dener. Sonuç ve PNG'ler Git dışında `test-results/faz-2/` içine yazılır; bu fazın incelenmiş kanıtları [doğrulama dizininde](docs/dogrulama/faz-2/sonuclar.json) saklanır. İş kuralı, DB/RLS, oturum veya tam erişilebilirlik testi değildir. `npm test` kategori ve ürün alanı kurallarını sınar; proje yolu büyük `C:\` ile açılmalıdır.
 
-Güncel kabul testleri `./scripts/local-test.ps1` ile çalışır: uygulamayı derler, T01–T02, T24, ürün, stok hareketi ve liste (T12) kontrollerini ayrı test veritabanında (54330) ve 3100 portunda dener. Geliştirme verisine ve kalıcı hesaba bağlanmaz. [Kurulum, sırların depo dışında tutulması ve test sınırları](docs/D4_YEREL_OTURUM.md). Sunucu sırları ve DB parolaları `NEXT_PUBLIC_` değişkenlerine yazılmaz; Supabase hizmeti/anahtarı istenmez.
+Güncel kabul testleri `./scripts/local-test.ps1` ile çalışır: uygulamayı derler, T01–T02, T24, ürün, stok hareketi, liste (T12) ve panel (T14) kontrollerini ayrı test veritabanında (54330) ve 3100 portunda dener. Geliştirme verisine ve kalıcı hesaba bağlanmaz. [Kurulum, sırların depo dışında tutulması ve test sınırları](docs/D4_YEREL_OTURUM.md). Sunucu sırları ve DB parolaları `NEXT_PUBLIC_` değişkenlerine yazılmaz; Supabase hizmeti/anahtarı istenmez.
 
 Sayfalar `src/app`, ortak çerçeve `src/components/layout`, temel bileşenler `src/components/ui` içindedir. D4 oturum/yetki `src/lib/auth`, veri erişimi `src/lib/db`, yerel sağlayıcı ayarları `src/lib/local` altında ayrıldı. Stok ve analiz iş kuralları sonraki fazlarda geliştirilecek. Inter ve Source Code Pro `next/font` ile derlemede alınır ve uygulamadan sunulur; tarayıcıda harici font/CDN isteği gözlenmedi.
 

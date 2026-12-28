@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('Setup', 'CreateAdmin', 'RevokeSessions', 'TestAuth', 'TestCategories', 'TestProducts', 'TestMovements', 'TestLists')]
+    [ValidateSet('Setup', 'CreateAdmin', 'RevokeSessions', 'TestAuth', 'TestCategories', 'TestProducts', 'TestMovements', 'TestLists', 'TestDashboard')]
     [string]$Action = 'Setup',
     [ValidateSet('Dev', 'Test')]
     [string]$Environment = 'Dev'
@@ -35,6 +35,7 @@ try {
         'TestProducts' { 'scripts/check-products.mjs' }
         'TestMovements' { 'scripts/check-movements.mjs' }
         'TestLists' { 'scripts/check-lists.mjs' }
+        'TestDashboard' { 'scripts/check-dashboard.mjs' }
         default { 'scripts/local-auth.mjs' }
     }
     Push-Location $stockmindRepo

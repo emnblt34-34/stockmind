@@ -32,7 +32,7 @@ Geçmiş hareketler sessizce değiştirilmez/silinmez. Sayım farkları gerekçe
 
 Zaman damgaları tutarlı biçimde saklanır; iş günü görünümü Europe/Istanbul üzerinden değerlendirilir. Aralıklar başlangıç dahil, bitiş hariç olarak tanımlanır. Ekranda ilk ve son gün seçilir ve ikisi de listeye girer; sorgudaki hariç sınır, son günden sonraki günün 00:00 anıdır (D10 kararı). Analizde bugün henüz tamamlanmamış olduğu için son 30 tamamlanmış gün kullanılır.
 
-Ürün sayısı ile toplam ürün adedi farklı ölçütlerdir. Stok çıkışı satış gelirine eşit değildir. Stok değeri gösterilirse mevcut adet × tanımlı birim maliyet üzerinden basit gösterge olarak adlandırılır; muhasebe kârı sayılmaz.
+Ürün sayısı ile toplam ürün adedi farklı ölçütlerdir. Paneldeki toplam stok yalnız aktif ürünleri kapsar; arşivli üründe kalan stok ayrıca yazılır. Panel dönemi (son 7 veya 30 gün) bugünü de içerir ve yalnız normal giriş/çıkışı sayar (D11 kararı). Stok çıkışı satış gelirine eşit değildir. Stok değeri gösterilirse mevcut adet × tanımlı birim maliyet üzerinden basit gösterge olarak adlandırılır; muhasebe kârı sayılmaz.
 
 CSV dışa aktarımı seçili filtrelerin tamamını kapsar; varsa satır sınırı kullanıcıya açıklanır. Türkçe karakterler, tırnaklar ve satır sonları doğru işlenir; formül çalıştırabilecek hücre içeriği güvenli hale getirilir.
 

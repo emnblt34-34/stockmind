@@ -21,6 +21,10 @@ export type ProductDetail = ProductInput & {
   archivedAt: Date | null;
 };
 
+/** The one definition of critical stock, for `products p`. Equality counts. */
+export const IS_CRITICAL =
+  "p.archived_at is null and p.current_stock <= p.minimum_stock";
+
 export type ProductPage = {
   products: ProductRow[];
   active: number;
@@ -51,8 +55,7 @@ export function listProducts(
              or strpos(public.search_text(p.name), public.search_text($1)) > 0
              or strpos(public.search_text(p.sku), public.search_text($1)) > 0)
            and ($2::uuid is null or p.category_id = $2)
-           and (not $3::boolean
-             or (p.archived_at is null and p.current_stock <= p.minimum_stock))
+           and (not $3::boolean or (${IS_CRITICAL}))
        ), counted as (
          select count(*) filter (where not archived)::integer as active,
            count(*) filter (where archived)::integer as archived,

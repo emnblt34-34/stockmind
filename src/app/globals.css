@@ -258,8 +258,9 @@ h3 {
 }
 .summary-value {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px;
+  gap: 0 8px;
   margin: 16px 0 8px;
   font-size: 32px;
   font-weight: 600;
@@ -954,5 +955,248 @@ body:has(.mobile-drawer[open]) {
   }
   .pagination nav .button {
     flex: 1;
+  }
+}
+
+.summary-critical {
+  border-color: #dc2626;
+}
+.summary-critical .summary-label {
+  color: #93000b;
+}
+.summary-critical .summary-value {
+  color: #b91c1c;
+}
+.summary-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.period-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.period-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.period-choice .button {
+  position: relative;
+}
+.period-pending {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.chart-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 24px;
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chart-key {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 3px;
+}
+/* Data colours stay when the system replaces colours or a page is printed. */
+.chart-in,
+.chart-out {
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+}
+.chart-in {
+  background: #059669;
+}
+.chart-out {
+  background: #2563eb;
+}
+.chart {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  /* Room for half a line above and the two-line day labels below. */
+  padding: 8px 0 40px;
+}
+.chart-axis {
+  position: relative;
+  min-width: 40px;
+  height: 200px;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+.chart-axis span {
+  position: absolute;
+  right: 0;
+  transform: translateY(50%);
+  white-space: nowrap;
+}
+.chart-plot {
+  position: relative;
+  display: flex;
+  height: 200px;
+}
+.chart-line {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px solid var(--color-border);
+}
+.chart-day {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+}
+.chart-day:hover {
+  background: rgb(15 23 42 / 0.05);
+}
+.chart-bar {
+  position: relative;
+  width: 36%;
+  max-width: 24px;
+  /* One item next to thousands must not look like none. */
+  min-height: 3px;
+  border-radius: 4px 4px 0 0;
+}
+.chart-bar[data-empty] {
+  visibility: hidden;
+}
+.chart-label {
+  position: absolute;
+  top: calc(100% + 6px);
+  /* Narrower than "15 Ara", so the month goes below the day. */
+  width: 28px;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+}
+.chart-tip {
+  position: absolute;
+  bottom: calc(100% - 40px);
+  z-index: 1;
+  display: none;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--color-ink);
+  color: white;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.chart-day:hover .chart-tip {
+  display: grid;
+}
+.chart-details summary {
+  width: fit-content;
+  padding: 11px 0;
+  color: var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+.small-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.day-cell {
+  padding: 8px 0 8px 12px;
+  border-top: 1px solid var(--color-border);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.day-name {
+  padding-left: 0;
+  font-weight: 500;
+  text-align: left;
+}
+.day-column {
+  border-top: 0;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+.day-total {
+  font-weight: 700;
+}
+.top-products {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  padding: 24px;
+  list-style: none;
+}
+.top-product {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.top-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.top-track {
+  margin-top: 8px;
+  height: 8px;
+}
+.top-track span {
+  display: block;
+  min-width: 3px;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+}
+.top-note {
+  padding: 0 24px 24px;
+}
+@media (max-width: 1279px) {
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 639px) {
+  .chart-body,
+  .top-products {
+    padding: 16px;
+  }
+  /* In line with the content of the cards. */
+  .section-heading {
+    padding-inline: 16px;
+  }
+  .top-note {
+    padding: 0 16px 16px;
+  }
+  .period-choice,
+  .period-choice .button {
+    flex: 1 1 auto;
+  }
+  .period-choice .button {
+    white-space: nowrap;
   }
 }
