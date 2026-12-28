@@ -50,3 +50,14 @@ export const pageNumbers = (page: number, pages: number) =>
   [...new Set([1, page - 1, page, page + 1, pages])]
     .filter((number) => number >= 1 && number <= pages)
     .sort((a, b) => a - b);
+
+/** For a list that is already in memory. A page past the end is the last one. */
+export function pageOf<Item>(items: Item[], page: number) {
+  const pages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+  const shown = Math.min(page, pages);
+  return {
+    page: shown,
+    pages,
+    rows: items.slice((shown - 1) * PAGE_SIZE, shown * PAGE_SIZE),
+  };
+}

@@ -49,6 +49,8 @@ CSV dışa aktarımı seçili filtrelerin tamamını kapsar; varsa satır sını
 
 İzlemenin ne zaman başladığı açık bir kayıtla tutulur; ilk çıkış tarihinden çıkarılmaz. 30 tamamlanmış günlük izleme geçmişi yoksa Yeterli veri yok gösterilir. Tam geçmiş var ama çıkış sıfırsa Bu dönemde çıkış yok gösterilir; sıfıra bölme veya sonsuz gün gösterimi yapılmaz. Kritik eşik uyarısı geçmiş olmasa da çalışır.
 
+D12 kararları: Yalnız 00:00'dan gün sonuna kadar izlenen günler tamamlanmış sayılır; izlemenin gün içinde başladığı yarım gün sayılmaz. Miktar ile gün önce çarpılır, 30'a en son bölünür; sipariş yukarı, yeterlilik tam güne aşağı yuvarlanır. Arşivli ürün analize girmez. Minimum stok önerilen miktara eklenmez.
+
 Normal çıkış dışındaki açılış, giriş ve sayım düzeltmeleri tüketim ortalamasına dahil edilmez. Sentetik geçmiş kullanılacaksa açıkça demo verisi diye etiketlenir; gerçek işletme ölçümü sayılmaz.
 
 Öneri sabit tüketim varsayar; mevsimsellik, kampanya, rezervasyon, açık sipariş ve tedarik belirsizliğini modellemez. Eğitilmiş ML modeli, kesin talep tahmini veya otomatik satın alma değildir.

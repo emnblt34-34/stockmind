@@ -25,6 +25,12 @@ export type ProductDetail = ProductInput & {
 export const IS_CRITICAL =
   "p.archived_at is null and p.current_stock <= p.minimum_stock";
 
+/** Text ($1) and category ($2) of a filter, for `products p`; null means any. */
+export const MATCHES_SEARCH = `($1::text is null
+  or strpos(public.search_text(p.name), public.search_text($1)) > 0
+  or strpos(public.search_text(p.sku), public.search_text($1)) > 0)
+  and ($2::uuid is null or p.category_id = $2)`;
+
 export type ProductPage = {
   products: ProductRow[];
   active: number;
@@ -51,10 +57,7 @@ export function listProducts(
          select p.id, p.name, p.sku, p.category_id, p.current_stock,
            p.minimum_stock, p.archived_at is not null as archived
          from public.products p
-         where ($1::text is null
-             or strpos(public.search_text(p.name), public.search_text($1)) > 0
-             or strpos(public.search_text(p.sku), public.search_text($1)) > 0)
-           and ($2::uuid is null or p.category_id = $2)
+         where ${MATCHES_SEARCH}
            and (not $3::boolean or (${IS_CRITICAL}))
        ), counted as (
          select count(*) filter (where not archived)::integer as active,

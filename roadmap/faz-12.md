@@ -1,7 +1,7 @@
 # Faz 12 - Açıklanabilir stok önerileri
 
 - Resmî değerlendirme: D
-- Teknik durum: PLANLANDI
+- Teknik durum: TAMAMLANDI — gerçek yerel kapsam ([devir](../docs/devir/faz-12.md))
 - Danışman değerlendirmesi: INCELENMEDI
 
 ## Hedef
@@ -19,20 +19,20 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 
 ## Yapılacaklar
 
-- [ ] Son 30 tamamlanmış takvim günündeki uygun normal çıkışlardan günlük ortalama hesapla; işlemsiz günleri de paydaya kat.
-- [ ] Yeterli izleme geçmişi varsa yaklaşık stok yeterlilik gününü ve tedarik+güvenlik günlerine göre önerilen sipariş miktarını hesapla.
-- [ ] 30 gün geçmişi yoksa Yeterli veri yok; geçmiş tam ama çıkış sıfırsa Bu dönemde çıkış yok durumunu göster.
-- [ ] Kullanılan dönemi, formülü, varsayımı ve önerinin gerekçesini kullanıcıya kısa metinle göster.
-- [ ] Hesaplamaları saf, ayrı bir modülde tut; tanımlı örneklerle test et. Öneriden otomatik satın alma yapma.
+- [x] Son 30 tamamlanmış takvim günündeki uygun normal çıkışlardan günlük ortalama hesapla; işlemsiz günleri de paydaya kat.
+- [x] Yeterli izleme geçmişi varsa yaklaşık stok yeterlilik gününü ve tedarik+güvenlik günlerine göre önerilen sipariş miktarını hesapla.
+- [x] 30 gün geçmişi yoksa Yeterli veri yok; geçmiş tam ama çıkış sıfırsa Bu dönemde çıkış yok durumunu göster.
+- [x] Kullanılan dönemi, formülü, varsayımı ve önerinin gerekçesini kullanıcıya kısa metinle göster.
+- [x] Hesaplamaları saf, ayrı bir modülde tut; tanımlı örneklerle test et. Öneriden otomatik satın alma yapma.
 
 ## Kabul ölçütleri
 
-- [ ] 30 günde 90 adet çıkış, mevcut stok 15: ortalama 3/gün, yaklaşık 5 gün yeterlilik.
-- [ ] Tedarik 7 gün ve güvenlik 3 gün: ceil(3*(7+3)-15) = 15 adet öneri.
-- [ ] Aynı tüketimde stok 40 ise max(0, ceil(3*(7+3)-40)) = 0; negatif öneri oluşmuyor (T26).
-- [ ] Bugünkü hareketler hariç tutuluyor, işlemsiz günler paydaya dahil ve izleme başlangıcı ayrı kayıttan okunuyor; kısa geçmiş tam 30 gün sayılmıyor (T27).
-- [ ] Verisizlik, sıfır çıkış ve yeterli stok için yanlış sayısal kesinlik gösterilmiyor.
-- [ ] Sayım düzeltmeleri ve açılış stoğu normal talep sayılmıyor.
+- [x] 30 günde 90 adet çıkış, mevcut stok 15: ortalama 3/gün, yaklaşık 5 gün yeterlilik.
+- [x] Tedarik 7 gün ve güvenlik 3 gün: ceil(3*(7+3)-15) = 15 adet öneri.
+- [x] Aynı tüketimde stok 40 ise max(0, ceil(3*(7+3)-40)) = 0; negatif öneri oluşmuyor (T26).
+- [x] Bugünkü hareketler hariç tutuluyor, işlemsiz günler paydaya dahil ve izleme başlangıcı ayrı kayıttan okunuyor; kısa geçmiş tam 30 gün sayılmıyor (T27).
+- [x] Verisizlik, sıfır çıkış ve yeterli stok için yanlış sayısal kesinlik gösterilmiyor.
+- [x] Sayım düzeltmeleri ve açılış stoğu normal talep sayılmıyor.
 
 ## Dört kalite odağı
 

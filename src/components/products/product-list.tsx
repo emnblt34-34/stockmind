@@ -8,6 +8,7 @@ import {
   NoResults,
 } from "@/components/lists/list-states";
 import { Pagination } from "@/components/lists/pagination";
+import { ProductSearchFields } from "@/components/products/product-search-fields";
 import { ProductTable } from "@/components/products/product-table";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -20,7 +21,6 @@ import {
   type ProductFilterKey,
   parseProductFilter,
 } from "@/lib/products/filter";
-import { PRODUCT_NAME_MAX } from "@/lib/products/input";
 
 const PATH = "/urunler";
 const HASH = "#urun-listesi";
@@ -52,34 +52,12 @@ export function ProductList({
           hash={HASH}
           values={values}
         >
-          <Field id="filtre-ara" label="Ürün adı veya SKU" error={errors.ara}>
-            {(control) => (
-              <input
-                {...control}
-                type="search"
-                name="ara"
-                defaultValue={values.ara}
-                maxLength={PRODUCT_NAME_MAX}
-                autoComplete="off"
-              />
-            )}
-          </Field>
-          <Field id="filtre-kategori" label="Kategori" error={errors.kategori}>
-            {(control) => (
-              <select
-                {...control}
-                name="kategori"
-                defaultValue={filter.categoryId ?? ""}
-              >
-                <option value="">Tüm kategoriler</option>
-                {categories.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.name}
-                  </option>
-                ))}
-              </select>
-            )}
-          </Field>
+          <ProductSearchFields
+            search={values.ara}
+            categoryId={filter.categoryId}
+            errors={errors}
+            categories={categories}
+          />
           <Field id="filtre-stok" label="Stok durumu" error={errors.stok}>
             {(control) => (
               <select

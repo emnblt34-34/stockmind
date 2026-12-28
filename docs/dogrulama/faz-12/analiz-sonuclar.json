@@ -1,0 +1,134 @@
+{
+  "checkedAt": "2026-12-28T07:09:21.389Z",
+  "scope": "local production build and real PostgreSQL, separate Test cluster",
+  "node": "v24.23.0",
+  "browser": "159.0.4402.78",
+  "database": "PostgreSQL 17.12 / loopback:54330",
+  "checks": [
+    {
+      "name": "empty separate Test database",
+      "result": "PASS"
+    },
+    {
+      "name": "no active product: no figures",
+      "result": "PASS"
+    },
+    {
+      "name": "ten products match the hand calculation, in order",
+      "result": "PASS"
+    },
+    {
+      "name": "T16 90 issues, stock 15, 7 + 3 days",
+      "result": "PASS"
+    },
+    {
+      "name": "T26 the same issues with stock 40 need no order",
+      "result": "PASS"
+    },
+    {
+      "name": "T17 short history: no figures, critical works",
+      "result": "PASS"
+    },
+    {
+      "name": "T18 and T19 only normal issues are consumption",
+      "result": "PASS"
+    },
+    {
+      "name": "T27 today is out, both ends of the period are in",
+      "result": "PASS"
+    },
+    {
+      "name": "the counted issues can be opened one by one",
+      "result": "PASS"
+    },
+    {
+      "name": "T15 critical stock is the same on three pages",
+      "result": "PASS"
+    },
+    {
+      "name": "filters by result, category and search",
+      "result": "PASS"
+    },
+    {
+      "name": "a saved movement and new days change the result",
+      "result": "PASS"
+    },
+    {
+      "name": "a suggestion orders nothing and writes nothing",
+      "result": "PASS"
+    },
+    {
+      "name": "180 mixed products match a separate calculation",
+      "result": "PASS"
+    },
+    {
+      "name": "keyboard: explanation, filter and focus",
+      "result": "PASS"
+    },
+    {
+      "name": "loading and read failure",
+      "result": "PASS"
+    },
+    {
+      "name": "the analysis needs a permitted session",
+      "result": "PASS"
+    },
+    {
+      "name": "layout at five widths, including longest values",
+      "result": "PASS"
+    },
+    {
+      "name": "5,000 products and 20,000 movements stay quick",
+      "result": "PASS"
+    },
+    {
+      "name": "no browser exceptions or external requests",
+      "result": "PASS"
+    }
+  ],
+  "measurements": {
+    "unit": "ms, six local page responses each; 5,000 synthetic products and 20,000 movements",
+    "mixedResults": [
+      16,
+      112,
+      77,
+      3,
+      94
+    ],
+    "allProducts": [
+      67,
+      61,
+      56,
+      60,
+      58,
+      62
+    ],
+    "allProductsCharacters": 100933,
+    "orders": [
+      65,
+      60,
+      57,
+      56,
+      57,
+      77
+    ],
+    "ordersCharacters": 115101,
+    "search": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "searchCharacters": 95400
+  },
+  "failure": null,
+  "notRun": [
+    "CSV export of the analysis (D13)",
+    "a page left open over midnight",
+    "Supabase/remote DB",
+    "screen readers",
+    "browsers besides Edge"
+  ]
+}

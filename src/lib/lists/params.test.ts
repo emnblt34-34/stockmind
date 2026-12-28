@@ -4,6 +4,7 @@ import {
   isDay,
   listHref,
   pageNumbers,
+  pageOf,
   parsePage,
   readParam,
 } from "./params";
@@ -63,5 +64,16 @@ describe("isDay", () => {
   ])("rejects %j", (day) => expect(isDay(day)).toBe(false));
   it("is shown in the Turkish order", () => {
     expect(formatDay("2026-12-05")).toBe("05.12.2026");
+  });
+});
+
+describe("pageOf", () => {
+  const items = Array.from({ length: 51 }, (_, index) => index + 1);
+  it("cuts one page and stays inside the list", () => {
+    expect(pageOf(items, 1).rows).toEqual(items.slice(0, 25));
+    expect(pageOf(items, 3)).toEqual({ page: 3, pages: 3, rows: [51] });
+    expect(pageOf(items, 99).page).toBe(3);
+    expect(pageOf(items.slice(0, 50), 3)).toMatchObject({ page: 2, pages: 2 });
+    expect(pageOf([], 4)).toEqual({ page: 1, pages: 1, rows: [] });
   });
 });

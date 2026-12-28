@@ -746,6 +746,7 @@ body:has(.mobile-drawer[open]) {
 .data-table td:first-child {
   padding-left: 24px;
 }
+.data-table th:last-child,
 .data-table td:last-child {
   padding-right: 24px;
 }
@@ -1198,5 +1199,131 @@ body:has(.mobile-drawer[open]) {
   }
   .period-choice .button {
     white-space: nowrap;
+  }
+}
+
+.badge-danger {
+  background: #ffedea;
+  color: #93000b;
+}
+.method-list {
+  display: grid;
+  gap: 8px;
+  max-width: 800px;
+  margin: 0;
+  padding: 4px 0 0 20px;
+  list-style: disc;
+}
+.count-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.count-list > div {
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+.count-list dt {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+.count-list dd {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+.count-list .summary-unit {
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.count-list .count-critical {
+  border-color: #dc2626;
+}
+.count-critical dd {
+  color: #b91c1c;
+}
+.order-quantity {
+  color: var(--color-primary);
+  font-size: 16px;
+}
+.data-table tbody .reason-row {
+  border-top: 0;
+}
+.data-table .reason-row td {
+  padding: 0 24px 16px;
+}
+.reason {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0 24px;
+  font-size: 13px;
+}
+.reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+.reason-links {
+  display: flex;
+  flex-shrink: 0;
+  gap: 24px;
+}
+@media (min-width: 768px) {
+  /* Fixed, so that a long value cannot squeeze the product name. */
+  .analysis-table {
+    table-layout: fixed;
+  }
+  .analysis-table .number,
+  .analysis-table .badge {
+    white-space: normal;
+  }
+  .analysis-table thead th:first-child {
+    width: 22%;
+  }
+  .analysis-table thead th:nth-child(2) {
+    width: 19%;
+  }
+  .analysis-table thead th:nth-child(4) {
+    width: 18%;
+  }
+}
+@media (max-width: 767px) {
+  .data-table tbody .reason-row {
+    padding-top: 0;
+  }
+  .data-table .reason-row td {
+    padding: 0;
+  }
+  .reason {
+    display: grid;
+  }
+  .reasons {
+    display: grid;
+    padding: 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+  }
+}
+@media (max-width: 639px) {
+  /* Pairs, so that the first products are not far below the filters. */
+  .count-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .count-list > div {
+    padding: 8px 12px;
+  }
+  .count-list > div:last-child {
+    grid-column: 1 / -1;
   }
 }
