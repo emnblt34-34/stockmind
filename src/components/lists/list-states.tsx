@@ -33,7 +33,7 @@ export function NoResults({ icon }: { icon?: IconName }) {
     <EmptyState
       icon={icon}
       title="Sonuç bulunamadı"
-      description="Bu filtrelere uyan kayıt yok. Filtreleri değiştirin veya temizleyin."
+      description="Bu filtrelere uyan kayıt yok, bu yüzden CSV raporu da yok. Filtreleri değiştirin veya temizleyin."
     />
   );
 }

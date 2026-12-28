@@ -1,0 +1,226 @@
+{
+  "checkedAt": "2026-12-28",
+  "scope": "Excel 16.0, Windows bölgesi tr-TR, liste ayracı ';'. Dosyalar otomasyonla, yerel bölge ayarıyla (Local=true), salt okunur açıldı ve kapatıldı. Açık Excel penceresi yoktu.",
+  "reports": {
+    "urunler": {
+      "rows": 12,
+      "columns": 6,
+      "cellTypes": {
+        "String": 54,
+        "Double": 24
+      },
+      "formulas": 0,
+      "differencesFromPythonCsvReader": 0
+    },
+    "hareketler": {
+      "rows": 9,
+      "columns": 9,
+      "cellTypes": {
+        "String": 53,
+        "Double": 36,
+        "null": 1
+      },
+      "formulas": 0,
+      "differencesFromPythonCsvReader": 0
+    },
+    "analiz": {
+      "rows": 12,
+      "columns": 15,
+      "cellTypes": {
+        "String": 75,
+        "Double": 84,
+        "null": 36
+      },
+      "formulas": 0,
+      "differencesFromPythonCsvReader": 0
+    }
+  },
+  "unprotectedProbe": [
+    {
+      "text": "=1+1",
+      "excelType": "Double",
+      "shown": "2",
+      "formula": true
+    },
+    {
+      "text": "+1+1",
+      "excelType": "Double",
+      "shown": "2",
+      "formula": true
+    },
+    {
+      "text": "-1+1",
+      "excelType": "Double",
+      "shown": "0",
+      "formula": true
+    },
+    {
+      "text": "@SUM(1;1)",
+      "excelType": "String",
+      "shown": "@SUM(1;1)",
+      "formula": false
+    },
+    {
+      "text": " =1+1",
+      "excelType": "String",
+      "shown": " =1+1",
+      "formula": false
+    },
+    {
+      "text": "\t=1+1",
+      "excelType": "String",
+      "shown": "\t=1+1",
+      "formula": false
+    },
+    {
+      "text": "\n=1+1",
+      "excelType": "String",
+      "shown": "\n=1+1",
+      "formula": false
+    },
+    {
+      "text": "\r=1+1",
+      "excelType": "String",
+      "shown": "\r=1+1",
+      "formula": false
+    },
+    {
+      "text": " =1+1",
+      "excelType": "String",
+      "shown": " =1+1",
+      "formula": false
+    },
+    {
+      "text": "​=1+1",
+      "excelType": "String",
+      "shown": "​=1+1",
+      "formula": false
+    },
+    {
+      "text": "−1+1",
+      "excelType": "String",
+      "shown": "−1+1",
+      "formula": false
+    },
+    {
+      "text": "＝1+1",
+      "excelType": "String",
+      "shown": "＝1+1",
+      "formula": false
+    },
+    {
+      "text": "＋1+1",
+      "excelType": "String",
+      "shown": "＋1+1",
+      "formula": false
+    },
+    {
+      "text": "－1+1",
+      "excelType": "String",
+      "shown": "－1+1",
+      "formula": false
+    },
+    {
+      "text": "＠SUM(1;1)",
+      "excelType": "String",
+      "shown": "＠SUM(1;1)",
+      "formula": false
+    },
+    {
+      "text": "'=1+1",
+      "excelType": "String",
+      "shown": "'=1+1",
+      "formula": false
+    },
+    {
+      "text": "' =1+1",
+      "excelType": "String",
+      "shown": "' =1+1",
+      "formula": false
+    },
+    {
+      "text": "00123",
+      "excelType": "Double",
+      "shown": "123",
+      "formula": false
+    },
+    {
+      "text": "1E5",
+      "excelType": "Double",
+      "shown": "1,00E+05",
+      "formula": false
+    },
+    {
+      "text": "1-2",
+      "excelType": "Double",
+      "shown": "1.Şub",
+      "formula": false
+    },
+    {
+      "text": "2026-12-28 14:05:33",
+      "excelType": "Double",
+      "shown": "########",
+      "formula": false
+    },
+    {
+      "text": "3,33",
+      "excelType": "Double",
+      "shown": "3,33",
+      "formula": false
+    },
+    {
+      "text": "-7",
+      "excelType": "Double",
+      "shown": "-7",
+      "formula": false
+    },
+    {
+      "text": "a\nb",
+      "excelType": "String",
+      "shown": "a\nb",
+      "formula": false
+    },
+    {
+      "text": "a\r\nb",
+      "excelType": "String",
+      "shown": "a\r\nb",
+      "formula": false
+    },
+    {
+      "text": "Şarj \"%50\"; ığüşöç, İ",
+      "excelType": "String",
+      "shown": "Şarj \"%50\"; ığüşöç, İ",
+      "formula": false
+    },
+    {
+      "text": "=1+1;\"x\"",
+      "excelType": "String",
+      "shown": "=1+1;\"x\"",
+      "formula": false
+    },
+    {
+      "text": "- 1+1",
+      "excelType": "Double",
+      "shown": "0",
+      "formula": true
+    },
+    {
+      "text": "-a",
+      "excelType": "Int32",
+      "shown": "#AD?",
+      "formula": true
+    },
+    {
+      "text": "+a",
+      "excelType": "Int32",
+      "shown": "#AD?",
+      "formula": true
+    },
+    {
+      "text": "5-3",
+      "excelType": "Double",
+      "shown": "5.Mar",
+      "formula": false
+    }
+  ]
+}

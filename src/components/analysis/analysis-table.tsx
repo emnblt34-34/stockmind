@@ -1,22 +1,14 @@
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/badge";
 import { type AnalyzedProduct, orderOf } from "@/lib/analysis/suggestion";
-import { explain, formatAverage, formatDaysLeft } from "@/lib/analysis/view";
+import {
+  explain,
+  formatAverage,
+  formatDaysLeft,
+  stockStatus,
+} from "@/lib/analysis/view";
 import { listHref } from "@/lib/lists/params";
 import { adet } from "@/lib/movements/input";
-
-function Status({ product }: { product: AnalyzedProduct }) {
-  if (product.stock === 0) return <Badge tone="danger">Stok bitti</Badge>;
-  if (product.critical) return <Badge tone="warning">Kritik stok</Badge>;
-  if (orderOf(product) > 0) return <Badge tone="info">Sipariş önerilir</Badge>;
-  // Without any target days nothing was compared, so nothing is "enough".
-  if (
-    product.suggestion.status === "hesaplandi" &&
-    product.suggestion.targetDays > 0
-  )
-    return <Badge>Yeterli stok</Badge>;
-  return <Badge tone="neutral">Minimumun üstünde</Badge>;
-}
 
 /** Figures that were not calculated are never shown as a number. */
 function figures({ suggestion, stock }: AnalyzedProduct) {
@@ -77,7 +69,7 @@ export function AnalysisTable({
                 <span className="sku muted block">{product.sku}</span>
               </th>
               <td data-label="Durum">
-                <Status product={product} />
+                <StatusBadge status={stockStatus(product)} />
               </td>
               <td data-label="Mevcut stok" className="number">
                 {adet(product.stock)}

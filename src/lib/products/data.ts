@@ -48,6 +48,7 @@ export function listProducts(
   token: string,
   { search, categoryId, critical }: ProductFilter,
   page: number,
+  size = PAGE_SIZE,
 ) {
   return withAdminTransaction(token, async (client) => {
     const { rows } = await client.query<
@@ -77,7 +78,7 @@ export function listProducts(
          offset (least($4::integer, counted.pages) - 1) * $5::integer) m on true
        left join public.categories c on c.id = m.category_id
        order by m.archived, m.name, m.id`,
-      [search, categoryId, critical, page, PAGE_SIZE],
+      [search, categoryId, critical, page, size],
     );
     return {
       ...rows[0],

@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/badge";
 import type { ProductRow } from "@/lib/products/data";
+import { productStatus } from "@/lib/products/status";
 
 const adet = (value: number) => `${value.toLocaleString("tr-TR")} adet`;
 
@@ -38,13 +39,7 @@ export function ProductTable({ products }: { products: ProductRow[] }) {
               {adet(product.minimumStock)}
             </td>
             <td data-label="Stok durumu">
-              {product.archived ? (
-                <Badge tone="neutral">Arşivlendi</Badge>
-              ) : product.currentStock <= product.minimumStock ? (
-                <Badge tone="warning">Kritik stok</Badge>
-              ) : (
-                <Badge>Yeterli stok</Badge>
-              )}
+              <StatusBadge status={productStatus(product)} />
             </td>
             <td>
               <Link

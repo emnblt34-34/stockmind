@@ -36,6 +36,8 @@ Zaman damgaları tutarlı biçimde saklanır; iş günü görünümü Europe/Ist
 
 CSV dışa aktarımı seçili filtrelerin tamamını kapsar; varsa satır sınırı kullanıcıya açıklanır. Türkçe karakterler, tırnaklar ve satır sonları doğru işlenir; formül çalıştırabilecek hücre içeriği güvenli hale getirilir.
 
+D13 kararları: Rapor en fazla 50.000 satırdır; daha uzun sonuç kesilmez, reddedilir. Geçersiz filtre veya boş sonuç dosya üretmez. Dosya UTF-8 BOM ve noktalı virgül kullanır. `=`, `+`, `-`, `@`, sekme veya satır sonuyla başlayan metnin önüne kesme işareti konur; sayı sütunları sayı kalır. Hesaplanmayan analiz değeri boş hücredir.
+
 ## Açıklanabilir stok önerileri
 
 1. Kritik stok: mevcut stok <= minimum stok. Arşivli ürün kritik sayılmaz (D10 kararı).

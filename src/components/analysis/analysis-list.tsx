@@ -10,6 +10,7 @@ import {
 } from "@/components/lists/list-states";
 import { Pagination } from "@/components/lists/pagination";
 import { ProductSearchFields } from "@/components/products/product-search-fields";
+import { ReportDownload } from "@/components/reports/report-download";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Field } from "@/components/ui/field";
@@ -22,10 +23,10 @@ import {
 import {
   type AnalyzedProduct,
   addDays,
-  byUrgency,
   hasOutcome,
   type Outcome,
   outcomes,
+  selectAnalysis,
   WINDOW_DAYS,
 } from "@/lib/analysis/suggestion";
 import { requireAdmin } from "@/lib/auth/access";
@@ -205,9 +206,7 @@ async function AnalysisResults({
         description="Etkin ürün eklediğinizde stok değerlendirmesi burada görünür. Arşivdeki ürünler analize girmez."
       />
     );
-  const matching = byUrgency(
-    outcome ? products.filter((item) => hasOutcome(item, outcome)) : products,
-  );
+  const matching = selectAnalysis(products, outcome);
   const shown = pageOf(matching, page);
   const firstDay = addDays(today, -WINDOW_DAYS);
   const lastDay = addDays(today, -1);
@@ -235,6 +234,12 @@ async function AnalysisResults({
             </p>
           </>
         )}
+        <ReportDownload
+          report="analiz"
+          values={values}
+          total={matching.length}
+          unit="ürün"
+        />
       </div>
       {matching.length === 0 ? (
         <NoResults icon="chart" />

@@ -10,6 +10,7 @@ import {
 import { Pagination } from "@/components/lists/pagination";
 import { ProductSearchFields } from "@/components/products/product-search-fields";
 import { ProductTable } from "@/components/products/product-table";
+import { ReportDownload } from "@/components/reports/report-download";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Field } from "@/components/ui/field";
@@ -121,6 +122,12 @@ async function ProductResults({
               ` · ${result.archived.toLocaleString("tr-TR")} arşivde`}
           </span>
         </p>
+        <ReportDownload
+          report="urunler"
+          values={values}
+          total={total}
+          unit="ürün"
+        />
       </div>
       {total === 0 ? (
         <NoResults />

@@ -74,6 +74,7 @@ export function listMovements(
   filter: MovementFilter,
   page: number,
   newestId: string | null,
+  size = PAGE_SIZE,
 ) {
   return withAdminTransaction(token, async (client) => {
     const { rows } = await client.query<
@@ -134,7 +135,7 @@ export function listMovements(
         filter.lastDay,
         page,
         newestId,
-        PAGE_SIZE,
+        size,
       ],
     );
     const { total, newer, pages, page: current, newestId: newest } = rows[0];

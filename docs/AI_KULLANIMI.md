@@ -18,6 +18,7 @@ Bu hazırlık paketinin taslağı 7 Aralık 2026'da yapay zekâ yardımıyla haz
 | Uygulama kodu ve testler, D Faz 10 | Claude Code (Claude Opus 5.6) | Tamamlandı; [devir](devir/faz-10.md) |
 | Uygulama kodu ve testler, D Faz 11 | Claude Code (Claude Opus 5.6); ana sohbetten başlatılan yardımcı ajan | Tamamlandı; [devir](devir/faz-11.md) |
 | Uygulama kodu ve testler, D Faz 12 | Claude Code (Claude Opus 5.6); ana sohbetten başlatılan yardımcı ajan | Tamamlandı; [devir](devir/faz-12.md) |
+| Uygulama kodu ve testler, D Faz 13 | Claude Code (Claude Opus 5.6); ana sohbetten başlatılan yardımcı ajan | Tamamlandı; [devir](devir/faz-13.md) |
 | Arayüz tasarımı | Stitch önerildi | Henüz üretilmedi |
 | İkinci kod incelemesi | Claude Opus 5.5 isteğe bağlı | Henüz yapılmadı |
 | Fonksiyonel testler | İlgili fazda seçilen araç | Henüz çalıştırılmadı |

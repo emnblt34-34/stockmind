@@ -1,7 +1,7 @@
 # Faz 13 - CSV raporu
 
 - Resmî değerlendirme: D
-- Teknik durum: PLANLANDI
+- Teknik durum: TAMAMLANDI — gerçek yerel kapsam ([devir](../docs/devir/faz-13.md))
 - Danışman değerlendirmesi: INCELENMEDI
 
 ## Hedef
@@ -19,18 +19,18 @@ AGENTS.md ve DURUM.md yanında yalnız gerekli belgeler:
 
 ## Yapılacaklar
 
-- [ ] Mevcut sorguları kullanarak CSV dışa aktarımı ekle; filtre mantığını farklı biçimde kopyalama.
-- [ ] Seçili filtrelerin tüm sonuçlarını kapsa; satır sınırı varsa açıkça bildir.
-- [ ] Türkçe karakter, virgül, çift tırnak ve satır sonlarını doğru kodla.
-- [ ] Formül başlatabilecek hücreleri güvenli hale getir; indirmeyi yetkili yöneticiyle sınırla.
-- [ ] Boş rapor ve indirme hatasını anlaşılır göster.
+- [x] Mevcut sorguları kullanarak CSV dışa aktarımı ekle; filtre mantığını farklı biçimde kopyalama.
+- [x] Seçili filtrelerin tüm sonuçlarını kapsa; satır sınırı varsa açıkça bildir.
+- [x] Türkçe karakter, virgül, çift tırnak ve satır sonlarını doğru kodla.
+- [x] Formül başlatabilecek hücreleri güvenli hale getir; indirmeyi yetkili yöneticiyle sınırla.
+- [x] Boş rapor ve indirme hatasını anlaşılır göster.
 
 ## Kabul ölçütleri
 
-- [ ] CSV sütunları/satırları filtre kapsamıyla uyuşuyor.
-- [ ] En az iki sayfaya yayılan filtre sonucunda CSV tüm sonuçları içeriyor; varsa satır sınırı açıkça bildiriliyor.
-- [ ] Türkçe, tırnak, virgül ve satır sonu örnekleri doğru açılıyor.
-- [ ] Formül benzeri hücreler güvenli; yetkisiz indirme reddediliyor.
+- [x] CSV sütunları/satırları filtre kapsamıyla uyuşuyor.
+- [x] En az iki sayfaya yayılan filtre sonucunda CSV tüm sonuçları içeriyor; varsa satır sınırı açıkça bildiriliyor.
+- [x] Türkçe, tırnak, virgül ve satır sonu örnekleri doğru açılıyor.
+- [x] Formül benzeri hücreler güvenli; yetkisiz indirme reddediliyor.
 
 ## Dört kalite odağı
 

@@ -109,13 +109,17 @@ export const outcomes = {
 };
 export type Outcome = keyof typeof outcomes;
 
-/** Critical stock is about the minimum only, so it can go with any result. */
-export function hasOutcome(product: AnalyzedProduct, outcome: Outcome) {
-  if (outcome === "kritik") return product.critical;
+export function outcomeOf(
+  product: AnalyzedProduct,
+): Exclude<Outcome, "kritik"> {
   const { status } = product.suggestion;
-  if (status !== "hesaplandi") return outcome === status;
-  return outcome === (orderOf(product) > 0 ? "siparis" : "yeterli");
+  if (status !== "hesaplandi") return status;
+  return orderOf(product) > 0 ? "siparis" : "yeterli";
 }
+
+/** Critical stock is about the minimum only, so it can go with any result. */
+export const hasOutcome = (product: AnalyzedProduct, outcome: Outcome) =>
+  outcome === "kritik" ? product.critical : outcome === outcomeOf(product);
 
 const urgency = (product: AnalyzedProduct) =>
   product.stock === 0 ? 0 : product.critical ? 1 : orderOf(product) > 0 ? 2 : 3;
@@ -134,3 +138,12 @@ export const byUrgency = (products: AnalyzedProduct[]) =>
     // Infinity minus Infinity is not a number.
     return urgency(a) - urgency(b) || (left === right ? 0 : left - right);
   });
+
+/** The products with that result, or all of them, in the order of the list. */
+export const selectAnalysis = (
+  products: AnalyzedProduct[],
+  outcome: Outcome | null,
+) =>
+  byUrgency(
+    outcome ? products.filter((item) => hasOutcome(item, outcome)) : products,
+  );

@@ -10,6 +10,7 @@ import {
 } from "@/components/lists/list-states";
 import { Pagination } from "@/components/lists/pagination";
 import { MovementBadge } from "@/components/movements/movement-badge";
+import { ReportDownload } from "@/components/reports/report-download";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Field } from "@/components/ui/field";
@@ -204,6 +205,12 @@ async function MovementResults({
             </Link>
           </p>
         )}
+        <ReportDownload
+          report="hareketler"
+          values={values}
+          total={total + newer}
+          unit="hareket"
+        />
       </div>
       {total === 0 ? (
         <NoResults icon="arrows" />

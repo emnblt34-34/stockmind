@@ -4,6 +4,7 @@ import {
   type AnalyzedProduct,
   addDays,
   firstFullDay,
+  orderOf,
   WINDOW_DAYS,
 } from "./suggestion";
 
@@ -27,6 +28,23 @@ export function formatDaysLeft(days: number, stock: number) {
   if (days > 365) return "1 yıldan uzun";
   if (days === 0 && stock > 0) return "1 günden az";
   return `${days} gün`;
+}
+
+/** The most urgent thing to say about the stock, for the page and the report. */
+export function stockStatus(product: AnalyzedProduct) {
+  if (product.stock === 0)
+    return { tone: "danger", label: "Stok bitti" } as const;
+  if (product.critical)
+    return { tone: "warning", label: "Kritik stok" } as const;
+  if (orderOf(product) > 0)
+    return { tone: "info", label: "Sipariş önerilir" } as const;
+  // Without any target days nothing was compared, so nothing is "enough".
+  if (
+    product.suggestion.status === "hesaplandi" &&
+    product.suggestion.targetDays > 0
+  )
+    return { tone: "success", label: "Yeterli stok" } as const;
+  return { tone: "neutral", label: "Minimumun üstünde" } as const;
 }
 
 /** Why the figures of one product are what they are, in short sentences. */

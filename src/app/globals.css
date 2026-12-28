@@ -906,6 +906,19 @@ body:has(.mobile-drawer[open]) {
   overflow-wrap: anywhere;
   border-radius: 12px;
 }
+.report-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.report-result {
+  flex-basis: 100%;
+}
+.report-download .icon {
+  width: 18px;
+  height: 18px;
+}
 .notice-link {
   color: inherit;
   font-weight: 600;
