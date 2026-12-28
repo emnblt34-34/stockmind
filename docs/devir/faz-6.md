@@ -61,7 +61,7 @@ Hareket işlemi önce ürün satırını kilitlemeli (`for update` veya `for no 
 
 ## Git kaydı
 
-Başlangıç: `4f779a5`, main, temiz çalışma ağacı. İçerik commit'i ve gönderim sonucu ayrı kapanış commit'inde yazılır.
+Başlangıç: `4f779a5`, main, temiz çalışma ağacı. İçerik commit'i: **`8e8a5e650055f565812cb3a8732686894976f3e4`**, 40 dosya. `git push origin main` başarılı; uzak kimlik eşleşti. Bu bilgi ayrı kapanış commit'inde tutulur.
 
 ## Anlama sorusu ve sonraki iş
 
