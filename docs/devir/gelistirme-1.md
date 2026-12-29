@@ -85,6 +85,12 @@ Görüntüler yapay veriyle alındı: [panel](../dogrulama/gelistirme-1/panel-ac
 
 Sipariş verildiğinde stok neden hemen artmaz? Hangi adımda, hangi kayıtla artar?
 
+## Ek: siyah beyaz görünüm (29 Aralık 2026)
+
+Kullanıcının isteğiyle yeşil ve diğer renkler kaldırıldı; arayüz siyah, beyaz ve gridir. Kırmızı yalnız kritik stok, hata, gecikme ve silme için kaldı. İş kuralı, veritabanı ve sayfa düzeni değişmedi. Yukarıdaki görüntüler ilk renkleri gösterir; güncel hâli: [panel](../dogrulama/gelistirme-1/siyah-beyaz-panel-acik.png), [koyu tema](../dogrulama/gelistirme-1/siyah-beyaz-panel-koyu.png).
+
+Yeni özellikler, kullanılabilirlik ve panel paketleri yeniden çalıştı: 58 kontrol geçti; bütün sayfalar iki temada karşıtlık ve taşma için ölçüldü. Yalnız renk ve çizgi değiştiği için diğer dokuz paket yeniden çalıştırılmadı.
+
 ## Git
 
 Uygulama ve kanıt commit'i: `49a88b5fa31fdaf135b6626f226ce4a0764a0cc4`; main dalına gönderildi, uzak kimlik eşleşti.

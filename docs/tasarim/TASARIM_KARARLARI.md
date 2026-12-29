@@ -1,6 +1,6 @@
 # Faz 1 ortak tasarım kararları
 
-15 Aralık 2026'da kullanıcının sağladığı Stitch dışa aktarımı incelendi. Seçilen yön açık zemin, koyu metin, ölçülü yeşil ana eylem ve okunabilir veri tablolarıdır. Kaynak [Stitch tasarım sistemi](stitch/DESIGN.md); incelenmiş ekranlar [galeride](index.html), kaynak/değişiklik özetleri [manifestte](stitch/kaynak.json).
+15 Aralık 2026'da kullanıcının sağladığı Stitch dışa aktarımı incelendi. O gün seçilen yön açık zemin, koyu metin, ölçülü yeşil ana eylem (29 Aralık'ta siyaha çevrildi) ve okunabilir veri tablolarıdır. Kaynak [Stitch tasarım sistemi](stitch/DESIGN.md); incelenmiş ekranlar [galeride](index.html), kaynak/değişiklik özetleri [manifestte](stitch/kaynak.json).
 
 Bu belge, kaynak çıktıyla çelişen iş kuralı ve erişilebilirlik ayrıntılarında önceliklidir. Erişim engelinde hazırlanan taslak gerçek ekranlarla karşılaştırılarak güncellendi. Öğretmen veya kullanıcı adına görsel onay verilmedi.
 
@@ -8,9 +8,9 @@ Bu belge, kaynak çıktıyla çelişen iş kuralı ve erişilebilirlik ayrıntı
 
 Kullanıcı sade arayüzün değişmesini, ama insanların neyi nerede yapacağını bilmesini istedi. Aşağıdakiler önceki kararların yerine geçer; gerisi aynen geçerlidir.
 
-- **Menü:** Koyu yeşil yan menü, işleri başlıklarla gruplar. Telefonda açılır menü olur.
+- **Menü:** Siyah yan menü, işleri başlıklarla gruplar. Telefonda açılır menü olur.
 - **Yön bulma:** Her sayfanın başında ne işe yaradığını söyleyen kısa bir açıklama vardır. Panelde “Hızlı işlemler”, “Bugün yapılacaklar” ve boş kurulumda “İlk adımlar” bulunur. Ctrl+K araması ürün, barkod ve yapılacak işi bulur. Yardım sayfası “Ne yapmak istiyorsunuz?” sorusundan ilgili sayfaya götürür.
-- **Renk:** Her iş alanının bir rengi vardır; anlam hiçbir zaman yalnız renkle verilmez.
+- **Renk (29 Aralık 2026):** Kullanıcının isteğiyle arayüz siyah, beyaz ve gridir; yeşil ve diğer renkler kaldırıldı. Tek istisna kırmızıdır: yalnız kritik stok, hata, gecikme ve silme için kullanılır. Anlam hiçbir zaman yalnız renkle verilmez; yanında yazı vardır. Grafikte çıkış siyah, giriş gridir.
 - **Koyu tema:** Açık, koyu ve cihaz ayarı seçilebilir. Bütün renkler tek yerde, `globals.css` içindeki `light-dark()` değerlerindedir.
 - **Ölçüler:** En az 44 piksel hedef, 4,5 karşıtlık ve 320 piksele kadar taşmasız görünüm korunur.
 - **Yazdırma:** Sipariş ve raporlar menüsüz yazdırılır.
