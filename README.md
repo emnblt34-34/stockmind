@@ -55,6 +55,8 @@ A/B/C hazırlık, E üretim hazırlığı ve F canlı teslim aşamasıdır; bunl
 
 ## Kurulum ve doğrulama
 
+**[Kullanım kılavuzu (PDF)](docs/teslim/StockMind_Kullanim_Kilavuzu.pdf):** GitHub'dan indirip kurma, ekran görüntüleriyle kullanım ve örnek veriyle hızlı deneme.
+
 18 Aralık 2026'da Windows PowerShell üzerinde Node **24.23.0 / npm 11.21.3** ile doğrulandı. Sistem varsayılanı 24.20.0 / 11.19.0 değiştirilmedi. Her yeni PowerShell oturumunda proje kökünden:
 
 ```powershell

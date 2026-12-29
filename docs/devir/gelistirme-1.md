@@ -99,6 +99,10 @@ On iki paketin **281 kontrolü** aynı uygulama koduyla geçti, ancak tek koşud
 
 Kullanıcı aynı gün `npm run dev` ile React'in yalnız geliştirme modunda bulunan bir uyarısını (“called use() to suspend…”) gördü. Uygulama kodu `use()` çağırmıyor. Günlük kullanım derlenmiş sürüme (`npm run start`) alındı.
 
+## Ek: kullanım kılavuzu ve sıfırdan kurulum (29 Aralık 2026)
+
+[Kılavuz](../teslim/StockMind_Kullanim_Kilavuzu.pdf) hazırlanırken proje GitHub'dan boş bir klasöre indirilip kuruldu. **Kurulum hata verdi:** 28 Aralık'taki güvenlik ayarı, değiştirdiği veritabanı işlevleri oluşmadan çalışıyordu. Mevcut kurulumlarda işlevler olduğu için testler bunu göstermemişti. Ayar migration'lardan sonraya alındı. Temiz kopyada veritabanı, hesap, örnek veri, derleme, giriş ve dört sayfa denendi. Hesap adımı ekrandan değil, aynı betiğe değer verilerek; deneme ayrı test portlarında yapıldı. Ardından giriş ve hareket paketleri geçti.
+
 ## Git
 
 Uygulama ve kanıt commit'i: `49a88b5fa31fdaf135b6626f226ce4a0764a0cc4`; main dalına gönderildi, uzak kimlik eşleşti.

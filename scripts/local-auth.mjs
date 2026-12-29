@@ -111,6 +111,8 @@ try {
         client.release();
       }
     }
+  } else if (action === "Harden") {
+    // After the migrations, because they create the functions.
     // Nobody but the owner may create temporary objects: a temporary type could
     // stand in for a built-in one inside the functions of the owner.
     await pool.query("revoke temporary on database stockmind_dev from public");

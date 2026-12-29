@@ -66,6 +66,8 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Local auth operation failed; review the non-secret error above.' }
         if ($Action -eq 'Setup') {
             & (Join-Path $PSScriptRoot 'local-db.ps1') -Action Migrate -Environment $Environment
+            & node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON $stockmindScript Harden
+            if ($LASTEXITCODE -ne 0) { throw 'Local database hardening failed.' }
         }
     } finally { Pop-Location }
 } finally {
