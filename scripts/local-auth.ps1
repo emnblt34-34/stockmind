@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('Setup', 'CreateAdmin', 'RevokeSessions', 'Demo', 'TestAuth', 'TestCategories', 'TestProducts', 'TestMovements', 'TestLists', 'TestDashboard', 'TestAnalysis', 'TestReports', 'TestUsability', 'TestBusiness', 'TestSecurity', 'TestIntegration')]
+    [ValidateSet('Setup', 'CreateAdmin', 'DemoLogin', 'RevokeSessions', 'Demo', 'TestAuth', 'TestCategories', 'TestProducts', 'TestMovements', 'TestLists', 'TestDashboard', 'TestAnalysis', 'TestReports', 'TestUsability', 'TestBusiness', 'TestSecurity', 'TestIntegration')]
     [string]$Action = 'Setup',
     [ValidateSet('Dev', 'Test')]
     [string]$Environment = 'Dev'

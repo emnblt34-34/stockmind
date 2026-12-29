@@ -17,6 +17,8 @@ npm run dev
 
 `Setup` kimlik şemasını, iki kısıtlı rolü ve ortak erişim migration'ını kurar. Tekrarında SHA-256 geçmişini kontrol eder; uygulanmış dosya değişirse durur. Veri sıfırlamaz. `CreateAdmin` e-posta ve **gizli parola girişini** terminalde ister; 12–128 karakter sınırını Better Auth uygular. Mevcut etkin yönetici varsa başka hesap atamaz. Parola sohbete, komut argümanına veya Git'e yazılmaz.
 
+**29 Aralık 2026:** Kullanıcının isteğiyle isteğe bağlı `-Action DemoLogin` eklendi; giriş admin / admin olur, yalnız yerel deneme içindir ([kayıt](devir/gelistirme-1.md)). Aşağısı 18 Aralık'taki durumdur.
+
 Kullanıcının tercihiyle **kalıcı hesap oluşturulmadı; kendisi kuracak**. Sentetik test hesapları temizlendi. Hazır yönetici parolası veya otomatik giriş yoktur. `/giris` üzerinden giriş yapılır. Bütün sayfalar izinli oturum ister.
 
 Güvenilir yerel terminalden bütün oturumları iptal etmek için `./scripts/local-auth.ps1 -Action RevokeSessions` kullanılır. Hesap/iş verisi silinmez. İzin kaldırma, DB yöneticisinin `allowed_users.is_active=false` işlemidir. İstemci bu tabloyu okuyamaz/değiştiremez; DB en fazla bir etkin yöneticiye izin verir.

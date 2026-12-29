@@ -2,7 +2,12 @@ import assert from "node:assert/strict";
 import { createHash, randomBytes } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { localConfig, localTarget } from "../src/lib/local/config.ts";
-import { adminPool, createIdentity, provisioner } from "./lib/local-admin.mjs";
+import {
+  adminPool,
+  createIdentity,
+  provisioner,
+  setDemoLogin,
+} from "./lib/local-admin.mjs";
 
 const action = process.argv[2];
 const pool = await adminPool();
@@ -142,6 +147,11 @@ try {
     });
     console.log(
       `Yerel yonetici olusturuldu. ${localTarget().origin}/giris adresini acin.`,
+    );
+  } else if (action === "DemoLogin") {
+    await setDemoLogin(provisioner(localConfig(), pool), pool);
+    console.log(
+      `Deneme girisi hazir: admin / admin. ${localTarget().origin}/giris adresini acin.`,
     );
   } else if (action === "RevokeSessions") {
     const result = await pool.query("delete from stockmind_auth.session");

@@ -103,6 +103,10 @@ Kullanıcı aynı gün `npm run dev` ile React'in yalnız geliştirme modunda bu
 
 [Kılavuz](../teslim/StockMind_Kullanim_Kilavuzu.pdf) hazırlanırken proje GitHub'dan boş bir klasöre indirilip kuruldu. **Kurulum hata verdi:** 28 Aralık'taki güvenlik ayarı, değiştirdiği veritabanı işlevleri oluşmadan çalışıyordu. Mevcut kurulumlarda işlevler olduğu için testler bunu göstermemişti. Ayar migration'lardan sonraya alındı. Temiz kopyada veritabanı, hesap, örnek veri, derleme, giriş ve dört sayfa denendi. Hesap adımı ekrandan değil, aynı betiğe değer verilerek; deneme ayrı test portlarında yapıldı. Ardından giriş ve hareket paketleri geçti.
 
+## Ek: admin / admin deneme girişi (29 Aralık 2026)
+
+Kullanıcı, hocanın kolay denemesi için girişin admin / admin olmasını ve kılavuza yazılmasını istedi. `local-auth.ps1 -Action DemoLogin` bu hesabı hazırlar; etkin yönetici varsa kayıtlarını koruyup yalnız giriş bilgisini değiştirir ve oturumlarını kapatır. Bu, “parolayı depoya yazma” kuralının kullanıcı isteğiyle tek istisnasıdır: parola herkesçe bilinir ve gizli sayılmaz. Uygulama yalnız 127.0.0.1'den açıldığı için kabul edildi. **E'de internete açmadan önce kaldırılmalıdır.** Kendi şifresini isteyen `CreateAdmin` kullanır veya Ayarlar'dan değiştirir. Giriş, yeni özellikler ve güvenlik paketleri (75 kontrol) geçti.
+
 ## Git
 
 Uygulama ve kanıt commit'i: `49a88b5fa31fdaf135b6626f226ce4a0764a0cc4`; main dalına gönderildi, uzak kimlik eşleşti.

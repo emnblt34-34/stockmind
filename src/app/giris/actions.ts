@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { applyCookies, authRequest } from "@/lib/auth/request";
 import { AccessDenied, withAdminTransaction } from "@/lib/db/admin-transaction";
 import { pools } from "@/lib/db/pools";
+import { loginEmail } from "@/lib/local/demo-login";
 
 /** `email` refills the form, which React empties after every answer. */
 export type AuthFormState = { message: string; email?: string };
@@ -23,7 +24,7 @@ export async function signIn(
     typeof email !== "string" ||
     typeof password !== "string" ||
     email.trim().length > 254 ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginEmail(email)) ||
     password.length === 0 ||
     password.length > 128
   ) {
@@ -31,7 +32,7 @@ export async function signIn(
   }
   try {
     const response = await authRequest("sign-in/email", {
-      email: email.trim(),
+      email: loginEmail(email),
       password,
     });
     if (!response.ok)

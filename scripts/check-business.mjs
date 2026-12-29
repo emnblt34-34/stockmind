@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { expect } from "@playwright/test";
 import { jobs } from "../src/lib/navigation.ts";
 import { acceptance } from "./lib/acceptance.mjs";
+import { setDemoLogin } from "./lib/local-admin.mjs";
 import { auditPage } from "./lib/page-audit.mjs";
 
 // The features added after D: quick entry, count, suppliers, orders, import,
@@ -733,6 +734,31 @@ await acceptance(
         }),
       );
       assert.deepEqual(problems, []);
+    });
+
+    await check("demo login: admin/admin replaces the old one", async () => {
+      const id = await setDemoLogin(test.provision, admin);
+      assert.equal(id, account.id);
+      await page.goto(url("/"));
+      await expect(page).toHaveURL(/\/giris/);
+      const attempt = async (name, password) => {
+        await test.clearLimits();
+        await page.getByLabel("E-posta adresi").fill(name);
+        await page.getByLabel("Şifre", { exact: true }).fill(password);
+        await button("Giriş yap").click();
+      };
+      for (const [name, password] of [
+        [account.email, account.password],
+        ["admin", "Admin"],
+        ["yonetici", "admin"],
+      ]) {
+        await attempt(name, password);
+        await expect(page.locator("#auth-message")).toContainText(
+          /Giriş yapılamadı|Geçerli bir e-posta/,
+        );
+      }
+      await attempt(" Admin ", "admin");
+      await expect(page).toHaveURL(url("/"));
     });
 
     await check("every balance equals its movements", async () => {

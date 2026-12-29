@@ -35,8 +35,12 @@ export function LoginForm({
       <input
         id="email"
         name="email"
-        type="email"
-        autoComplete="email"
+        // Not type="email": the browser would refuse the short name "admin".
+        type="text"
+        inputMode="email"
+        autoComplete="username"
+        autoCapitalize="none"
+        spellCheck={false}
         required
         maxLength={254}
         defaultValue={state.email}

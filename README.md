@@ -66,8 +66,10 @@ npm --version
 npm ci
 .\scripts\local-db.ps1 -Action Start
 .\scripts\local-auth.ps1 -Action Setup
-# İlk kalıcı hesabı siz kurarken (parola terminalde gizli girilir):
-.\scripts\local-auth.ps1 -Action CreateAdmin
+# Hızlı deneme: giriş admin / admin olur (yalnız yerel deneme için):
+.\scripts\local-auth.ps1 -Action DemoLogin
+# Veya kendi kalıcı hesabınız (parola terminalde gizli girilir):
+# .\scripts\local-auth.ps1 -Action CreateAdmin
 npm run dev
 ```
 
