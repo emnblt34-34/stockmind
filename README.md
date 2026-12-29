@@ -33,7 +33,7 @@ Kullanıcı önce yerelde çalışma kararı verdi; bulut bağlantısı sonraya 
 
 ## Ürün kapsamı
 
-Tek işletme, tek depo ve tek yetkili yönetici için Türkçe web uygulaması. Ürün/kategori kayıtları; adet bazlı stok giriş-çıkışları; hareket geçmişi; arama/filtre; CSV raporu; panel ve açıklanabilir stok önerileri; barkodla çoklu işlem; stok sayımı; tedarikçi ve satın alma siparişi takibi; stok değeri göstergesi.
+Tek işletme, tek depo ve tek yetkili yönetici için Türkçe web uygulaması. Ürün/kategori kayıtları; adet bazlı stok giriş-çıkışları; hareket geçmişi; arama/filtre; CSV raporu; panel ve açıklanabilir stok önerileri; barkodla çoklu işlem; stok sayımı; tedarikçi ve satın alma siparişi takibi; stok değeri göstergesi; alış ve satış faturası kaydı (resmî e-Fatura değildir).
 
 Çoklu işletme/depo, mobil uygulama, muhasebe, e-fatura, e-ticaret entegrasyonu, kamerayla barkod okuma ve eğitilmiş tahmin modeli ilk sürüme dahil değildir.
 
@@ -97,7 +97,7 @@ npm run check:shell
 
 Bu kontrol 16 sayfa/boyut birleşimini, gezinmeyi, Inter yüklemesini, klavye odağını, mobil menüyü ve 404 dönüşünü dener. Sonuç ve PNG'ler Git dışında `test-results/faz-2/` içine yazılır; bu fazın incelenmiş kanıtları [doğrulama dizininde](docs/dogrulama/faz-2/sonuclar.json) saklanır. İş kuralı, DB/RLS, oturum veya tam erişilebilirlik testi değildir. `npm test` alan doğrulama, filtre, analiz hesap ve CSV kurallarını sınar; proje yolu büyük `C:\` ile açılmalıdır.
 
-Güncel kabul testleri `./scripts/local-test.ps1` ile çalışır: uygulamayı derler, T01–T02, T24, ürün, stok hareketi, liste (T12), panel (T14), analiz (T16–T19, T26–T27), CSV raporu (T13), kullanılabilirlik (T21), yeni özellikler (T28–T34), güvenlik (T35) ve uçtan uca akış (T20) kontrollerini ayrı test veritabanında (54330) ve 3100 portunda dener. Geliştirme verisine ve kalıcı hesaba bağlanmaz. [Kurulum, sırların depo dışında tutulması ve test sınırları](docs/D4_YEREL_OTURUM.md). Sunucu sırları ve DB parolaları `NEXT_PUBLIC_` değişkenlerine yazılmaz; Supabase hizmeti/anahtarı istenmez.
+Güncel kabul testleri `./scripts/local-test.ps1` ile çalışır: uygulamayı derler, T01–T02, T24, ürün, stok hareketi, liste (T12), panel (T14), analiz (T16–T19, T26–T27), CSV raporu (T13), kullanılabilirlik (T21), yeni özellikler (T28–T34, T36), güvenlik (T35) ve uçtan uca akış (T20) kontrollerini ayrı test veritabanında (54330) ve 3100 portunda dener. Geliştirme verisine ve kalıcı hesaba bağlanmaz. [Kurulum, sırların depo dışında tutulması ve test sınırları](docs/D4_YEREL_OTURUM.md). Sunucu sırları ve DB parolaları `NEXT_PUBLIC_` değişkenlerine yazılmaz; Supabase hizmeti/anahtarı istenmez.
 
 Sayfalar `src/app`, ortak çerçeve `src/components/layout`, temel bileşenler `src/components/ui` içindedir. D4 oturum/yetki `src/lib/auth`, veri erişimi `src/lib/db`, yerel sağlayıcı ayarları `src/lib/local` altında ayrıldı. Stok önerisi hesapları `src/lib/analysis`, CSV raporları `src/lib/reports` içindedir. Inter ve Source Code Pro `next/font` ile derlemede alınır ve uygulamadan sunulur; tarayıcıda harici font/CDN isteği gözlenmedi.
 

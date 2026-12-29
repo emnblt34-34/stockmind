@@ -37,7 +37,7 @@ export const navigationGroups: { title: string | null; places: Place[] }[] = [
     ],
   },
   {
-    title: "Satın alma",
+    title: "Sipariş ve fatura",
     places: [
       {
         href: "/siparisler",
@@ -49,6 +49,12 @@ export const navigationGroups: { title: string | null; places: Place[] }[] = [
         href: "/tedarikciler",
         label: "Tedarikçiler",
         icon: "truck",
+        area: "tedarik",
+      },
+      {
+        href: "/faturalar",
+        label: "Faturalar",
+        icon: "money",
         area: "tedarik",
       },
     ],
@@ -154,6 +160,14 @@ export const jobs: {
     icon: "truck",
     area: "tedarik",
     words: "teslim al yolda geldi mal kabul irsaliye",
+  },
+  {
+    title: "Fatura ekle",
+    description: "Alış veya satış faturası; KDV hesaplanır, stok güncellenir.",
+    href: "/faturalar/yeni",
+    icon: "money",
+    area: "tedarik",
+    words: "fatura kes gir kdv alış satış fiş belge",
   },
   {
     title: "Tedarikçi ekle",

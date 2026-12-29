@@ -75,6 +75,7 @@ D Faz 3, kullanıcının yerel öncelik kararıyla gerçek PostgreSQL 17.12 üze
 | T33 | Stok değeri raporu ve CSV'si | Elle hesaplanan değerle aynı | Geliştirme 1 |
 | T34 | Şifre değiştirme, diğer oturumları kapatma | Eski oturumlar kapanır, bu oturum açık kalır | Geliştirme 1 |
 | T35 | Güvenlik denemesi: yetkisiz erişim, sahte istek, enjeksiyon, doğrudan veritabanı | Hepsi reddedilir; kayıtlar değişmez | Geliştirme 1 |
+| T36 | Fatura: KDV toplamı, stok etkisi, aynı fatura, yetersiz stok, iptal | Elle hesapla aynı; ikinci kayıt ve yetersiz satış reddedilir; iptal stoğu geri alır | Geliştirme 1 |
 
 D4–D15 boyunca uygulama yerel PostgreSQL ile çalışır. T01–T02'yi Supabase anahtarları ve hizmeti olmadan uygula. Yanlış giriş, süresi dolmuş oturum, çıkış sonrası erişim ve etkin izni kaldırılmış kullanıcıyı dene. Gerçek DB yetkilerini ve uygulama sonuçlarını ayrı kaydet. D15'te T20'yi yerel uygulama ve DB yeniden başlatıldıktan sonra tekrarla.
 

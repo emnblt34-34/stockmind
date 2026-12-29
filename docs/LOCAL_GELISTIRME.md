@@ -61,6 +61,12 @@ DB durdurulup yeniden başlatıldı; migration geçmişi korundu ve yeniden `Mig
 
 Depodaki mevcut `.gitattributes` metinlerde LF satır sonunu ve PDF'lerde binary davranışını korur; Windows Git'in CRLF dönüşümü migration hash'ini değiştirmez.
 
+**Günlük kullanım ve sunum:** Derlenmiş sürümü açın; daha hızlıdır ve geliştirme uyarılarını göstermez. Kod değiştiyse önce uygulamayı durdurup `npm run build` çalıştırın.
+
+```powershell
+npm run start
+```
+
 **Örnek veri:** Sunum için yapay ürün, tedarikçi, sipariş ve 44 günlük yapay hareket yükler:
 
 ```powershell

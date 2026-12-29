@@ -29,7 +29,7 @@ Bu proje yapay zekâ yardımıyla geliştirildi. Planlama ChatGPT, arayüz tasar
 | D sonrası geliştirme: yeni özellikler, görünüm, güvenlik denemesi | Claude Code (Claude Opus 5.6) | Tamamlandı; [kayıt](devir/gelistirme-1.md) |
 | Güvenlik incelemesi, yalnız okuma | Claude Code (Claude Opus 5.6); kodu yazan sohbeti görmeyen yardımcı ajan | Tamamlandı; iki düşük öncelikli bulgu düzeltildi |
 | İkinci kod incelemesi | Claude Opus 5.5 isteğe bağlı | Henüz yapılmadı |
-| Fonksiyonel testler | Fazı yürüten araç yazdı ve çalıştırdı; Playwright, PostgreSQL, Vitest | T01–T21 ve T24–T35 yerelde geçti; [test planı](TEST_PLANI.md) |
+| Fonksiyonel testler | Fazı yürüten araç yazdı ve çalıştırdı; Playwright, PostgreSQL, Vitest | T01–T21 ve T24–T36 yerelde geçti; [test planı](TEST_PLANI.md) |
 
 Testleri kodu yazan yapay zekâ hazırladı. Güvenlik incelemesi de aynı modelin ayrı bir ajanıyla yapıldı; bağımsız bir insan incelemesi yapılmadı. Öğrenci, kullandığı desteği saklamadan yazmalı; yapmadığı test/saha çalışmasını veya anlamadığı kodu açıklamış gibi göstermemelidir. Öğretmen imzası ve özgünlük beyanı otomatik doldurulmaz.
 

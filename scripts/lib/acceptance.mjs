@@ -51,6 +51,8 @@ export async function acceptance({ output, scope, notRun }, run) {
     for (const table of [
       "stock_movements",
       "stock_batches",
+      "invoice_lines",
+      "invoices",
       "purchase_order_lines",
       "purchase_orders",
       "products",

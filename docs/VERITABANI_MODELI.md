@@ -34,6 +34,9 @@ erDiagram
     PRODUCTS ||--o{ PURCHASE_ORDER_LINES : istenir
     ALLOWED_USERS ||--o{ PURCHASE_ORDERS : hazirlayan
     ALLOWED_USERS ||--o{ STOCK_BATCHES : yapan
+    INVOICES ||--o{ INVOICE_LINES : icerir
+    PRODUCTS ||--o{ INVOICE_LINES : faturalanir
+    ALLOWED_USERS ||--o{ INVOICES : kaydeden
 ```
 
 | Tablo | Alanlar ve sorumluluk |
@@ -46,6 +49,7 @@ erDiagram
 | `products` ek alanları | İsteğe bağlı `supplier_id`, benzersiz `barcode`, `shelf`, kuruş olarak `purchase_price` ve `sale_price`. |
 | `purchase_orders` | `id`, sıra `number`, `supplier_id`, `status`, `expected_on`, `note`, `created_by` ve durum zamanları. |
 | `purchase_order_lines` | `order_id` + `product_id` anahtarı, `quantity`, `received_quantity`, `unit_price`. |
+| `invoices`, `invoice_lines` | Tür, numara, firma/müşteri, gün, stok etkisi, iptal zamanı; satırda adet, KDV hariç kuruş ve KDV oranı. Yalnız `save_invoice` ve `cancel_invoice` ile değişir ([migration](../supabase/migrations/20261229000000_invoices.sql)). |
 | `stock_batches` | `request_id`, `kind`, `content`, `created_by`. Tekrar gönderimi tanır. |
 | `business_settings` | Tek satır: işletme adı, telefon, adres. |
 

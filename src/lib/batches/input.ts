@@ -1,3 +1,4 @@
+import { parseInvoiceLine } from "../invoices/view";
 import { isUuid } from "../products/input";
 import { parsePrice } from "../validation/money";
 import { INTEGER_MAX, parseWholeNumber } from "../validation/whole-number";
@@ -69,6 +70,9 @@ export const parseOrderLines = (input: unknown) =>
     if (!price.ok) return price.message;
     return { quantity: quantity.value, unitPrice: price.value };
   });
+
+export const parseInvoiceLines = (input: unknown) =>
+  readLines(input, parseInvoiceLine);
 
 export const parseCountLines = (input: unknown) =>
   readLines(input, (item) => {

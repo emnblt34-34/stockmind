@@ -19,6 +19,10 @@ const orders: Record<string, string> = {
     "Seçilen tedarikçi silinmiş. Başka bir tedarikçi seçin.",
   purchase_orders_draft_only:
     "Bu sipariş artık taslak değil, bu yüzden değiştirilemez. Sayfayı yenileyin.",
+  invoices_purchase_number_key:
+    "Bu firmanın aynı numaralı faturası zaten kayıtlı. Faturalar listesinden kontrol edin.",
+  invoices_sale_number_key:
+    "Bu numarayla kayıtlı bir satış faturası zaten var. Başka bir numara yazın.",
   purchase_orders_revision_current:
     "Kaydedilmedi. Bu taslak siz açtıktan sonra başka bir sekmede veya cihazda değişti. Sayfayı yenileyip güncel hâlini düzenleyin.",
   purchase_orders_transition_valid:

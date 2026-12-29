@@ -1804,6 +1804,7 @@ kbd {
   font-size: 18px;
 }
 .quantity input,
+.count-field select,
 .count-field input {
   width: 84px;
   min-height: 44px;
@@ -1841,6 +1842,51 @@ kbd {
 .order-total strong {
   margin-left: 12px;
   font-size: 20px;
+}
+.invoice-total {
+  max-width: 360px;
+  margin: 0 0 0 auto;
+  padding: 16px 24px 24px;
+}
+/* The checkbox covers its whole line, so that a finger cannot miss it. */
+.check-line {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+}
+.check-line input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 1px solid var(--field-line);
+  border-radius: 12px;
+  appearance: none;
+  cursor: pointer;
+}
+.check-line > span {
+  position: relative;
+  pointer-events: none;
+}
+.check-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--color-ink);
+  border-radius: 6px;
+  font-weight: 700;
+  line-height: 1;
+}
+.check-line input:checked + .check-mark {
+  background: var(--fill);
+  color: var(--on-fill);
+}
+.check-line input:checked + .check-mark::after {
+  content: "✓" / "";
 }
 .card-actions {
   padding: 16px 24px;

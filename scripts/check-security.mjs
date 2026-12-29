@@ -80,6 +80,8 @@ await acceptance(
       "allowed_users",
       "business_settings",
       "categories",
+      "invoice_lines",
+      "invoices",
       "products",
       "purchase_orders",
       "purchase_order_lines",
@@ -167,6 +169,16 @@ await acceptance(
       "insert into public.purchase_order_lines (order_id, product_id, quantity) values ($1, $2, 3)",
       [order, product],
     );
+    const invoice = randomUUID();
+    await admin.query(
+      `insert into public.invoices (id, kind, number, party, issued_on, note, moves_stock, created_by)
+       values ($1, 'sale', $2, $3, '2026-01-05', $4, false, $5)`,
+      [invoice, "GZL-F1", `${SECRET} ${SCRIPT}`, SCRIPT, account.id],
+    );
+    await admin.query(
+      "insert into public.invoice_lines values ($1, $2, 1, 100, 20)",
+      [invoice, product],
+    );
     const paths = [
       "/",
       "/hizli-islem",
@@ -184,6 +196,9 @@ await acceptance(
       "/tedarikciler",
       "/tedarikciler/yeni",
       `/tedarikciler/${supplier}`,
+      "/faturalar",
+      "/faturalar/yeni",
+      `/faturalar/${invoice}`,
       "/analiz",
       "/raporlar",
       "/ayarlar",
@@ -309,6 +324,7 @@ await acceptance(
                 .replace(/^app/, "")
                 .replace("/(protected)", "")
                 .replace(/\/page$/, "")
+                .replace("/faturalar/[id]", `/faturalar/${invoice}`)
                 .replace("/siparisler/[id]", `/siparisler/${order}`)
                 .replace("/tedarikciler/[id]", `/tedarikciler/${supplier}`)
                 .replace("/urunler/[id]", `/urunler/${product}`),
@@ -331,7 +347,7 @@ await acceptance(
     await check(
       `all ${actions.length} server actions refuse everyone else`,
       async () => {
-        assert.ok(actions.length >= 18, String(actions.length));
+        assert.ok(actions.length >= 20, String(actions.length));
         for (const who of ["anonymous", "outsider"])
           await unchanged(async () => {
             for (const saved of actions)
@@ -525,6 +541,8 @@ await acceptance(
             `/hizli-islem?islem=${value}&urun=${value}`,
             `/urunler/${value}`,
             `/siparisler/${value}`,
+            `/faturalar?tur=${value}&sayfa=${value}`,
+            `/faturalar/${value}`,
             `/tedarikciler/${value}`,
             `/api/arama?ara=${value}`,
             `/api/rapor/urunler?ara=${value}`,
@@ -742,13 +760,15 @@ await acceptance(
         }
       };
       const line = (quantity) =>
-        `'[{"productId":"${product}","quantity":${quantity},"unitPrice":1,"expected":0,"counted":${quantity}}]'::jsonb`;
+        `'[{"productId":"${product}","quantity":${quantity},"unitPrice":1,"vatRate":20,"expected":0,"counted":${quantity}}]'::jsonb`;
       const calls = [
         `select * from public.record_stock_batch(gen_random_uuid(), 'in', ${line(1)})`,
         `select * from public.record_stock_count(gen_random_uuid(), ${line(1)}, 'x')`,
         `select public.save_purchase_order('${order}', '${supplier}', null, null, ${line(1)}, 1, false)`,
         `select public.set_purchase_order_status('${order}', 'ordered')`,
         `select * from public.receive_purchase_order(gen_random_uuid(), '${order}', ${line(1)})`,
+        `select public.save_invoice(gen_random_uuid(), 'sale', 'X', 'X', '2026-01-05', null, true, ${line(1)})`,
+        `select public.cancel_invoice('${invoice}')`,
       ];
       await unchanged(async () => {
         // No session, and a session without permission.
@@ -780,6 +800,9 @@ await acceptance(
           "update public.purchase_orders set status = 'received'",
           "update public.purchase_order_lines set received_quantity = 3",
           "delete from public.purchase_orders",
+          "update public.invoices set number = 'x'",
+          "delete from public.invoices",
+          "update public.invoice_lines set unit_price = 1",
           "insert into public.business_settings (id) values (true)",
           "delete from public.business_settings",
           "insert into public.allowed_users (user_id) values (gen_random_uuid())",
@@ -803,6 +826,7 @@ await acceptance(
           for (const sql of [
             `select * from public.record_stock_batch(gen_random_uuid(), 'in', ${line(quantity)})`,
             `select public.save_purchase_order(gen_random_uuid(), '${supplier}', null, null, ${line(quantity)}, 0, false)`,
+            `select public.save_invoice(gen_random_uuid(), 'purchase', 'X', 'X', '2026-01-05', null, true, ${line(quantity)})`,
           ])
             assert.ok((await asApp(token, sql)).code, `${quantity} ${sql}`);
         assert.ok(

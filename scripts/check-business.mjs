@@ -54,6 +54,8 @@ await acceptance(
         ["/sayim", "Önce bir ürün ekleyin"],
         ["/siparisler", "Henüz sipariş yok"],
         ["/siparisler/yeni", "Önce bir ürün ekleyin"],
+        ["/faturalar", "Henüz fatura yok"],
+        ["/faturalar/yeni", "Önce bir ürün ekleyin"],
         ["/tedarikciler", "Henüz tedarikçi yok"],
         ["/raporlar", "Rapor için ürün gerekli"],
       ]) {
@@ -514,6 +516,74 @@ await acceptance(
       assert.equal(text.trim().split("\r\n").length, 5);
     });
 
+    // Before and after are equal: the cancelled invoice gives its stock back.
+    let invoice;
+    await check("invoice: totals, stock, no second one, cancel", async () => {
+      const before = [await stockOf("FARE-1"), await stockOf("KBL-1")];
+      await open("/faturalar/yeni");
+      await page.getByLabel("Firma", { exact: true }).fill("Işık Toptan");
+      await page.getByLabel("Fatura no").fill("ALF-77");
+      await scan("FARE-1");
+      await page.getByLabel("Işıklı Fare adedi", { exact: true }).fill("3");
+      await page.getByLabel("Birim ₺: Işıklı Fare").fill("149,90");
+      await scan("KBL-1");
+      await page.getByLabel("Birim ₺: Şarj Kablosu").fill("0,05");
+      await page.getByLabel("KDV: Şarj Kablosu").selectOption("10");
+      // 449,70 + 0,05; VAT 89,94 + 0,01.
+      const total = page.locator("#fatura-toplam");
+      await expect(total).toContainText("₺449,75");
+      await expect(total).toContainText("₺89,95");
+      await expect(total).toContainText("₺539,70");
+      await button("Faturayı kaydet").click();
+      await expect(page.locator("#fatura-kaydedildi")).toContainText(
+        "stoğa girdi",
+      );
+      await expect(page.locator(".invoice-total")).toContainText("₺539,70");
+      invoice = await one("select id from public.invoices");
+      assert.equal(await stockOf("FARE-1"), before[0] + 3);
+      assert.equal(await stockOf("KBL-1"), before[1] + 1);
+
+      // The same paper again, written a little differently.
+      await open("/faturalar/yeni");
+      await page.getByLabel("Firma", { exact: true }).fill("IŞIK toptan");
+      await page.getByLabel("Fatura no").fill("alf-77");
+      await scan("FARE-1");
+      await button("Faturayı kaydet").click();
+      await expect(page.locator("#fatura-sonuc")).toContainText(
+        "zaten kayıtlı",
+      );
+      assert.equal(await stockOf("FARE-1"), before[0] + 3);
+
+      // A sale of more than there is saves neither invoice nor stock.
+      await page.getByText("Satış faturası").click();
+      await page.getByLabel("Fatura no").fill("SF-1");
+      await page.getByLabel("Işıklı Fare adedi", { exact: true }).fill("9999");
+      await button("Faturayı kaydet").click();
+      await expect(page.locator("#fatura-sonuc")).toContainText(
+        "Yetersiz stok",
+      );
+      assert.equal(await count("invoices"), 1);
+      // Without the stock box the paper alone is kept.
+      await page.getByLabel("Stoğu da güncelle").uncheck();
+      await button("Faturayı kaydet").click();
+      await expect(page.locator("#fatura-kaydedildi")).toContainText(
+        "Stok değiştirilmedi",
+      );
+      assert.equal(await stockOf("FARE-1"), before[0] + 3);
+
+      await open(`/faturalar/${invoice.id}`);
+      await button("Faturayı iptal et").click();
+      await page.waitForTimeout(500);
+      await expect(button("Evet, iptal et")).toBeEnabled();
+      await button("Evet, iptal et").click();
+      await expect(page.locator("#fatura-iptal")).toContainText("geri alındı");
+      assert.equal(await stockOf("FARE-1"), before[0]);
+      assert.equal(await stockOf("KBL-1"), before[1]);
+      await open("/faturalar");
+      await expect(page.locator("tbody tr")).toHaveCount(2);
+      await expect(main).toContainText("İptal edildi");
+    });
+
     await check("search box: Ctrl+K finds a task and a product", async () => {
       await open("/");
       await page.keyboard.press("Control+k");
@@ -588,7 +658,10 @@ await acceptance(
       );
       await expect(page.locator("#sifre-degisti")).toBeFocused();
       await page.reload();
-      await expect(page.locator("main h1")).toHaveText("Ayarlar");
+      // While it loads, the page has other headings for a moment.
+      await expect(
+        page.getByRole("heading", { level: 1, name: "Ayarlar" }),
+      ).toBeVisible();
       await second.goto(url("/urunler"));
       await expect(second).toHaveURL(/\/giris/);
       account.password = "yeni-uzun-sifre-1";
@@ -616,6 +689,9 @@ await acceptance(
         "/hareketler",
         "/sayim",
         "/siparisler",
+        "/faturalar",
+        "/faturalar/yeni",
+        `/faturalar/${invoice.id}`,
         `/siparisler/yeni?urun=${id}`,
         `/siparisler/${order.id}`,
         "/tedarikciler",

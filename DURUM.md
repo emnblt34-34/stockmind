@@ -2,6 +2,7 @@
 
 - Güncelleme: 28 Aralık 2026.
 - Son yapılan iş: **D sonrası geliştirme 1** yerelde tamamlandı. Kullanıcının isteğiyle hızlı işlem, sayım, sipariş, tedarikçi, rapor, toplu ekleme, arama, yardım, ayarlar ve yeni görünüm eklendi; güvenlik denemesi yapıldı ve bulunanlar düzeltildi. Numaralı bir faz değildir. [Kayıt](docs/devir/gelistirme-1.md), [güvenlik kanıtı](docs/dogrulama/gelistirme-1/guvenlik-sonuclar.json).
+- Fatura kaydı: 29 Aralık 2026'da kullanıcının isteğiyle eklendi; resmî e-Fatura değildir. [Ayrıntı](docs/devir/gelistirme-1.md).
 - Görünüm: 29 Aralık 2026'da kullanıcının isteğiyle siyah beyaza çevrildi; kırmızı yalnız uyarı ve hatada kaldı. [Ayrıntı](docs/devir/gelistirme-1.md).
 - Yerel veri: Kullanıcının kendi hesabı kuruldu. 28 Aralık 2026'da isteğiyle geliştirme veritabanına 10 ürünlük, 44 günlük **yapay örnek veri** yüklendi; önce yedek alındı.
 - Önceki iş: D Faz 15 yerel bütünleşik test tamamlandı; T20, uygulama ve PostgreSQL ortada yeniden başlatılarak geçti. On paketin 232 kontrolü geçti. Kesintide çift kayda yol açabilecek bir hata düzeltildi. [Devir](docs/devir/faz-15.md), [kanıt](docs/dogrulama/faz-15/butunlesik-sonuclar.json).

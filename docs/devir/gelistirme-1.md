@@ -91,6 +91,14 @@ Kullanıcının isteğiyle yeşil ve diğer renkler kaldırıldı; arayüz siyah
 
 Yeni özellikler, kullanılabilirlik ve panel paketleri yeniden çalıştı: 58 kontrol geçti; bütün sayfalar iki temada karşıtlık ve taşma için ölçüldü. Yalnız renk ve çizgi değiştiği için diğer dokuz paket yeniden çalıştırılmadı.
 
+## Ek: fatura kaydı (29 Aralık 2026)
+
+Faturalar sayfası eklendi: alış veya satış faturası, KDV hesabı, isteğe bağlı stok güncellemesi, yazdırma ve iptal. Resmî e-Fatura değildir. Migration: [invoices](../../supabase/migrations/20261229000000_invoices.sql). [Ekran görüntüsü](../dogrulama/gelistirme-1/fatura-yeni.png).
+
+On iki paketin **281 kontrolü** aynı uygulama koduyla geçti, ancak tek koşuda değil. İlk koşuda dokuz paket (215 kontrol) geçti; yeni özellikler paketinde, yüklenen sayfaya erken bakan bir test satırı takıldı. O satır düzeltildi. İkinci deneme test tarayıcısının zaman aşımıyla durdu, üçüncüsünde kalan üç paket geçti: [yeni özellikler](../dogrulama/gelistirme-1/fatura-yeni-ozellikler-sonuclar.json) 25, [güvenlik](../dogrulama/gelistirme-1/fatura-guvenlik-sonuclar.json) 24, [bütünleşik](../dogrulama/gelistirme-1/fatura-butunlesik-sonuclar.json) 17. Ayrıca 244 birim testi, lint, typecheck ve build geçti.
+
+Kullanıcı aynı gün `npm run dev` ile React'in yalnız geliştirme modunda bulunan bir uyarısını (“called use() to suspend…”) gördü. Uygulama kodu `use()` çağırmıyor. Günlük kullanım derlenmiş sürüme (`npm run start`) alındı.
+
 ## Git
 
 Uygulama ve kanıt commit'i: `49a88b5fa31fdaf135b6626f226ce4a0764a0cc4`; main dalına gönderildi, uzak kimlik eşleşti.

@@ -41,7 +41,12 @@ const actions: { href: string; label: string; icon: IconName; area: Area }[] = [
   },
   { href: "/sayim", label: "Stok say", icon: "check", area: "stok" },
   { href: "/urunler/yeni", label: "Ürün ekle", icon: "plus", area: "genel" },
-  { href: "/raporlar", label: "Raporlar", icon: "report", area: "rapor" },
+  {
+    href: "/faturalar/yeni",
+    label: "Fatura ekle",
+    icon: "money",
+    area: "tedarik",
+  },
 ];
 
 export default async function DashboardPage({

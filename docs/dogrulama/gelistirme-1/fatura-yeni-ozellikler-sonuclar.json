@@ -1,0 +1,115 @@
+{
+  "checkedAt": "2026-12-29T11:36:42.844Z",
+  "scope": "features after D; local production build and real PostgreSQL",
+  "node": "v24.23.0",
+  "browser": "159.0.4402.78",
+  "database": "PostgreSQL 17.12 / loopback:54330",
+  "checks": [
+    {
+      "name": "empty separate Test database",
+      "result": "PASS"
+    },
+    {
+      "name": "an empty shop shows three first steps",
+      "result": "PASS"
+    },
+    {
+      "name": "import: every mistake is shown, nothing is saved",
+      "result": "PASS"
+    },
+    {
+      "name": "import: a Turkish Excel CSV is read and saved once",
+      "result": "PASS"
+    },
+    {
+      "name": "product form: price, barcode and shelf",
+      "result": "PASS"
+    },
+    {
+      "name": "quick sale: scanning counts up, all in one save",
+      "result": "PASS"
+    },
+    {
+      "name": "quick sale: one short product stops all of them",
+      "result": "PASS"
+    },
+    {
+      "name": "quick receipt, and a lost answer never counts twice",
+      "result": "PASS"
+    },
+    {
+      "name": "count: differences become corrections",
+      "result": "PASS"
+    },
+    {
+      "name": "count: a sale in between is noticed",
+      "result": "PASS"
+    },
+    {
+      "name": "supplier: add, refuse the same name, edit",
+      "result": "PASS"
+    },
+    {
+      "name": "order: suggestions leave out what is on its way",
+      "result": "PASS"
+    },
+    {
+      "name": "order: an old tab cannot replace a newer draft",
+      "result": "PASS"
+    },
+    {
+      "name": "order: placed, printed, received in parts",
+      "result": "PASS"
+    },
+    {
+      "name": "order: late is shown first, cancel asks once",
+      "result": "PASS"
+    },
+    {
+      "name": "product overview: figures, days and reasons",
+      "result": "PASS"
+    },
+    {
+      "name": "valuation: page, classes and CSV agree",
+      "result": "PASS"
+    },
+    {
+      "name": "invoice: totals, stock, no second one, cancel",
+      "result": "PASS"
+    },
+    {
+      "name": "search box: Ctrl+K finds a task and a product",
+      "result": "PASS"
+    },
+    {
+      "name": "every task of the help page leads somewhere",
+      "result": "PASS"
+    },
+    {
+      "name": "settings: business name and theme stay",
+      "result": "PASS"
+    },
+    {
+      "name": "settings: the password changes, others are out",
+      "result": "PASS"
+    },
+    {
+      "name": "both themes at six widths on every page",
+      "result": "PASS"
+    },
+    {
+      "name": "every balance equals its movements",
+      "result": "PASS"
+    },
+    {
+      "name": "no browser error and no external request",
+      "result": "PASS"
+    }
+  ],
+  "failure": null,
+  "notRun": [
+    "a real barcode scanner (its keys were typed)",
+    "a real printer (print layout only)",
+    "real phones, browsers besides Edge, Supabase"
+  ]
+}

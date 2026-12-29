@@ -37,6 +37,7 @@ Kullanıcının isteğiyle kapsam genişledi. Bakiye kuralı değişmedi: aşağ
 - **Tedarikçi:** Adı benzersizdir. Ürünü veya siparişi olan tedarikçi silinemez.
 - **Sipariş:** Taslak → Sipariş verildi → Teslim alındı. Taslak veya verilmiş sipariş iptal edilebilir. Yalnız taslak düzenlenir. Sipariş vermek stoku değiştirmez ve tedarikçiye mesaj göndermez; yalnız teslim alınan miktar stoka girer. Parça parça teslim alınabilir, sipariş edilenden fazlası alınamaz.
 - **Para:** Alış ve satış fiyatı isteğe bağlıdır, kuruş tamsayısı olarak saklanır. Stok değeri “mevcut adet × alış fiyatı” göstergesidir; kâr veya muhasebe kaydı değildir. Fiyatı olmayan ürün değere katılmaz ve sayısı ayrıca yazılır.
+- **Fatura (29 Aralık 2026):** Alış ve satış faturası kaydedilir. Fiyat KDV hariç yazılır; KDV (%0, %1, %10, %20) satır başına kuruşa yuvarlanır. “Stoğu da güncelle” seçiliyse fatura ve stok aynı işlemde yazılır; mal siparişten teslim alındıysa seçilmez, yoksa iki kez sayılır. Aynı firmanın aynı numaralı faturası ikinci kez girilemez. Fatura silinmez, iptal edilir; stok ters düzeltmeyle geri alınır. Bu bir iç kayıttır, resmî e-Fatura değildir.
 - **Barkod:** İsteğe bağlı ve benzersizdir. Okuyucu klavye gibi yazdığı için ek donanım desteği gerekmez; kamera ile okuma yoktur.
 - **İçe aktarma:** CSV önce denetlenir ve önizlenir. Hatalı satır varsa hiçbir ürün eklenmez. Başlangıç stoğu açılış hareketi olarak yazılır.
 - **Örnek veri:** `Demo` komutu yapay ürün ve 44 günlük yapay geçmiş ekler. Her hareketin gerekçesinde “Örnek veri” yazar; gerçek satış değildir.
